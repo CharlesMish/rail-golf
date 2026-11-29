@@ -35,7 +35,10 @@ The discovery bridge is opt-in on its separate route. It validates a one-use ses
 
 The additive audio routing preserves the old three-argument synthesis call. Four panners feed one final shared limiter. Planning checks the complete expanded arrangement before scheduling any source; a dense four-copy Hairpin case refuses all forty attacks, while muting one part admits the remaining thirty without dropping notes. Stereo WAV uses the shared engine and a separate correctly interleaved PCM16 serializer, leaving historical mono export intact. Review identified a pending-unlock visibility gap; the author fixed it and added tests covering Stop, hidden page, navigation and disposal before async preparation completes.
 
-## Remaining verification boundaries
+## Final review disposition
 
-This is not a listening judgment. Actual browser audio measurements, rendered WebGL behavior, interactive editing/scrolling, final integrated checks and publication authority belong in the director's final verification. Film review includes static geometry/sample authority and cleanup, but must not be described as rendered inspection if WebGL remains unavailable. A review request also asks the film component to isolate late render/resize failures from the primary Studio editing and audio workflow.
+Final integrated verification is complete at `f6d9b6783c671508045c50b6cfbec647a1c4a91d`: production build and 768/768 tests pass, TypeScript passes, lint has zero errors and the five inherited warnings, and Foundry passes 16 entries / 75 actual-Havok probes. [The final report](FINAL-VERIFICATION.md) and [machine-readable receipt](final-verification.json) retain the tested tree and exact preservation audit.
 
+Review requests concerning asynchronous hidden-page preparation, stereo encoding, the shared limiter, overlong historical loops, synchronous persistence during playback, repeated-group editing clarity and isolated film failures are resolved in the audited source. No blocking source finding remains for the experimental owner audition.
+
+Actual rendered WebGL inspection and subjective listening remain explicit boundaries. The director's browser audio/download evidence is separate from the reviewer's headless/source checks; a mathematically framed camera and intact recorded path are not a rendered approval.
