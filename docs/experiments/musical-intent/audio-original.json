@@ -1,0 +1,28 @@
+{
+  "renderer": "Actual OfflineAudioContext and the shared resonance engine",
+  "sampleRate": 44100,
+  "channels": [
+    {
+      "peak": 0.1652252972126007,
+      "rms": 0.005414787098536127,
+      "clippedSamples": 0
+    },
+    {
+      "peak": 0.14142659306526184,
+      "rms": 0.004759108069653147,
+      "clippedSamples": 0
+    }
+  ],
+  "floatPeak": 0.1652252972126007,
+  "duration": 25.508344671201815,
+  "frames": 1124918,
+  "clippedSamples": 0,
+  "attacks": 18,
+  "overlappingAttacks": 6,
+  "sourceNodes": 86,
+  "physicalDuration": 23.108333333333476,
+  "tail": 2.4,
+  "renderMs": 177.59999999776483,
+  "preRoll": 3.7333333333333227,
+  "interpretation": "Reversible surface tuning; full original physical paths and contact intervals"
+}

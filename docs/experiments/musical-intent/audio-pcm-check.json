@@ -1,0 +1,24 @@
+{
+  "retuned": {
+    "rate": 44100,
+    "frames": 1124918,
+    "channels": 2,
+    "sha256": "30b995f6ea591bcf0b41bbbe23c13194ea49e93807e32860eff40cc4e2db8bf7",
+    "firstNonzeroSeconds": 3.7333333333333334,
+    "lastNonzeroSeconds": 19.913310657596373,
+    "zeroTailSeconds": 5.595011337868481,
+    "pcmClippedSamples": 0
+  },
+  "original": {
+    "rate": 44100,
+    "frames": 1124918,
+    "channels": 2,
+    "sha256": "44652b2f19b768d415e12b2e4903f2ee47319465c085c5657772d4fe5ca64dcf",
+    "firstNonzeroSeconds": 3.7333333333333334,
+    "lastNonzeroSeconds": 19.913310657596373,
+    "zeroTailSeconds": 5.595011337868481,
+    "pcmClippedSamples": 0
+  },
+  "changedSampleValues": 646635,
+  "note": "Actual browser shared-engine PCM16 downloads. Nonzero sample timings describe numerical samples, not perceptual audibility. No video frames or encoded AV were generated."
+}

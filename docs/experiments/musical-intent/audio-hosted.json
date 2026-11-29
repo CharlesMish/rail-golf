@@ -1,0 +1,10 @@
+{
+  "runtime": "e54fc3378a9d54e7e3e93706b372e25a5e400097",
+  "preview": "https://e0eb86bf-rail-golf.charlesmish.workers.dev/lab/musical-intent",
+  "sha256": "0f47843e441f1d20f18294b87fa4770cf82f1177351537febc494658d0ec1091",
+  "sampleValues": 2249836,
+  "differingValuesFromLocal": 7,
+  "maximumPcmDifference": 1,
+  "clippedSamples": 0,
+  "note": "Same frames, sample rate, peak and silence boundaries. Not byte-identical: seven PCM values differ by one least significant bit. Do not promise bit-identical browser renders."
+}

@@ -7,13 +7,13 @@ import styles from './chamber-film.module.css';
 
 type Caption={part:string;world:string;status:string;notes:string;muted:boolean;error:string};
 type Film=ReturnType<typeof createChamberFilm>;
-export default function ChamberFilm({plan,clock,playing,position=0,onStats}:{plan:ChamberPlan;clock?:()=>number|null;playing:boolean;position?:number;onStats?:(stats:ChamberFilmStats)=>void}) {
+export default function ChamberFilm({plan,clock,playing,position=0,onStats,impactLabels,musicalOffset=0}:{plan:ChamberPlan;clock?:()=>number|null;playing:boolean;position?:number;onStats?:(stats:ChamberFilmStats)=>void;impactLabels?:Record<string,string>;musicalOffset?:number}) {
   const canvas=useRef<HTMLCanvasElement>(null),shell=useRef<HTMLDivElement>(null),film=useRef<Film|null>(null);
-  const current=useRef({plan,clock,playing,position,onStats});
+  const current=useRef({plan,clock,playing,position,onStats,impactLabels,musicalOffset});
   const dirty=useRef(true);
   const failFilm=useRef<(cause:unknown)=>void>(()=>{});
   const [error,setError]=useState(''),[notice,setNotice]=useState(''),[captions,setCaptions]=useState<Caption[]>([]);
-  useEffect(()=>{current.current={plan,clock,playing,position,onStats};},[plan,clock,playing,position,onStats]);
+  useEffect(()=>{current.current={plan,clock,playing,position,onStats,impactLabels,musicalOffset};},[plan,clock,playing,position,onStats,impactLabels,musicalOffset]);
   useEffect(()=>{try{film.current?.setPlan(plan);dirty.current=true;}catch(cause){failFilm.current(cause);}},[plan]); // A plan edit is deliberately silent.
   useEffect(()=>{
     let disposed=false,failed=false,request=0,observer:ResizeObserver|null=null,lastTime=-1,lastLabel=-Infinity;
@@ -40,8 +40,8 @@ export default function ChamberFilm({plan,clock,playing,position=0,onStats}:{pla
             if(now-lastLabel>=40 || !state.playing){
               lastLabel=now;
               setCaptions(frames.map(frame=>({part:frame.part.name,world:frame.instance?.source.line.worldSnapshot.world.name ?? 'No phrase',muted:frame.part.muted,error:frame.error,
-                status:frame.active?`${frame.localTime!.toFixed(2)} s · recorded flight`:frame.next!==null?`Entrance at ${frame.next.toFixed(2)} s`:'At rest',
-                notes:frame.impacts.map(impact=>`${impact.note} @ ${impact.time.toFixed(3)}`).join(' · ')})));
+                status:frame.active?`${frame.localTime!.toFixed(2)} s · recorded flight`:frame.next!==null?`Entrance at ${(frame.next-state.musicalOffset).toFixed(2)} s`:'At rest',
+                notes:frame.impacts.map(impact=>`${state.impactLabels?(state.impactLabels[`${frame.instance?.id}:${impact.index}`]??`Captured ${impact.note}`):impact.note} @ ${impact.time.toFixed(3)}`).join(' · ')})));
             }
           }
           request=requestAnimationFrame(draw);
@@ -64,6 +64,6 @@ export default function ChamberFilm({plan,clock,playing,position=0,onStats}:{pla
       </div>;})}</div>
       {error && <p role="status" className={styles.error}>{error}</p>}
     </div>
-    <figcaption>Original captured paths, viewed together. Free-flight samples are joined linearly; contact intervals step between captured positions. These views do not run new physics. Musical flashes include repeated impacts independently of sport redirects.{notice && <p role="status">{notice}</p>}</figcaption>
+    <figcaption>Original captured paths, viewed together. Free-flight samples are joined linearly; contact intervals step between captured positions. These views do not run new physics. Musical flashes include repeated impacts independently of sport redirects.{impactLabels&&' Pitch captions follow this interpretation; silent contacts are labeled as captured pitches.'}{notice && <p role="status">{notice}</p>}</figcaption>
   </figure>;
 }
