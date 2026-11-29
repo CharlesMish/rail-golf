@@ -18,3 +18,11 @@ The five original instrument JSONs—Descending Resonance, Chime Terraces, Excha
 [The machine-readable receipt](final-verification.json) records the exact source, command results, counts, accepted-instrument hashes, authority-file comparisons, original-file preservation and transient log fingerprints. The full logs were kept out of the repository to avoid a large redundant archive.
 
 These checks establish engineering contracts and reproduced physical behavior. They do not establish musical enjoyment, visible camera quality or phone performance. Actual browser audio results and the renewed WebGL limitation belong to the director's browser report. No finished audiovisual exporter is inferred from a headless schedule proof.
+
+## Final browser-fix follow-up
+
+The final runtime candidate is **`e48bd257cf76d9ecb8fa19492609487bc3047dda`**. After browser inspection, its changes from the earlier verified runtime are confined to the shared part editor's floating-point gain comparison tolerance, the Phrase Library's pre-hydration loading label, the finished-playback elapsed display, and ruler marks on musical time. The browser evidence was added separately; the physical and acoustic engines were not changed.
+
+An independent second canonical `npm test` run on this exact clean candidate passed the production build and **798/798 tests**, with zero failures, skips or cancellations. The test phase took 28.912 s. HEAD remained unchanged and the worktree remained clean. The follow-up is appended to `final-verification.json`; the earlier 507-series verification receipt remains intact.
+
+The director separately checked TypeScript and lint after the final UI edits. Actual browser synthesis/scheduling evidence and the continuing WebGL limitation are in [BROWSER-AUDIO.md](BROWSER-AUDIO.md). Neither successful tests nor rendered audio measurements establish owner listening enjoyment or a verified audiovisual exporter.

@@ -40,3 +40,9 @@ Screenshots: `studio.jpg` and `portrait.jpg`. Minor browser-discovered presentat
 The actual browser displayed `WebGL not supported` in both Chamber Film and live discovery. All seven instrument choices appeared, but firing and camera controls correctly remained unavailable. Actual rendered roof/geometry/readability, draw calls, GPU memory, frame timing and revised film captions therefore remain owner-side verification. Existing owner-positive Film evidence remains valuable; it does not certify this revised presentation automatically.
 
 `film-export-intent.json` verifies 766 planned 30-fps sample times, identical repeated captured-pose digests, full pre-roll and natural-tail allowance against the actual WAV receipt. It contains zero rendered/encoded frames. No complete video exporter or audiovisual synchronization success is claimed.
+
+## Pinned preview check
+
+Opened `https://e0eb86bf-rail-golf.charlesmish.workers.dev/lab/musical-intent` at build `e54fc3378a`. The example loads four sources silently; all four unedited part Apply buttons are disabled, and the timeline marks musical zero correctly. `pinned-studio.jpg` records this final hosted state.
+
+Hosted WAV export has the same frame count, sample rate, peak, silence boundaries and zero clipping. A strict byte-equality check failed: seven of 2,249,836 PCM sample values differ by one least significant bit from the local render. This is retained in `audio-hosted.json`; no bit-identical browser audio claim is made. Exact audio scheduling targets and immutable physical source equality are separate verified properties.

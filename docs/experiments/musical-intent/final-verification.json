@@ -89,5 +89,25 @@
     "NullEngine/Havok measurements are not rendered frame-rate evidence.",
     "Rendered WebGL, real browser audio and video-export claims require their separate browser receipts.",
     "No implementation edits, production merge or production deployment performed by review lane."
-  ]
+  ],
+  "finalBrowserFixFollowup": {
+    "sourceSha": "e48bd257cf76d9ecb8fa19492609487bc3047dda",
+    "checkedAtUTC": "2026-11-29T06:56:51.687301+00:00",
+    "scope": "Browser-discovered UI fixes after507: gain comparison tolerance, pre-hydration library label, finished-playback elapsed display and musical ruler placement. No implementation edits by reviewer.",
+    "command": "npm test",
+    "exitCode": 0,
+    "productionBuild": "passed",
+    "tests": 798,
+    "passed": 798,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "testPhaseDurationMs": 28912.312597,
+    "worktreeCleanBeforeAndAfter": true,
+    "headUnchanged": true,
+    "logSHA256": "e71d2a3eda0aeb81bf4ff2fd8fd706498660db74a17a0acf1a415d8570566c83",
+    "logBytes": 85678,
+    "otherChecks": "Earlier independent TypeScript/lint/Foundry results retained above; director separately reports TypeScript and lint success after the final UI fixes."
+  }
 }
