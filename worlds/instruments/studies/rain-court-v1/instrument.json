@@ -1,0 +1,105 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "rain-court-v1",
+    "name": "Rain Court",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": 0
+    },
+    "objects": [
+      {
+        "id": "rain-west",
+        "kind": "ramp",
+        "x": -10,
+        "z": 31,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "rain-east",
+        "kind": "ramp",
+        "x": 10,
+        "z": 42,
+        "yaw": 0,
+        "voice": {
+          "material": "metal",
+          "degree": 2
+        }
+      },
+      {
+        "id": "low-answer",
+        "kind": "ramp",
+        "x": -10,
+        "z": 15.5,
+        "yaw": -180,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      },
+      {
+        "id": "east-answer",
+        "kind": "ramp",
+        "x": 10,
+        "z": 25,
+        "yaw": -180,
+        "voice": {
+          "material": "timber",
+          "degree": 1
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 18,
+        "elevation": 65,
+        "charge": 0.35
+      },
+      "fixed": [
+        "rain-west",
+        "rain-east",
+        "low-answer",
+        "east-answer"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": null
+  },
+  "invitation": "Send a high arc into the open court. Let the flight breathe before it sounds; then try landing a little earlier, later, or in the neighboring court. A single note can be a complete contribution.",
+  "sourceBuild": "1605088c9d13642a78e2d2fd6851e74391ae188c",
+  "opening": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": 18,
+    "elevation": 65,
+    "charge": 0.35
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 8,
+      "z": 27
+    },
+    "radius": 70,
+    "yaw": -15,
+    "elevation": 35
+  }
+}
