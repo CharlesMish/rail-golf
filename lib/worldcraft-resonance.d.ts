@@ -48,7 +48,8 @@ export function createResonanceEar(): {
   hear(input: { body: string; time: number; speed: number; normalSpeed?: number | null; impulse?: number | null; point?: { x: number; y: number; z: number } | null; world: Parameters<typeof resonanceOf>[0]; dynamics?: 'total-speed' | 'normal-speed' }): ResonanceImpact | null;
   snapshot(): ResonanceLog;
 };
-export function scheduleImpact(ctx: OfflineAudioContext | AudioContext, when: number, impact: Pick<ResonanceImpact, 'material' | 'gain' | 'hz'> & { sound?: SoundVariantId; strike?: number }): AudioScheduledSourceNode[];
+export function resonanceMixInput(ctx: OfflineAudioContext | AudioContext): GainNode;
+export function scheduleImpact(ctx: OfflineAudioContext | AudioContext, when: number, impact: Pick<ResonanceImpact, 'material' | 'gain' | 'hz'> & { sound?: SoundVariantId; strike?: number }, output?: AudioNode | null): AudioScheduledSourceNode[];
 export function createVoiceLedger(): {
   watch(node: { stop?: () => void; disconnect?: () => void; addEventListener?: (type: string, listener: () => void) => void; onended?: (() => void) | null }): void;
   release(): number;

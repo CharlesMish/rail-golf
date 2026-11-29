@@ -1,0 +1,82 @@
+{
+  "baseline": "9179453a28abe92d1cd20bd3e0483fe88effa5ae",
+  "testedCommit": "f6d9b6783c671508045c50b6cfbec647a1c4a91d",
+  "testedTree": "352ec0b786e60e664c0e195206274e46c3d3ad38",
+  "testedWorktree": "/workspace/scratch/cad60143adc4/chamber-studio",
+  "workingTreeCleanAtStartAndEnd": true,
+  "checks": {
+    "npmTest": {
+      "productionBuild": "pass",
+      "tests": 768,
+      "pass": 768,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "typecheck": "pass",
+    "lint": {
+      "errors": 0,
+      "inheritedWarnings": 5
+    },
+    "foundry": {
+      "ok": true,
+      "entries": 16,
+      "actualHavokShots": 75
+    },
+    "diffCheck": "pass"
+  },
+  "originalPreservation": {
+    "lib/": {
+      "preexisting": 171,
+      "unchanged": 169,
+      "changedOrRemoved": [
+        "lib/worldcraft-resonance.d.ts",
+        "lib/worldcraft-resonance.js"
+      ]
+    },
+    "worlds/": {
+      "preexisting": 46,
+      "unchanged": 46,
+      "changedOrRemoved": []
+    },
+    "tests/": {
+      "preexisting": 98,
+      "unchanged": 98,
+      "changedOrRemoved": []
+    },
+    "public/": {
+      "preexisting": 6,
+      "unchanged": 6,
+      "changedOrRemoved": []
+    }
+  },
+  "allModifiedPreexistingPaths": [
+    "app/lab/places-counterline/counterline.tsx",
+    "lib/worldcraft-resonance.d.ts",
+    "lib/worldcraft-resonance.js"
+  ],
+  "dependenciesUnchanged": true,
+  "logFingerprints": {
+    "npmTest": {
+      "sha256": "e7e48359e14a4d14746fae1154c93ab5da38194b91b20f6ad789344c83a4f553",
+      "bytes": 81749,
+      "exitCode": 0
+    },
+    "typecheck": {
+      "sha256": "15b38b87289ac7cc9537a3da4cafdd5d2f08288d4ca4440b266a0e742004d8b5",
+      "bytes": 210,
+      "exitCode": 0
+    },
+    "lint": {
+      "sha256": "a19e13ff6777927f809de569d638cbcdb98e60a62dd4c8b91cb7c1c2d36491a7",
+      "bytes": 2166,
+      "exitCode": 0
+    },
+    "foundry": {
+      "sha256": "f8d9b8a035986e77d422397de3846f9871530edb20e975a181ccc475d66351e0",
+      "bytes": 25469,
+      "exitCode": 0
+    }
+  },
+  "boundary": "Build, tests and validators are actual commands on the integrated source. They do not prove rendered WebGL appearance, hardware audio-output synchronization, subjective enjoyment or phone/tablet performance."
+}

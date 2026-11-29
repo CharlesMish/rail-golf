@@ -1,0 +1,131 @@
+{
+  "authority": "Display-only geometry and recorded trajectories from previously measured Havok fixtures. No new Havok runs. No WebGL or audio measurement.",
+  "sourceBaseline": "9179453a28abe92d1cd20bd3e0483fe88effa5ae",
+  "runtime": "Babylon NullEngine",
+  "cyclesPerInstrument": 12,
+  "rows": [
+    {
+      "instrument": "Exchange",
+      "sourceLineId": "exhibition-continued-exchange",
+      "points": 116,
+      "maxSampleGap": 0.025000000000000133,
+      "counts": {
+        "meshes": 10,
+        "materials": 10,
+        "vertices": 719,
+        "triangles": 660,
+        "lineSegments": 113,
+        "physicsBodies": 0,
+        "shadowCasters": 0,
+        "textures": 0
+      },
+      "firstBuildMs": 21.822674000000006,
+      "meanWarmBuildMs": 3.361136181818148,
+      "meanDisposeMs": 0.3646968333333689,
+      "queryCount": 3440,
+      "queryTotalMs": 1.4541659999999865
+    },
+    {
+      "instrument": "Hairpin",
+      "sourceLineId": "exhibition-centre-swell",
+      "points": 93,
+      "maxSampleGap": 0.025000000000000133,
+      "counts": {
+        "meshes": 17,
+        "materials": 10,
+        "vertices": 835,
+        "triangles": 744,
+        "lineSegments": 87,
+        "physicsBodies": 0,
+        "shadowCasters": 0,
+        "textures": 0
+      },
+      "firstBuildMs": 2.536201000000119,
+      "meanWarmBuildMs": 2.153944454545457,
+      "meanDisposeMs": 0.19872608333332664,
+      "queryCount": 2760,
+      "queryTotalMs": 1.2767790000000332
+    },
+    {
+      "instrument": "Antiphonal Arc",
+      "sourceLineId": "exhibition-arc-measured-wing-reply",
+      "points": 68,
+      "maxSampleGap": 0.025000000000000078,
+      "counts": {
+        "meshes": 17,
+        "materials": 10,
+        "vertices": 791,
+        "triangles": 744,
+        "lineSegments": 65,
+        "physicsBodies": 0,
+        "shadowCasters": 0,
+        "textures": 0
+      },
+      "firstBuildMs": 2.46859900000004,
+      "meanWarmBuildMs": 2.2655119090909257,
+      "meanDisposeMs": 0.16455183333332948,
+      "queryCount": 2020,
+      "queryTotalMs": 1.0467220000000452
+    },
+    {
+      "instrument": "Descending Resonance",
+      "sourceLineId": "exhibition-reference-descending-resonance",
+      "points": 80,
+      "maxSampleGap": 0.025000000000000078,
+      "counts": {
+        "meshes": 17,
+        "materials": 10,
+        "vertices": 813,
+        "triangles": 744,
+        "lineSegments": 76,
+        "physicsBodies": 0,
+        "shadowCasters": 0,
+        "textures": 0
+      },
+      "firstBuildMs": 2.964578000000074,
+      "meanWarmBuildMs": 2.035258000000009,
+      "meanDisposeMs": 0.15197375000004362,
+      "queryCount": 2360,
+      "queryTotalMs": 0.11012599999980921
+    },
+    {
+      "instrument": "Chime Terraces",
+      "sourceLineId": "exhibition-reference-chime-terraces",
+      "points": 165,
+      "maxSampleGap": 0.025000000000001243,
+      "counts": {
+        "meshes": 26,
+        "materials": 10,
+        "vertices": 1201,
+        "triangles": 852,
+        "lineSegments": 162,
+        "physicsBodies": 0,
+        "shadowCasters": 0,
+        "textures": 0
+      },
+      "firstBuildMs": 2.5651150000001053,
+      "meanWarmBuildMs": 2.726019636363617,
+      "meanDisposeMs": 0.15394925000000134,
+      "queryCount": 4920,
+      "queryTotalMs": 0.4827900000000227
+    }
+  ],
+  "combined": {
+    "instruments": [
+      "Exchange",
+      "Hairpin",
+      "Antiphonal Arc",
+      "Descending Resonance"
+    ],
+    "meshes": 61,
+    "materials": 40,
+    "textures": 0,
+    "physicsBodies": 0,
+    "shadowCasters": 0
+  },
+  "afterDisposal": {
+    "meshes": 0,
+    "materials": 0,
+    "textures": 0
+  }
+}
