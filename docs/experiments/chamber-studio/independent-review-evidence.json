@@ -1,0 +1,22 @@
+{
+  "baseline": "9179453a28abe92d1cd20bd3e0483fe88effa5ae",
+  "integratedModelAudioBridge": "0a019bf",
+  "focusedTests": {"passed": 35, "failed": 0},
+  "ownerExampleSources": {"independentDeepComparison": true, "physicalRecords": 3, "acousticSidecars": 3, "rewrittenFields": 0},
+  "fourthPhrase": {
+    "independentActualHavok": true,
+    "completeRecordingExactWithFixedFixtureMetadata": true,
+    "serializedSHA256": "427f7aef704400c1fffed88abf4c80295ab70d924951c883708ff65f8c2a87c8",
+    "note": "E4",
+    "impactTime": 0.7999999999999996,
+    "firstGroundElapsed": 1.6749999999999965
+  },
+  "storageValidationCPU": {
+    "environment": "Node research runner, concurrent session work; not browser or tablet evidence",
+    "case": "Four example phrases, eight saved example copies with distinct composition IDs, one draft",
+    "serializedBytes": 894422,
+    "validateStoreMs": [185.393956, 140.128257, 187.881262, 137.605324, 137.814443],
+    "saveIncludingOldRecordValidationMs": 300.262127,
+    "finding": "Synchronous store validation can exceed the 120ms audio scheduler interruption boundary; stop playback before persistence work."
+  }
+}
