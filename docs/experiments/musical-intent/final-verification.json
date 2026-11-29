@@ -1,0 +1,93 @@
+{
+  "sourceSha": "507fb6a77a6ace6c3748f87260bc207527134e0c",
+  "startAuthority": "1605088c9d13642a78e2d2fd6851e74391ae188c",
+  "checkedAtUTC": "2026-11-29T06:47:14.514428+00:00",
+  "worktreeCleanBeforeAndAfter": true,
+  "reviewRole": "Independent review; implementation unchanged",
+  "checks": {
+    "canonicalNpmTest": {
+      "command": "npm test",
+      "exitCode": 0,
+      "productionBuild": "passed",
+      "tests": 798,
+      "passed": 798,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "testPhaseDurationMs": 31138.56889
+    },
+    "typescript": {
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 5,
+      "warningsInherited": true
+    },
+    "foundry": {
+      "command": "node scripts/foundry/validate.mjs",
+      "exitCode": 0,
+      "entries": 16,
+      "actualHavokProbes": 75
+    },
+    "acceptedInstrumentSchemasAndProbes": {
+      "authority": "validateInstrument and validateInstrumentProbes",
+      "rain-court-v1": {
+        "cases": 9,
+        "definitionSHA256": "163853adbf135c672f5956b15cb8df9de585813c1836965248f1ff85786044e7"
+      },
+      "reply-benches-v1": {
+        "cases": 13,
+        "definitionSHA256": "99b125b053589103569913038b2b6af3af3642eba44d3c02eb747666d566ac2f"
+      }
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  },
+  "reviewPhysicsAuthorityFilesMatchFrozenCandidate": {
+    "lib/instrument-foundry.js": true,
+    "lib/worldcraft-model.js": true,
+    "lib/worldcraft-runtime.js": true,
+    "lib/worldcraft-scene.js": true,
+    "lib/worldcraft-resonance.js": true,
+    "lib/counterline-recording.js": true,
+    "scripts/instrument-foundry/validate.mjs": true
+  },
+  "allFiveOriginalInstrumentFilesByteIdenticalToAuthority": {
+    "worlds/instruments/descending-resonance/instrument.json": true,
+    "worlds/instruments/chime-terraces/instrument.json": true,
+    "worlds/instruments/exhibition/exchange/instrument.json": true,
+    "worlds/instruments/exhibition/hairpin-fable-v1/instrument.json": true,
+    "worlds/instruments/exhibition/antiphonal-arc-v1/instrument.json": true
+  },
+  "logReceipts": {
+    "full-test": {
+      "sha256": "e8ae573a39bf0c5a1eda5942074fdda5bfa97715860d448cbc921531baa5028e",
+      "bytes": 85662
+    },
+    "typecheck": {
+      "sha256": "15b38b87289ac7cc9537a3da4cafdd5d2f08288d4ca4440b266a0e742004d8b5",
+      "bytes": 210
+    },
+    "lint": {
+      "sha256": "1aaa6295c84f2b0e0f8d7db4b5773453b7a8c8ea97d574bb9e47e3370e701266",
+      "bytes": 2166
+    },
+    "foundry": {
+      "sha256": "f8d9b8a035986e77d422397de3846f9871530edb20e975a181ccc475d66351e0",
+      "bytes": 25469
+    }
+  },
+  "limits": [
+    "Canonical test pass does not establish human musical enjoyment.",
+    "NullEngine/Havok measurements are not rendered frame-rate evidence.",
+    "Rendered WebGL, real browser audio and video-export claims require their separate browser receipts.",
+    "No implementation edits, production merge or production deployment performed by review lane."
+  ]
+}
