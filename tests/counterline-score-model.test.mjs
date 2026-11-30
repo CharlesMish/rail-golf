@@ -66,7 +66,7 @@ test('new store and workspace round-trip preserve old exports and refuse stale/c
  assert.equal(assertScoreSourceCompatibility(store,s.sources),true);assert.throws(()=>validateScoreStore({...store,compositions:Array.from({length:9},()=>s)}),/eight/);assert.equal(storage.value(),raw);
 });
 test('limits reject oversized data, unknown format fields, rates and grids without source mutation',()=>{
- const s=score();for(const value of [{...s,version:2},{...s,extra:true},{...s,grid:{...s.grid,bpm:0}},{...s,grid:{...s.grid,subdivision:3}},{...s,name:'x'.repeat(3600001)}])assert.throws(()=>validateScoreComposition(value));
+ const s=score();for(const value of [{...s,version:3},{...s,extra:true},{...s,grid:{...s.grid,bpm:0}},{...s,grid:{...s.grid,subdivision:3}},{...s,name:'x'.repeat(3600001)}])assert.throws(()=>validateScoreComposition(value));
  assert.throws(()=>createScoreComposition({parts:Array.from({length:5},(_,i)=>({...s.parts[0],id:`p${i}`}))}),/1–4/);assert.deepEqual(s.sources,original.sources);
 });
 test('pointer preview uses prepared metadata without revalidating captured trajectory samples',()=>{

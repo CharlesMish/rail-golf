@@ -14,6 +14,8 @@ export type ChamberStore={format:'rail-golf-chamber-library';version:1;phrases:C
 export function createChamberPhrase(line:WorldcraftLine,acoustics?:CounterlineAcoustics|null,name?:string):ChamberPhrase;
 export function validateChamberPhrase(input:unknown):ChamberPhrase;
 export function chamberPart(id:string,name?:string):ChamberPart;
+/** Shared bounded mixing settings; does not expand historical composition limits. */
+export function validateChamberPart(input:unknown):ChamberPart;
 export function createChamberComposition(options?:{id?:string;name?:string;sources?:ChamberPhrase[];parts?:ChamberPart[];clips?:ChamberClip[]}):ChamberComposition;
 export function validateChamberComposition(input:unknown):ChamberComposition;
 /** Rejects overlapping physical flights within one part; acoustic tails may overlap. */
