@@ -1,4 +1,4 @@
-.film{margin:0;min-width:0;border:1px solid #35484b;border-radius:12px;overflow:hidden;background:#0b1418;color:#e6ece9}
+.film{container-type:inline-size;margin:0;min-width:0;border:1px solid #35484b;border-radius:12px;overflow:hidden;background:#0b1418;color:#e6ece9}
 .heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;font-weight:650;font-size:14px}
 .heading small{font-size:11px;font-weight:400;color:#b2c1bf;margin-left:8px}
 .heading button{border:1px solid #577073;border-radius:6px;background:#14282d;color:#e6ece9;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
@@ -14,3 +14,6 @@
 .error{position:absolute;inset:25% 8%;display:grid;place-content:center;margin:0;padding:16px;background:#14242cf2;border:1px solid #73918e;border-radius:8px;line-height:1.5;font-size:13px;overflow:auto}
 .film figcaption{padding:10px 12px;color:#adc0c0;font-size:11px;line-height:1.5}
 @media(max-width:560px){.heading{flex-wrap:wrap}.heading small{display:block;margin:3px 0 0}.stage{aspect-ratio:1.1}.caption{padding:5px 5px 12px;display:block}.caption strong,.caption span{display:block;font-size:10px}.status{padding:9px 5px 5px;font-size:9px}.error{inset:18% 5%;font-size:12px}}
+
+.sextet{aspect-ratio:1.8}
+@container(max-width:560px){.sextet{aspect-ratio:.72}.sextet .caption{padding:5px 5px 12px;display:block}.sextet .caption strong,.sextet .caption span{display:block;font-size:10px}.sextet .status{padding:9px 5px 5px;font-size:9px}}
