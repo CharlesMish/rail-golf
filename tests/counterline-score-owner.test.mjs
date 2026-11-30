@@ -45,6 +45,29 @@ test('committed owner comparison and concise raw report regenerate exactly',asyn
  assert.equal(await readFile(new URL('docs/experiments/counterline-score/owner-evidence.json',root),'utf8'),JSON.stringify(report)+'\n');
 });
 
+test('report-only acoustic precision preserves full source and runtime values while retaining 15 significant digits',async()=>{
+ const raw=await readFile(new URL('public/counterline-score/after-the-rain-owner-original.json',root),'utf8'),input=JSON.parse(raw),before=intentAudioPlan(input);
+ const {original,comparison,report}=await makeOwnerEvidence();
+ assert.deepEqual(report.precision.fields,['variants[].events[].hz','variants[].events[].gain']);assert.equal(report.precision.derivedAcousticSignificantDigits,15);assert.match(report.precision.scope,/Report display only/);
+ assert.equal(await readFile(new URL('public/counterline-score/after-the-rain-owner-original.json',root),'utf8'),raw);
+ assert.deepEqual(original,input);assert.deepEqual(original.sources,comparison.sources);assert.deepEqual(intentAudioPlan(input),before);
+ let roundedFields=0;
+ for(const [index,composition] of [original,comparison].entries()){
+  const plan=intentAudioPlan(composition),display=report.variants[index];
+  for(const [eventIndex,event] of plan.events.entries()){
+   const row=display.events[eventIndex];
+   assert.equal(row.musicalTime,event.impact.time-plan.preRoll);assert.equal(row.sourceTime,event.originalTime);
+   for(const field of ['hz','gain']){
+    const exact=event.impact[field],shown=row[field];
+    assert.equal(shown,Number(exact.toPrecision(15)));
+    assert.ok(Math.abs(shown-exact)<=Math.abs(exact)*5e-15,`${field} report precision exceeded 15 significant digits`);
+    if(shown!==exact)roundedFields++;
+   }
+  }
+ }
+ assert.ok(roundedFields>0,'The report applies display precision rather than mutating full-precision plans.');
+});
+
 test('Score drag preview, exact numerical placement and both fit operations reproduce the owner boundary',async()=>{
  const {original,comparison,report}=await makeOwnerEvidence();
  const score=intentToScore(original,{grid:{bpm:120,subdivision:2,snap:true,view:'beats'}}),context=prepareScoreEditing(score);

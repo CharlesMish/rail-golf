@@ -7,7 +7,7 @@ Open **Your After the rain** first. This is your submitted arrangement, imported
 3. Try **Fit after previous flight**. Inspect the preview, then Apply. **Find next fitting gap** looks forward from the pending entrance and keeps the whole repeated contribution together.
 4. Set a common BPM if useful, or choose Seconds and leave Snap off. BPM changes the reference grid only. Numerical placements remain exact; their Snap button is explicit. Fit can preserve an exact boundary between beats.
 5. Try a modest playback-rate change on a selected phrase. Its pitches stay put; its captured motion and impact intervals change together. Resonator tails retain their natural decay. The original capture remains independently exportable.
-6. Compare **Original surface pitches** or **Original rates ·1×** in the transport. Original-rate comparison is read-only; return to Selected playback rates to edit. Some tightly placed adjusted arrangements cannot fit at1×; that comparison refuses playback and explains why.
+6. Compare **Original surface pitches** or **Original rates · 1×** in the transport. Original-rate comparison is read-only; return to Selected playback rates to edit. Some tightly placed adjusted arrangements cannot fit at 1×; that comparison refuses playback and explains why.
 
 Undo/Redo recover arrangement edits during this visit. Save a composition and export JSON before changing devices or preview URLs. WAV includes full approach pre-roll and natural tails. Loading/importing/reloading never starts music.
 

@@ -58,3 +58,11 @@ Both original and exact-fit comparison have:
 Only the three derived higher-reply attacks and its complete recorded flight move 0.15 seconds earlier. The final foundation still determines total duration. Counts are event-plan measurements, not browser resource measurements or loudness/listening evidence. The 36-attack budget is unchanged.
 
 `owner-evidence.json` contains complete concise source hashes, exact boundaries, positive/negative placements, derived event timings and before/after plan summaries. `scripts/counterline-score/owner-evidence.mjs` reproduces it without creating a physics scene or synthesizing replacement contact data.
+
+## Report precision across supported Node versions
+
+Hosted CI on Node 22.13.0 exposed a final-bit difference in derived acoustic gain compared with local Node 24.22.3: `0.15839369125275798` versus `0.158393691252758`. The physical source bytes, original/acoustic source hashes, exact placement timings and editable comparison were unchanged. This is a report serialization difference, not a different contact, source capture or arrangement result.
+
+The report now explicitly declares 15 significant decimal digits for its derived event `hz` and `gain` display fields. Every other field retains its existing precision. Runtime/audio plans, source captures, original pitches/gains, hashes and the two editable composition files remain unrounded. The byte-exact report regeneration test remains in place; an additional regression checks the narrow display-only precision boundary, full source/runtime equality and a maximum relative display error of 5×10⁻¹⁵. No physics or acoustic-engine code changes were required.
+
+The seven focused owner tests pass on both Node 24.22.3 and official Node 22.13.0. The latter was run with `npm exec --yes --package=node@22.13.0 -- node --test tests/counterline-score-owner.test.mjs`, without changing repository dependency inputs. This confirms exact fixture regeneration across the two measured versions; it is not a promise of byte-identical acoustic math across every JavaScript engine.

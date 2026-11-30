@@ -13,9 +13,14 @@ export const OWNER_RAIN_CLIP='clip-c8fb5f90-3ad3-4c1d-83ff-d902cb7426ba';
 export const OWNER_REPLY_CLIP='higher-answer';
 const hash=value=>createHash('sha256').update(typeof value==='string'||Buffer.isBuffer(value)?value:JSON.stringify(value)).digest('hex');
 const captured=source=>({line:source.line,acoustics:source.acoustics});
+// Different supported JavaScript engines can differ in the last binary64 bit
+// of derived acoustic math. Round report display fields only, never the runtime
+// plan, original source, hashes, event times or editable comparison document.
+const reportPrecision=Object.freeze({derivedAcousticSignificantDigits:15,fields:['variants[].events[].hz','variants[].events[].gain'],scope:'Report display only; source records, hashes, event times, runtime plans and arrangement documents remain unrounded.'});
+const acousticDisplay=value=>Number(value.toPrecision(reportPrecision.derivedAcousticSignificantDigits));
 function summary(value){
  const p=intentAudioPlan(value);
- return {id:value.id,preRoll:p.preRoll,physicalDuration:p.physicalDuration,fullAudioDuration:p.duration,instances:p.instances.length,attacks:p.attacks,overlappingAttacks:p.overlap,sourceNodes:p.sourceNodes,flights:p.instances.map(i=>({instance:i.id,clip:i.clipId,part:i.part.id,launch:i.start-p.preRoll,landing:i.end-p.preRoll})),events:p.events.map(e=>({instance:e.instanceId,part:e.partId,musicalTime:e.impact.time-p.preRoll,sourceTime:e.originalTime,piece:e.impact.piece,note:e.impact.note,hz:e.impact.hz,gain:e.impact.gain}))};
+ return {id:value.id,preRoll:p.preRoll,physicalDuration:p.physicalDuration,fullAudioDuration:p.duration,instances:p.instances.length,attacks:p.attacks,overlappingAttacks:p.overlap,sourceNodes:p.sourceNodes,flights:p.instances.map(i=>({instance:i.id,clip:i.clipId,part:i.part.id,launch:i.start-p.preRoll,landing:i.end-p.preRoll})),events:p.events.map(e=>({instance:e.instanceId,part:e.partId,musicalTime:e.impact.time-p.preRoll,sourceTime:e.originalTime,piece:e.impact.piece,note:e.impact.note,hz:acousticDisplay(e.impact.hz),gain:acousticDisplay(e.impact.gain)}))};
 }
 
 export async function makeOwnerEvidence(){
@@ -38,6 +43,7 @@ export async function makeOwnerEvidence(){
   catch(error){return {start,accepted:false,physicalGap:start-replyAnchor.time-rainLanding,error:error.message};}
  });
  const report={format:'rail-golf-owner-score-evidence',version:1,authority:{foundation:'e722e9950d86e0943daaff033e20366db6d959c1',ownerPlayedRuntime:'e54fc3378a9d54e7e3e93706b372e25a5e400097',sourceFile:originalPath,sourceBytes:bytes.length,sourceSHA256:hash(bytes),evidence:'Owner-provided actual capture records; independently validated and compiled. No fresh physics simulation, rendered inspection or listening is claimed by this report.'},sources:original.sources.map(s=>({id:s.id,name:s.name,line:s.line.id,world:s.line.worldSnapshot.world.id,build:s.line.worldSnapshot.build,createdAt:s.line.createdAt,physicalAndAcousticSHA256:hash(captured(s)),originalDemoSourceUnchanged:legacy.sources.some(old=>old.id===s.id&&JSON.stringify(captured(old))===JSON.stringify(captured(s))),sourceElapsed:s.line.terminal.elapsed,impactCount:s.line.performance.impacts.length,anchor:intentPhraseAnchor(s).time,acousticProfile:s.acoustics?.profile??null})),ownerTiming:{partId:rainClip.partId,rainClip:rainClip.id,rainLaunch,rainFirstImpact:rainClip.start,rainLastNote,rainLanding,replyClip:replyClip.id,replyApproach:replyAnchor.time,earliestReplyImpact:exactFit,ownerReplyImpact:replyClip.start,ownerGap:replyClip.start-replyAnchor.time-rainLanding,cases},comparison:{id:comparison.id,changes:[{clipId:replyClip.id,field:'start',before:replyClip.start,after:exactFit}],sourcesUnchanged:JSON.stringify(comparison.sources)===JSON.stringify(original.sources),allOtherSettingsUnchanged:JSON.stringify({...comparison,id:original.id,name:original.name,clips:comparison.clips.map(c=>c.id===replyClip.id?{...c,start:replyClip.start}:c)})===JSON.stringify(original)},variants:[summary(original),summary(comparison)]};
+ report.precision=reportPrecision;
  return {original,comparison,report};
 }
 
