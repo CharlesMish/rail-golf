@@ -4,7 +4,7 @@ The useful advance is a common musical language for the ruler and the editor. Ba
 
 ## Authority and delivery
 
-Starting authority: PR96 at `b49daa25a6b3723f19a45b36a4dad8298e3812d8`; owner-played runtime `b061cd1fe4273e3148c193dce85f8e182ebe3bcc`. New branch `research/musical-placement-sextet-20261130`, new route `/lab/counterline-placement`. Production main remains `4a2be20984da4e50d7f87f37e59d7d61ff384e2c`. The exact published source, draft PR and pinned non-production preview will be recorded in the publication section and PR body. No production merge or deployment is performed.
+Starting authority: PR96 at `b49daa25a6b3723f19a45b36a4dad8298e3812d8`; owner-played runtime `b061cd1fe4273e3148c193dce85f8e182ebe3bcc`. New branch `research/musical-placement-sextet-20261130`, new route `/lab/counterline-placement`. Production main remains `4a2be20984da4e50d7f87f37e59d7d61ff384e2c`. Published runtime: `93977744500a00643ca6434d55d2b58c0a2ea221`, [draft PR97](https://github.com/CharlesMish/rail-golf/pull/97). [Pinned audition](https://397780c0-rail-golf.charlesmish.workers.dev/lab/counterline-placement). See [publication receipt](PUBLICATION.md) for hosted checks, exact tree equivalence and final documentation authority. No production merge or deployment is performed.
 
 See [authority and owner evidence](AUTHORITY.md). All seven instruments, historical physical/acoustic captures, prior route files and prior pinned previews remain preserved. The sole existing discovery UI change is an additional code-owned return destination. Shared model/Film changes are explicitly bounded and preserve historical defaults.
 

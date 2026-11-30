@@ -15,7 +15,7 @@
 | Rendered HTML/CSS | Desktop and 1280x620, 390x844, 844x390 viewport checks |
 | Rendered physical Film | Unavailable: browser WebGL initialization fails |
 
-The full build plus test invocation is equivalent to the repository `npm test` command, split only to retain concise logs. Environment Node 24; hosted CI is a separate Node 22 check recorded in the PR. No physics, recognition or budget expectations were weakened. The unsupported future-version fixture moves from version 2 to 3 because version 2 is now deliberately defined; explicit tests retain v1 four-part and legacy rejection contracts.
+The full build plus test invocation is equivalent to the repository `npm test` command, split only to retain concise logs. Environment Node 24; hosted CI independently passed on Node 22.13.0; see [publication receipt](PUBLICATION.md). No physics, recognition or budget expectations were weakened. The unsupported future-version fixture moves from version 2 to 3 because version 2 is now deliberately defined; explicit tests retain v1 four-part and legacy rejection contracts.
 
 Independent final source review verified 74 baseline blobs unchanged: all `worlds/`, all pre-existing `public/` captures/compositions, physics/model/resonance/recording runtimes, Chamber/Score/Intent audio runtimes and seven-instrument registration. Historical Score route files are unchanged. The shared discovery UI only adds a code-owned return destination type. Shared Film and Score-model modifications are bounded by explicit opt-in, with legacy tests retained.
 

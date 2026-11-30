@@ -7,11 +7,17 @@
 - Two bars at 90 BPM displays `5.333333333333333` seconds; changing units shows eight beats and the same exact seconds.
 - Reducing the motif repeat to one bar immediately exposes the complete-flight conflict and disables Apply. The committed arrangement remains unchanged.
 - With automatic entrance snapping OFF, explicitly snapping 5.5-second repeat spacing to a half-beat grid produces `5.666666666666667` seconds, leaving the first impact at musical zero.
-- Duplicating the motif at the next bar proposes an 8-second musical entrance, correctly conflicts with the preceding full flight, and shows a separate red ghost. Fit copy to nearest grid proposes 9.333333333333334 seconds; Apply adds only that copy, Undo removes it.
+- Duplicating the motif at the next bar proposes an 8-second musical entrance, correctly conflicts with the preceding full flight, and shows a separate red ghost. Fit copy to nearest grid proposes 9.333 seconds (displayed); Apply adds only that copy, Undo removes it.
 - Separate repeats preserves both entrances. Moving the second independent contribution changes only that performance. Two Undo operations restore movement and then the original repeat group.
 - Changing reference BPM from 90 to 120 changes the repeat display from 2 to 2.6666666666666665 bars, while physical launches remain -0.758 and 4.575 seconds and flight ends remain 2.933 and 8.267 seconds.
 - Saving a sextet and reloading retains six parts and the saved item. Audio remains uncreated, idle, with zero scheduled events. Explicit Stop during pre-roll leaves no active nodes; the pending count is an audit count of unplayed events, not a running queue.
 - Original-rate comparison renders the selected 1.25x motif at 1x without changing the stored interpretation. Tuning, original pitch comparison and part controls remain inherited.
+
+Additional hosted/local interaction checks:
+
+- Hairpin placed at bar 3 at 90 BPM previews its first impact at 5.333 s, with launch at 4.542 s and flight end 10.925 s. Its approach is not mistaken for the musical entrance.
+- The owner exact-fit comparison rejects an 11.25-second entrance inline. With entrance snapping enabled, **Fit after previous flight** still proposes the exact between-grid boundary `11.349999999999913`, preserving launch `10.275` seconds. Snapping does not silently override exact Fit.
+- Keyboard ArrowRight moves the selected contribution and Undo restores it. Browser JSON export is Score v2 with six independent sources; source, tuning and part objects compare exactly equal to the fixture after arrangement edits.
 
 ## Actual audio
 
