@@ -1,6 +1,6 @@
 # Verification — Acoustic Foundry
 
-Development checkpoint, 2026-12-08. Final publication and check receipt will be recorded separately.
+Final report, 2026-12-08. Exact runtime and hosted checks: [publication receipt](PUBLICATION.md).
 
 ## Evidence boundaries
 
@@ -64,3 +64,5 @@ The existing sextet studio was opened independently. Play beside Film started it
 CSS viewport harness checks at 1280×620, 390×844 and 844×390: controls wrap, the page scrolls to voice assignments, Film and save/export controls, and keyboard Tab from Film Stop reaches Expand film. These are rendered browser CSS sizes, not physical-phone emulation or touch-device testing. WebGL remains unavailable. No human listening or output-device latency verification is claimed.
 
 Final local suite: **911/911 passing**, no skipped tests. Build and TypeScript pass. Foundry: **75/75 actual-Havok shots across 16 worlds**. The hosted runtime's GitHub verify job and Workers preview build both passed. Further documentation-only commits preserve the pinned runtime; see publication receipt.
+
+Final runtime `314bb113701c2391ce3aafc229f6b4abeaab8f39` passed GitHub verify and Workers build. Its acoustic library is byte-identical to the fully measured first runtime. The final pinned page was opened, matched A/B prepared, shared playback stopped without error, and an exported interpretation restored a deliberately changed voice assignment silently.

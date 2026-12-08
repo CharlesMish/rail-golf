@@ -2,9 +2,11 @@
 
 The useful extension is **a reversible voice assignment over a physical performance**, not a new collision material. This checkpoint provides three contrasting donor voices beside exact Original playback, per-part assignments, solo audition, complete-tail matched A/B, WAV, portable interpretation JSON and a shared Film transport. It deliberately remains a separate listening environment while the existing seven physical instruments and composition editor stay intact.
 
+[Open the pinned audition](https://d25a2e8d-rail-golf.charlesmish.workers.dev/lab/counterline-acoustic) · [Draft PR99](https://github.com/CharlesMish/rail-golf/pull/99) · Runtime `314bb113701c2391ce3aafc229f6b4abeaab8f39`.
+
 Route: `/lab/counterline-acoustic`. Existing composition route: `/lab/counterline-placement` now also has Play/Stop beside Film. Both button locations call the same controller.
 
-Read [owner guide](OWNER-GUIDE.md), [format and acoustic contract](CONTRACT.md), [verification](VERIFICATION.md), and the eventual publication receipt for pinned source/preview authority.
+Read [owner guide](OWNER-GUIDE.md), [format and acoustic contract](CONTRACT.md), [verification](VERIFICATION.md), and [publication receipt](PUBLICATION.md) for pinned source/preview authority.
 
 ## Creative choice
 
