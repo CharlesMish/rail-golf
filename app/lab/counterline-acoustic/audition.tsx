@@ -30,7 +30,7 @@ export default function AcousticFoundry(){
  useEffect(()=>{const hidden=()=>{if(document.hidden){generation.current++;abort.current?.abort();setBusy(false);setPlaying(false);setStatus('Paused work on focus loss. Press Play explicitly to restart.');}};document.addEventListener('visibilitychange',hidden);return()=>document.removeEventListener('visibilitychange',hidden);},[]);
  async function play(which:'original'|'voiced'){
   if(!heard||!original)return;stop();setError('');const token=generation.current;const input=which==='original'?original:heard;
-  try{const selectedPlan=acousticPlan(input);const options={onState:(notice:{status:string;detail:string})=>{if(token!==generation.current||!alive.current)return;setStatus(notice.detail||notice.status);setPlaying(notice.status==='playing');}};
+  try{const selectedPlan=acousticPlan(input);const options={onState:(notice:{status:string;detail:string})=>{if(token!==generation.current||!alive.current)return;setStatus(notice.detail||notice.status);setPlaying(notice.status==='playing');if(notice.status==='finished'){position.current=player.current?.state().elapsed??position.current;setTime(position.current);}}};
    const active=matched&&comparison?createMatchedAcousticAudio(comparison[which].buffer,selectedPlan,comparison.match[which],options):createAcousticAudio(options);player.current=active;setSide(which);position.current=0;setTime(0);
    if(await active.prepare()&&token===generation.current){if(!active.play(input))throw Error(active.state().audit.detail||'Playback could not start.');setAudit(active.state());}
   }catch(e){if(token===generation.current)setError(msg(e));}

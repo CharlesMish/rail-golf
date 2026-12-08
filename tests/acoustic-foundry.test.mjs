@@ -16,7 +16,7 @@ class Context{sampleRate=44100;nodes=[];destination=new Node();state='running';c
 
 test('Original plan is identical; physical sources, timing, pitches, gains, tuning and rates survive revoicing',()=>{
  const before=JSON.stringify(score),a=acousticInterpretation(score),legacy=scoreAudioPlan(score),original=acousticPlan(a);
- assert.deepEqual(original.events.map(({voiceId,lifetime,graphNodes,...e})=>e),legacy.events);
+ assert.deepEqual(original.events.map(({voiceId,lifetime,graphNodes,...e})=>{assert.equal(voiceId,'original-v1');assert.equal(lifetime,2.4);assert.ok(graphNodes>e.nodes);return e;}),legacy.events);
  for(const id of ids){const interpretation=acousticInterpretation(score);interpretation.assignments[0].voiceId=id;const changed=acousticPlan(interpretation);assert.equal(changed.attacks,legacy.attacks);for(let i=0;i<changed.events.length;i++){const e=changed.events[i],old=legacy.events[i];for(const key of ['time','hz','gain','piece'])assert.equal(e.impact[key],old.impact[key]);assert.equal(e.playbackRate,old.playbackRate);}assert.deepEqual(changed.score.sources,legacy.score.sources);}
  assert.equal(JSON.stringify(score),before);
 });
