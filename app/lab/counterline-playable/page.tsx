@@ -5,6 +5,7 @@ const links=[
  {href:'/lab/counterline-playable/original',label:'Original seven, direct controls'},
  {href:'/lab/counterline-playable/shortlist',label:'Shortlist six, direct controls'},
  {href:'/lab/counterline-placement/discover',label:'Original seven, classic controls'},
+ {href:'/lab/bow-court',label:'Bow Court (geometry study)'},
  {href:'/lab/counterline-placement',label:'Composition studio'},
 ];
 

@@ -25,6 +25,12 @@ Open `/lab/counterline-playable`.
 
 **Rain Garden.** Rain Step is still on its own page, unchanged. Here its courts have neighbours. Play the Starting setup, then the Original opening (Rain Step's). Is the garden more to explore, or more clutter in the same place?
 
+## And the bow
+
+Open `/lab/bow-court`. The Receiving Bow is in the middle, with pitched notes now. Fire the opening, then move the aim a little at a time toward one side and keep going. Does the bow feel like it is choosing an answer for you? The layout menu switches to the original study's bow and two plates for comparison.
+
+Bow Court lines are kept on that page's own shelf. They do not go into the Phrase Library.
+
 ## Questions worth answering
 
 - Which page made you want one more shot?
