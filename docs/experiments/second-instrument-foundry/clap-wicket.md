@@ -14,7 +14,7 @@ Reply Benches already pairs a low plate with a wall, twice, in two bays. This is
 | Quiet graze | Contacts at 0.742, 0.950, 1.183 s with gains 0.000, 0.815, 0.005 | Not a rhythm. One musical tone. Neighbors fall apart. Filed as negative. |
 | Wide miss, high carry | silent | 8/8 |
 
-The opening is the fast return. The gaps are 0.192 s and 0.250 s. All three gains are in the range of a real attack. The sensitive edge shortens the figure; it does not turn it into a different piece. The ramp-only note is the soft one, in the same range as Exchange's near-ramp solos. The bank is the loud easy single.
+The opening is the fast return: metal, then wood, then metal, G–D–G. An earlier summary called that figure wood–metal–wood. That order was wrong. The bank speaks first. The gaps are 0.192 s and 0.250 s. All three gains are in the range of a real attack. The sensitive edge shortens the figure; it does not turn it into a different piece. The ramp-only note is the soft one, in the same range as Exchange's near-ramp solos. The bank is the loud easy single.
 
 ## Acoustic personality
 

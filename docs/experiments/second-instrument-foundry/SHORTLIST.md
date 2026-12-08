@@ -8,10 +8,10 @@ Measured with the official Havok validator on kit `922b371675461f2a048432953431d
 | --- | --- |
 | Plain Song | Two loud timber singles (voiced gain 0.999) and a silent middle, each 8/8. A 2,288-shot survey on the same runtime found 846 one-note flights, 1,440 silences, two same-bank double taps, and no cross-bank phrase. One note is the instrument. |
 | Departure | Every remeasured Exchange family keeps its piece order and its published central times, 8/8. The new flight is a ramp then a side bank about 1.85 s later, 7/8. Leaving the group is a different direction, not a longer version of the cross. |
-| Clap Wicket | Bank, ramp, bank in 0.44 s, gains 0.900, 0.775, 0.539, kept by 6/8 neighbors. The two misses still keep the first two notes. A direct bank single is 8/8 at gain 0.962. |
+| Clap Wicket | Metal, wood, metal (G–D–G) in 0.44 s, gains 0.900, 0.775, 0.539, kept by 6/8 neighbors. An earlier note reversed that order. The two misses still keep the first two notes. A direct bank single is 8/8 at gain 0.962. |
 | Open Span | Ramp then far bank, skipping the plate, 8/8, with a 2.1 s gap. The plate alone and the bank alone are separate loud arrivals. Depth is a choice of landing, not a scale to finish. |
 | Far Bells | A near timber note at 0.88 s (gain 0.721) and a far metal note at 2.87 s (gain 0.821), each 8/8, and no shot in the probes that rings both. The reason to change aim is when the note happens. The far bell was rare in a coarse survey (8 of 750) and stable once found. |
-| Rain Step | The easy Rain Court phrases are intact, including the western single and the center two-note, at the original times, 8/8. The owner's seven-impact eastern dribble becomes D–A–D. That trade is real and power-sensitive (4/7). Keep the original for the long phrase; audition this for the middle voice. |
+| Rain Step | The easy Rain Court phrases are intact, including the western single and the center two-note, at the original times, 8/8. The owner's seven-impact eastern dribble becomes D–A–D: three impacts and two distinct pitches. That trade is real and power-sensitive (4/7). Keep the original for the long phrase. |
 
 ## Audition, do not treat as required
 
@@ -33,4 +33,4 @@ More pieces and longer note lists were the wrong brief to obey literally.
 
 ## Looking and listening
 
-Overview screenshots were taken in a local foundry page, desktop and a phone window. The tee and the pieces fit after the Far Bells and Glass Shelves cameras were pulled back. No audio was heard. No public audition was hosted; import the JSON files. The foundry still accepts six extra instruments at a time, so the shortlist is one visit and Glass Shelves with Faceted Arc is another.
+Overview screenshots were taken in a local foundry page, desktop and a phone window. The tee and the pieces fit after the Far Bells and Glass Shelves cameras were pulled back. No audio was heard during that pass. The six recommended instruments are now pinned at `/lab/counterline-placement/shortlist`, so they do not have to be imported. The foundry import bound is still six and was not raised. Glass Shelves and Faceted Arc stay on a separate research page.
