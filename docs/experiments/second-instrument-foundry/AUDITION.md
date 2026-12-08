@@ -2,7 +2,9 @@
 
 This is a listening order, not a set of solutions. Do not open the probe files or the evidence JSON until you have played.
 
-The seven instruments already in the game are unchanged. These studies are separate files. Import them on the Instrument Foundry page (`/lab/instrument-foundry`). The page keeps the two reference instruments and accepts six more for the visit. Reload clears the imports. Import them in two visits:
+The seven instruments already in the game are unchanged. The six recommended instruments are already loaded at `/lab/counterline-placement/shortlist`. Choose one from Musical world, fire, and add the phrase to the Library. It arrives in the composition studio at `/lab/counterline-placement`. The original seven remain at `/lab/counterline-placement/discover`. Glass Shelves and Faceted Arc are a separate research page, `/lab/counterline-placement/studies`, and they are not the recommended collection.
+
+The Instrument Foundry page still accepts six imported files for a visit. You do not need that path for these instruments. If you do import by hand, the two visits are:
 
 1. Departure, Rain Step, Plain Song, Clap Wicket, Open Span, Far Bells.
 2. Reload. Then Glass Shelves, Faceted Arc, and, when you want a comparison, the original Exchange and Rain Court files:

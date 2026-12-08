@@ -7,7 +7,7 @@ Official evidence is actual Havok through `scripts/instrument-foundry/validate.m
 
 ## Read next
 
-- [Audition guide](AUDITION.md) — spoiler-free
+- [Audition guide](AUDITION.md) — spoiler-free. The six recommended instruments are pinned at `/lab/counterline-placement/shortlist`.
 - [Shortlist](SHORTLIST.md)
 - [Departure, compared with Exchange](exchange-comparison.md)
 - [Rain Step, compared with Rain Court](rain-court-comparison.md)

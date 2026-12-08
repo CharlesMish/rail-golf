@@ -27,13 +27,13 @@ The same setup as the owner's seven-impact flight now hits the plate on the way 
 
 D4 at 2.642 s (gain 0.365), A4 at 3.550 s (gain 0.293), D4 at 4.983 s (gain 0.259). Flight 6.950 s. Two redirects, three musical impacts. The middle note is a different pitch, on a different surface, with a healthy gain. The long E-then-D dribble does not happen, because the plate turns the first hop back onto the near ramp.
 
-Neighbors: 4 of 7 valid. Origin plus half a meter is outside the carriage limit and is rejected, not clamped. A little more elevation continues into a longer figure. A little less power is only the first D. A little more power reaches the far ramp again after several Ds. Power was already the fragile control on the seven-note phrase. The plate does not fix that. It changes what the aligned shot is: three pitches in seven seconds instead of two pitches in thirteen.
+Neighbors: 4 of 7 valid. Origin plus half a meter is outside the carriage limit and is rejected, not clamped. A little more elevation continues into a longer figure. A little less power is only the first D. A little more power reaches the far ramp again after several Ds. Power was already the fragile control on the seven-note phrase. The plate does not fix that. It changes what the aligned shot is: D–A–D, three impacts and two distinct pitches, in seven seconds. The original eastern phrase was seven impacts and two pitches across nearly thirteen seconds.
 
 The underpowered neighbor of that shot is its own probe. Its center is one D. One power neighbor, the step back up to 0.29, is the three-note phrase again. The boundary is one detent wide, and it is labeled as a miss rather than as a second promise.
 
 ## What was rejected
 
-A six-piece "closer court," with two facing pairs and a high plate over one of them, was surveyed for 700 high shots. Singles were common. Two-note answers existed. The high plate sometimes inserted a third pitch and sometimes did not (4/9 at the best center, and one of those notes was quiet). Some flights rattled one ramp many times, including a 13-impact run of mostly the same pitch. That is more contacts without a new reason to fire. It was not shipped.
+A six-piece "closer court," with two facing pairs and a high plate over one of them, was surveyed for 700 high shots. Singles were common. Two-note answers existed. The high plate sometimes inserted another pitch and sometimes did not (4/9 at the best center, and one of those notes was quiet). Some flights rattled one ramp many times, including a 13-impact run of mostly the same pitch. That is more contacts without a new reason to fire. It was not shipped.
 
 Putting the plate on the center of the eastern answer was also rejected. At x = 11 m it stole the robust D–E opening and scattered its neighbors. At x = 12.5 m the opening is untouched and only the aligned hop, which already passes about a meter farther out, meets the plate.
 
@@ -43,4 +43,4 @@ Not part of the JSON. Rain Court's ramps stay timber and metal as authored. The 
 
 ## Judgment
 
-Rain Step earns one plate, with a limit. It does not make high shots easier, and it removes the seven-impact phrase from this world. Players who want that phrase still have original Rain Court. What the plate contributes is a third pitch in the flight the owner already aims, without touching the singles or the center answer. Whether the shorter three-pitch line is more rewarding than the long decay is a listening question. The physics case for shipping both worlds is that they are no longer the same instrument.
+Rain Step earns one plate, with a limit. It does not make high shots easier, and it removes the seven-impact phrase from this world. Players who want that phrase still have original Rain Court. What the plate contributes is a middle impact on a second pitch, A, between two Ds. That is three impacts and two pitches, not a third pitch and not a longer scale. The singles and the center answer are untouched. Whether the shorter line is more rewarding than the long decay is a listening question. The physics case for shipping both worlds is that they are no longer the same instrument.
