@@ -1,0 +1,66 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "high-shelf",
+      "family": "A moderate high arc meets only the upper plate.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 6,
+        "elevation": 40,
+        "charge": 0.45
+      }
+    },
+    {
+      "id": "mid-shelf",
+      "family": "A higher arc meets only the middle plate.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 6,
+        "elevation": 52,
+        "charge": 0.45
+      }
+    },
+    {
+      "id": "low-shelf",
+      "family": "A still higher arc meets only the lowest plate.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 6,
+        "elevation": 58,
+        "charge": 0.55
+      }
+    },
+    {
+      "id": "between",
+      "family": "A central high arc falls between the shelves.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 55,
+        "charge": 0.5
+      }
+    },
+    {
+      "id": "too-low",
+      "family": "A low shot passes under the shelves.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 12,
+        "charge": 0.4
+      }
+    }
+  ]
+}
