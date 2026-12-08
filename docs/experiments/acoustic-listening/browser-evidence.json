@@ -1,0 +1,155 @@
+{
+  "format": "acoustic-listening-browser-evidence",
+  "version": 1,
+  "runtime": "d7d51dbbccc4fd22c9d0f1a7e13645f864cdbd1e",
+  "environment": "Hosted Chrome Web Audio; WebGL unavailable. Numerical measurements, not subjective listening.",
+  "provenance": "Condensed transcription of observed browser reports and downloaded WAV analysis. Original browser downloads were lost when the research workspace was replaced after an interrupted file-picker operation. Reproduce from the pinned audition; do not treat this file as a raw browser trace.",
+  "liveDamped": {
+    "attacks": 28,
+    "attackOverlap": 7,
+    "bufferSeconds": 0.1,
+    "audioOrigin": 0.32058956916099773,
+    "lateEvents": [],
+    "scheduledTargetsExact": true,
+    "elapsed": 27.947186716447067,
+    "pending": 0,
+    "active": false,
+    "contextAfterCompletion": "uncreated",
+    "sources": {
+      "started": 288,
+      "endedNaturally": 288,
+      "cleanedByInterruption": 0,
+      "active": 0
+    },
+    "byPart": {
+      "motif": 100,
+      "gesture": 48,
+      "arch": 49,
+      "chord": 39,
+      "low-answer": 26,
+      "foundation": 26
+    },
+    "preRollStop": {
+      "started": 0,
+      "pendingAtStop": 28,
+      "active": false,
+      "contextReleased": true
+    }
+  },
+  "liveRosewood": {
+    "fullNaturalCompletionObserved": true,
+    "sourceLedgerNotRecovered": true
+  },
+  "offline": {
+    "sampleRate": 44100,
+    "channels": 2,
+    "marimba": {
+      "peak": 0.056383900344371796,
+      "rms": [
+        0.007087311367038533,
+        0.005611066151940779
+      ],
+      "frames": 1770027,
+      "duration": 40.13666666666666,
+      "clippedSamples": 0,
+      "renderMilliseconds": [
+        2294.8,
+        2401.2
+      ]
+    },
+    "damped": {
+      "peak": 0.056371502578258514,
+      "rms": [
+        0.004083557781041735,
+        0.0032724459011066595
+      ],
+      "frames": 1232471,
+      "duration": 27.94718820861678,
+      "clippedSamples": 0,
+      "renderMilliseconds": 1067
+    },
+    "rosewood": {
+      "peak": 0.06693567335605621,
+      "rms": [
+        0.006847111292445912,
+        0.005412386492227462
+      ],
+      "frames": 1660856,
+      "duration": 37.661133786848076,
+      "clippedSamples": 0,
+      "renderMilliseconds": 1996.8
+    },
+    "matched": {
+      "marimbaVsDamped": {
+        "a": 0.4830601829888729,
+        "b": 1
+      },
+      "marimbaVsRosewood": {
+        "a": 0.93527477731848,
+        "b": 1
+      },
+      "method": "Whole-rendition energy, attenuation only; not perceptual loudness"
+    }
+  },
+  "calibration": {
+    "cases": 27,
+    "rendersPerCase": 2,
+    "midi": [
+      48,
+      60,
+      72
+    ],
+    "syntheticFaceSpeed": [
+      4,
+      16,
+      28
+    ],
+    "voices": [
+      "heartwood-marimba-dry-v1",
+      "heartwood-rosewood-dry-v1",
+      "heartwood-marimba-damped-v1"
+    ],
+    "clippedSamples": 0,
+    "maximumRepeatPcmDifference": 0.000001909211277961731,
+    "maximumFinal10msPeak": 0,
+    "peakByVoice": {
+      "marimba": 0.2629207968711853,
+      "rosewood": 0.3424176871776581,
+      "damped": 0.2629207968711853
+    },
+    "maximumEnergyFractionAfter2Seconds": {
+      "marimba": 0.06972350270784537,
+      "rosewood": 0.038535445466752305,
+      "damped": 3.760934419307719e-7
+    },
+    "dampedToNaturalFirst60msEnergyRatios": [
+      1.0000001728019723,
+      0.9999999434211799,
+      0.9999999443157858,
+      1,
+      1.0000001024587089,
+      0.9999999696750346,
+      1,
+      0.9999999237736039,
+      1.0000000084132876
+    ]
+  },
+  "wav": {
+    "voice": "damped",
+    "matched": true,
+    "sampleRate": 44100,
+    "channels": 2,
+    "bits": 16,
+    "frames": 1232471,
+    "duration": 27.94718820861678,
+    "quantizedPeak": 0.056365966796875,
+    "clippedSamples": 0
+  },
+  "limits": {
+    "uiImport": "Interrupted file picker: not verified",
+    "mobile": "Not reverified this round",
+    "webgl": "Unavailable",
+    "listening": "No subjective listening by agent",
+    "sparseComparison": "Rain Court two-note solo A/B rendered; detailed report not recovered"
+  }
+}
