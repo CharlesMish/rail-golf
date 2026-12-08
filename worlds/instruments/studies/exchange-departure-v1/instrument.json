@@ -1,0 +1,141 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "exchange-departure-v1",
+    "name": "Departure",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": 0
+    },
+    "objects": [
+      {
+        "id": "near-w",
+        "kind": "ramp",
+        "x": -8,
+        "z": 18,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "near-e",
+        "kind": "ramp",
+        "x": 8,
+        "z": 18,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 2
+        }
+      },
+      {
+        "id": "far-w",
+        "kind": "bank",
+        "x": -8,
+        "z": 32,
+        "yaw": -30,
+        "voice": {
+          "material": "metal",
+          "degree": 1
+        }
+      },
+      {
+        "id": "far-e",
+        "kind": "bank",
+        "x": 8,
+        "z": 32,
+        "yaw": 30,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      },
+      {
+        "id": "far-c",
+        "kind": "bank",
+        "x": 0,
+        "z": 46,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 4
+        }
+      },
+      {
+        "id": "side-w",
+        "kind": "bank",
+        "x": -23,
+        "z": 40,
+        "yaw": 90,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      },
+      {
+        "id": "side-e",
+        "kind": "bank",
+        "x": 23,
+        "z": 40,
+        "yaw": 90,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 18,
+        "charge": 0.6
+      },
+      "fixed": [
+        "far-c",
+        "far-e",
+        "far-w",
+        "near-e",
+        "near-w",
+        "side-e",
+        "side-w"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "The ramps and inward banks are still here, and a metal bank stands wide to either side. A low shot can leave the group. The pieces stay where they are. There is no target.",
+  "sourceBuild": "922b371675461f2a048432953431dfd54ee48e5b",
+  "opening": {
+    "railIndex": 1,
+    "originX": -8,
+    "yaw": -16,
+    "elevation": 8,
+    "charge": 0.45
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 5,
+      "z": 18
+    },
+    "radius": 88,
+    "yaw": 0,
+    "elevation": 22
+  }
+}

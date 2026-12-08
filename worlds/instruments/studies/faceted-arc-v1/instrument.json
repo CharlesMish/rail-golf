@@ -1,0 +1,105 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "faceted-arc-v1",
+    "name": "Faceted Arc",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -8
+    },
+    "objects": [
+      {
+        "id": "bend-1",
+        "kind": "bank",
+        "x": -16,
+        "z": 22,
+        "yaw": 50,
+        "voice": {
+          "material": "metal",
+          "degree": 0
+        }
+      },
+      {
+        "id": "bend-2",
+        "kind": "bank",
+        "x": -6,
+        "z": 30,
+        "yaw": 20,
+        "voice": {
+          "material": "metal",
+          "degree": 1
+        }
+      },
+      {
+        "id": "bend-3",
+        "kind": "bank",
+        "x": 6,
+        "z": 34,
+        "yaw": -20,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      },
+      {
+        "id": "bend-4",
+        "kind": "bank",
+        "x": 16,
+        "z": 26,
+        "yaw": -55,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 12,
+        "charge": 0.7
+      },
+      "fixed": [
+        "bend-1",
+        "bend-2",
+        "bend-3",
+        "bend-4"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": null
+  },
+  "invitation": "Four metal banks stand in a broken curve. The curve is only flat faces set at angles. There is no target.",
+  "sourceBuild": "922b371675461f2a048432953431dfd54ee48e5b",
+  "opening": {
+    "railIndex": 1,
+    "originX": -8,
+    "yaw": 0,
+    "elevation": 12,
+    "charge": 0.7
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 5,
+      "z": 26
+    },
+    "radius": 80,
+    "yaw": -40,
+    "elevation": 34
+  }
+}

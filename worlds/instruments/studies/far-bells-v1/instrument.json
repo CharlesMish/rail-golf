@@ -1,0 +1,81 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "far-bells-v1",
+    "name": "Far Bells",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -8
+    },
+    "objects": [
+      {
+        "id": "near-bell",
+        "kind": "bank",
+        "x": -8,
+        "z": 22,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "far-bell",
+        "kind": "bank",
+        "x": 10,
+        "z": 74,
+        "yaw": 0,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": -10,
+        "elevation": 12,
+        "charge": 0.35
+      },
+      "fixed": [
+        "far-bell",
+        "near-bell"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "A timber bank stands near the tee, off to the left. A metal bank stands far up on the right. You can arrive soon, or much later.",
+  "sourceBuild": "922b371675461f2a048432953431dfd54ee48e5b",
+  "opening": {
+    "railIndex": 1,
+    "originX": -8,
+    "yaw": -10,
+    "elevation": 12,
+    "charge": 0.35
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 5,
+      "z": 26
+    },
+    "radius": 100,
+    "yaw": -18,
+    "elevation": 40
+  }
+}
