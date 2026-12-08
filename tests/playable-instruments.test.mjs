@@ -9,12 +9,13 @@ import {validateInstrumentProbes} from '../scripts/instrument-foundry/validate.m
 import {beats,relationship} from '../scripts/playable-instruments/survey.mjs';
 
 const json=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
-const ids=['cloister-v1','rain-garden-v1'];
+const ids=['answering-bow-v1','cloister-v1','rain-garden-v1'];
+const dir=id=>id==='answering-bow-v1'?'curved':'playable';
 
 test('the playable workshop holds only the new and revised instruments',()=>{
  const catalog=playableInstruments();
  assert.deepEqual(catalog.map(item=>item.preset.id),ids);
- assert.deepEqual(catalog.map(item=>item.preset.name),['Cloister','Rain Garden']);
+ assert.deepEqual(catalog.map(item=>item.preset.name),['Answering Bow','Cloister','Rain Garden']);
  assert.ok(catalog.length<=INSTRUMENT_IMPORT_LIMIT);
  const elsewhere=[...shortlistInstruments(),...musicalIntentInstruments()].map(item=>item.preset.id);
  assert.equal(ids.some(id=>elsewhere.includes(id)),false,'no existing collection changes');
@@ -25,8 +26,8 @@ test('the playable workshop holds only the new and revised instruments',()=>{
 
 test('each instrument and its probes pass the unchanged foundry validators',async()=>{
  for(const id of ids){
-  const instrument=validateInstrument(await json(`../worlds/instruments/playable/${id}/instrument.json`));
-  const probes=validateInstrumentProbes(instrument,await json(`../worlds/instruments/playable/${id}/probes.json`));
+  const instrument=validateInstrument(await json(`../worlds/instruments/${dir(id)}/${id}/instrument.json`));
+  const probes=validateInstrumentProbes(instrument,await json(`../worlds/instruments/${dir(id)}/${id}/probes.json`));
   assert.ok(probes.cases.some(c=>c.kind==='negative'),'unsuccessful cases are part of the evidence');
   assert.ok(instrument.preset.objects.length<=12,'no extra capacity was needed');
  }
