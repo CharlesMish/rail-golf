@@ -1,1 +1,1 @@
-export function measureAcousticVoices(options?:{signal?:AbortSignal}):Promise<unknown>;
+export function measureAcousticVoices(options?:{signal?:AbortSignal;curated?:boolean}):Promise<unknown>;
