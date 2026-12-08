@@ -75,6 +75,27 @@ export function relationship(b){
  return seq.join(' > ')||'(silent)';
 }
 
+// Can a player deliberately reach one particular note? firstShare: the piece is the
+// first audible beat. anyShare: it sounds anywhere. Gains are its audible strikes'
+// 10th / 50th / 90th percentiles, so dynamic range is visible as well as reach.
+export function noteAccess(rows,pieces){
+ const q=(xs,f)=>xs.length?+xs.slice().sort((a,b)=>a-b)[Math.min(xs.length-1,Math.floor(f*xs.length))].toFixed(3):null;
+ return Object.fromEntries(pieces.map(piece=>{
+  let first=0,any=0;const gains=[];
+  for(const r of rows){const b=beats(r.notes);if(b[0]?.pieces.includes(piece))first++;if(b.some(x=>x.pieces.includes(piece)))any++;for(const n of r.notes)if(n.piece===piece&&n.gain>=AUDIBLE)gains.push(n.gain);}
+  return [piece,{firstShare:+(first/rows.length).toFixed(4),anyShare:+(any/rows.length).toFixed(4),gain:[q(gains,.1),q(gains,.5),q(gains,.9)]}];
+ }));
+}
+// One-step neighbour pairs where at least one shot sounds: same phrase, a different
+// sounding phrase (a meaningful change), or a change to silence.
+export function contrast(rows,byKey,key){
+ const axes=['originX','yaw','elevation','charge'],vals={};for(const a of axes)vals[a]=[...new Set(rows.map(r=>r.setup[a]))].sort((x,y)=>x-y);
+ let same=0,different=0,silence=0;
+ for(const r of rows)for(const a of axes){const i=vals[a].indexOf(r.setup[a]);if(i+1>=vals[a].length)continue;const n=byKey.get(key({setup:{...r.setup,[a]:vals[a][i+1]}}));if(!n)continue;
+  const sr=r.rel!=='(silent)',sn=n.rel!=='(silent)';if(!sr&&!sn)continue;if(r.rel===n.rel)same++;else if(sr&&sn)different++;else silence++;}
+ const t=Math.max(1,same+different+silence);
+ return {same:+(same/t).toFixed(4),differentSounding:+(different/t).toFixed(4),toSilence:+(silence/t).toFixed(4),pairs:same+different+silence};
+}
 export function summarize(rows,entry){
  const pieces=entry.world.objects.map(o=>o.id);
  const ok=rows.filter(r=>!r.rejected);
@@ -122,6 +143,9 @@ export function summarize(rows,entry){
   findable:findable.slice(0,24).map(f=>({rel:f.rel,share:f.share})),
   gridNeighbourSameRelationship:+(sameRel/pairs).toFixed(4),
   gridNeighbourSameFirstPiece:+(soundingSameFirst/Math.max(1,soundingPairs)).toFixed(4),
+  noteAccess:noteAccess(ok,pieces),
+  neighbourContrast:contrast(ok,byKey,key),
+  meanPitchesWhenSounding:+(ok.reduce((n,r)=>n+new Set(r.notes.filter(x=>x.gain>=AUDIBLE).map(x=>x.note)).size,0)/Math.max(1,audible)).toFixed(3),
   families:list.slice(0,40),
  };
 }
@@ -143,13 +167,26 @@ async function main(){
  const args=process.argv.slice(2),path=args.shift(),opt={};
  while(args.length){const k=args.shift();opt[k]=args.shift();}
  const definition=importInstrument(await readFile(path,'utf8'));
- const grid=GRIDS[opt['--grid']??'broad'];
+ // --grid local: the player's neighbourhood of the instrument's starting setup, or of --anchor '{"originX":..}'.
+ const anchor=opt['--anchor']?JSON.parse(opt['--anchor']):instrumentWorld(definition).opening;
+ const grid=opt['--grid']==='local'?localGrid(anchor):GRIDS[opt['--grid']??'broad'];
  const shard=(opt['--shard']??'0/1').split('/').map(Number);
  const t=performance.now(),{entry,rows}=await survey(definition,grid,{shard});
  if(opt['--rows']){await writeFile(opt['--rows'],JSON.stringify({instrument:entry.id,grid,shard,rows}));}
- if(shard[1]===1){const s=summarize(rows,entry);s.cpuSeconds=+((performance.now()-t)/1000).toFixed(1);s.grid=Object.fromEntries(Object.entries(grid).map(([k,v])=>[k,[v[0],v.at(-1),v.length]]));
+ if(shard[1]===1){const s=summarize(rows,entry);if(opt['--grid']==='local'){s.anchor=anchor;s.nearestFirst=nearestFirst(rows.filter(r=>!r.rejected),anchor,entry.world.objects.map(o=>o.id));}s.cpuSeconds=+((performance.now()-t)/1000).toFixed(1);s.grid=Object.fromEntries(Object.entries(grid).map(([k,v])=>[k,[v[0],v.at(-1),v.length]]));
   if(opt['--output'])await writeFile(opt['--output'],JSON.stringify(s,null,1));
   const head={...s};delete head.families;console.log(JSON.stringify(head));}
  else console.log(JSON.stringify({instrument:entry.id,shard,rows:rows.length,cpuSeconds:+((performance.now()-t)/1000).toFixed(1)}));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error(e);process.exitCode=1;});
+
+/** A player's neighbourhood: ±6° of aim, ±0.08 power and ±1 m of origin around a setup, on whole-degree and two-percent steps. */
+export function localGrid(anchor){
+ const around=(c,span,step,lo,hi)=>series(c-span,c+span,step).filter(v=>v>=lo&&v<=hi);
+ return {originX:around(anchor.originX,1,.5,-10,10),yaw:around(anchor.yaw,6,1,-70,70),elevation:around(anchor.elevation,6,1,5,85),charge:around(anchor.charge,.08,.02,0,1)};
+}
+/** Fewest detent steps (Manhattan, in grid steps) from the anchor to a setup whose first audible beat is each piece. */
+export function nearestFirst(rows,anchor,pieces){
+ const steps=r=>Math.abs(r.setup.originX-anchor.originX)/.5+Math.abs(r.setup.yaw-anchor.yaw)+Math.abs(r.setup.elevation-anchor.elevation)+Math.abs(r.setup.charge-anchor.charge)/.02;
+ return Object.fromEntries(pieces.map(piece=>{let best=null;for(const r of rows){const b=beats(r.notes);if(!b[0]?.pieces.includes(piece))continue;const d=steps(r);if(!best||d<best.steps)best={steps:Math.round(d*100)/100,setup:r.setup};}return [piece,best];}));
+}
