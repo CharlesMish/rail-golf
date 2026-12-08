@@ -16,6 +16,7 @@ export type RangePreset = {
   objects: WorldcraftObject[];
   /** Present only when this preset opts into the experimental 24-piece ceiling. */
   capacity?: 24;
+  geometry?: 'rail-golf-curved-receiver-v1';
   rules: {
     launcher: {
       fixed: boolean;
