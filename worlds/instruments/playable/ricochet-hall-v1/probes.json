@@ -1,0 +1,90 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "opening",
+      "family": "A hard low drive to the left: three walls, stepping down the hall.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -23,
+        "elevation": 8.5,
+        "charge": 0.94
+      }
+    },
+    {
+      "id": "opening-mirror",
+      "family": "The same drive to the right, on the other side's walls.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 23,
+        "elevation": 8.5,
+        "charge": 0.94
+      }
+    },
+    {
+      "id": "short-zigzag",
+      "family": "From the west end of the tee, a slower drive that crosses once and comes back.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": 10,
+        "elevation": 20,
+        "charge": 0.5
+      }
+    },
+    {
+      "id": "long-zigzag",
+      "family": "From the west end of the tee, nearly straight: four walls, faster and faster.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": 10,
+        "elevation": 11.5,
+        "charge": 0.99
+      }
+    },
+    {
+      "id": "first-wall",
+      "family": "A soft shot meets the first wall and falls.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -23,
+        "elevation": 10,
+        "charge": 0.5
+      }
+    },
+    {
+      "id": "down-the-middle",
+      "family": "Straight down the middle: the hall lets the ball through untouched.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 8,
+        "charge": 0.6
+      }
+    },
+    {
+      "id": "too-high",
+      "family": "Over the walls: silence.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -20,
+        "elevation": 35,
+        "charge": 0.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "homeward",
+      "family": "A far landing that does not end: bank, then the floor sends the ball all the way back to the near ramp.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -3,
+        "elevation": 28,
+        "charge": 0.5
+      }
+    },
+    {
+      "id": "ramp-only",
+      "family": "A shorter, flatter shot still ends on the near timber ramp alone.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 0,
+        "elevation": 6,
+        "charge": 0.27
+      }
+    },
+    {
+      "id": "skip-to-bank",
+      "family": "The ramp still lofts over the plate to the far bank; now the floor answers.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 0,
+        "elevation": 8,
+        "charge": 0.45
+      }
+    },
+    {
+      "id": "plate-lob",
+      "family": "A straight lob lands on the plate alone.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -3,
+        "elevation": 37,
+        "charge": 0.32
+      }
+    },
+    {
+      "id": "bank-alone",
+      "family": "A hard, higher drive still reaches the far bank on its own, past the floor.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -4,
+        "elevation": 17.5,
+        "charge": 0.77
+      }
+    },
+    {
+      "id": "bank-then-floor",
+      "family": "The far bank, and the floor answers it.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -3,
+        "elevation": 27.5,
+        "charge": 0.47
+      }
+    },
+    {
+      "id": "floor-first",
+      "family": "A lob that falls short of the bank lands on the floor, which throws it into the bank.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -3,
+        "elevation": 45.5,
+        "charge": 0.36
+      }
+    },
+    {
+      "id": "through-the-middle",
+      "family": "Floor, bank, floor, then back through the plate.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -1,
+        "elevation": 40,
+        "charge": 0.37
+      }
+    },
+    {
+      "id": "near-gap",
+      "family": "A lob between the ramp and the plate lands on open ground.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 50,
+        "charge": 0.28
+      }
+    },
+    {
+      "id": "wide-miss",
+      "family": "A wide low shot misses the line.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 40,
+        "elevation": 8,
+        "charge": 0.25
+      }
+    },
+    {
+      "id": "high-carry",
+      "family": "A high carry passes over everything.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 70,
+        "charge": 0.9
+      }
+    }
+  ]
+}
