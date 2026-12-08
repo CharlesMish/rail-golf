@@ -1,0 +1,81 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "plain-song-v1",
+    "name": "Plain Song",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -8
+    },
+    "objects": [
+      {
+        "id": "west",
+        "kind": "bank",
+        "x": -12,
+        "z": 24,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "east",
+        "kind": "bank",
+        "x": 12,
+        "z": 24,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 1
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 10,
+        "charge": 0.7
+      },
+      "fixed": [
+        "east",
+        "west"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "Two timber banks stand apart, one to either side. One strike can be the whole contribution. The space between them is empty.",
+  "sourceBuild": "922b371675461f2a048432953431dfd54ee48e5b",
+  "opening": {
+    "railIndex": 1,
+    "originX": -8,
+    "yaw": 0,
+    "elevation": 10,
+    "charge": 0.7
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 5,
+      "z": 26
+    },
+    "radius": 64,
+    "yaw": 48,
+    "elevation": 34
+  }
+}
