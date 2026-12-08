@@ -9,13 +9,13 @@ import {validateInstrumentProbes} from '../scripts/instrument-foundry/validate.m
 import {beats,relationship} from '../scripts/playable-instruments/survey.mjs';
 
 const json=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
-const ids=['answering-bow-v1','cloister-v1','rain-garden-v1'];
+const ids=['answering-bow-v1','ricochet-hall-v1','open-span-floor-v1','cloister-v1','rain-garden-v1'];
 const dir=id=>id==='answering-bow-v1'?'curved':'playable';
 
 test('the playable workshop holds only the new and revised instruments',()=>{
  const catalog=playableInstruments();
  assert.deepEqual(catalog.map(item=>item.preset.id),ids);
- assert.deepEqual(catalog.map(item=>item.preset.name),['Answering Bow','Cloister','Rain Garden']);
+ assert.deepEqual(catalog.map(item=>item.preset.name),['Answering Bow','Ricochet Hall','Open Span, Far Floor','Cloister','Rain Garden']);
  assert.ok(catalog.length<=INSTRUMENT_IMPORT_LIMIT);
  const elsewhere=[...shortlistInstruments(),...musicalIntentInstruments()].map(item=>item.preset.id);
  assert.equal(ids.some(id=>elsewhere.includes(id)),false,'no existing collection changes');
@@ -49,4 +49,13 @@ test('survey reduction merges seam hits into one beat and collapses immediate re
  assert.equal(b.length,3,'the 50 ms pair is one attack; the inaudible strike is not counted');
  assert.equal(relationship(b),'a+b > a');
  assert.equal(relationship([]),'(silent)');
+});
+
+test('Open Span, Far Floor is a successor: Open Span\'s pieces and opening are unchanged and Open Span itself is untouched',async()=>{
+ const span=await json('../worlds/instruments/studies/open-span-v1/instrument.json');
+ const next=await json('../worlds/instruments/playable/open-span-floor-v1/instrument.json');
+ assert.equal(span.preset.id,'open-span-v1');assert.equal(span.preset.objects.length,3);
+ for(const piece of span.preset.objects)assert.deepEqual(next.preset.objects.find(other=>other.id===piece.id),piece);
+ assert.deepEqual(next.preset.objects.map(piece=>piece.id).sort(),['far-floor','step-1','step-2','step-3']);
+ assert.deepEqual(next.preset.rules.launcher,span.preset.rules.launcher,'the original opening is still available');
 });
