@@ -1,0 +1,66 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "near-bell",
+      "family": "The near timber bank speaks early.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": -10,
+        "elevation": 12,
+        "charge": 0.35
+      }
+    },
+    {
+      "id": "far-bell",
+      "family": "A longer flight reaches only the distant metal bank.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": 10,
+        "elevation": 36,
+        "charge": 0.65
+      }
+    },
+    {
+      "id": "between",
+      "family": "Aim between the banks reaches ground in silence.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 20,
+        "charge": 0.5
+      }
+    },
+    {
+      "id": "short-of-far",
+      "family": "The far aim without enough carry never arrives.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": 10,
+        "elevation": 36,
+        "charge": 0.35
+      }
+    },
+    {
+      "id": "over-near",
+      "family": "A high shot clears the near bank.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": -10,
+        "elevation": 50,
+        "charge": 0.8
+      }
+    }
+  ]
+}

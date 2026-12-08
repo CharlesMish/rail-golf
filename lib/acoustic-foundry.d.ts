@@ -3,6 +3,7 @@ import type {ScoreAudioPlan} from './counterline-score-audio';
 import type {ChamberAudioMetrics,ChamberRenderOptions,createChamberAudio} from './chamber-audio';
 export type AcousticInterpretation={format:'rail-golf-acoustic-interpretation';version:1;score:ScoreComposition;assignments:{partId:string;voiceId:string}[]};
 export const ACOUSTIC_VOICES:readonly {id:string;name:string;description:string}[];
+export const PREFERRED_ACOUSTIC_IDS:readonly string[];
 export const ACOUSTIC_KEY:string;
 export const ACOUSTIC_LIMITS:Readonly<{bytes:number;runningSources:number;runningNodes:number;totalSources:number;duration:number}>;
 export type AcousticPlan=ScoreAudioPlan&{interpretation:AcousticInterpretation;peakSources:number;peakNodes:number;fullTail:number};

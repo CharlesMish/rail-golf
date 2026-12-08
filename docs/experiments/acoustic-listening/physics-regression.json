@@ -1,0 +1,351 @@
+{
+  "kind": "Actual Havok / NullEngine, not rendered performance or listening",
+  "rows": [
+    {
+      "instrument": "plain-song-v1",
+      "cases": 5,
+      "fired": 45,
+      "centralPathsMatchSubmitted": true,
+      "centralTimes": [
+        [
+          0.5666666666666671
+        ],
+        [
+          0.5666666666666671
+        ],
+        [],
+        [],
+        []
+      ],
+      "resources": {
+        "scope": "Runtime-only; excludes presentation, launcher, trails and shadows",
+        "ready": {
+          "staticBodies": 4,
+          "dynamicBodies": 0,
+          "meshes": 4,
+          "materials": 7
+        },
+        "buildCpuMs": 20.08083499999998,
+        "afterRuntime": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        },
+        "afterScene": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        }
+      },
+      "sourceHashes": {
+        "lib/instrument-foundry.js": "54e46195d84d82e37435b80419847c9e5331cf1a133816bd19100dc9345913ea",
+        "lib/worldcraft-model.js": "49adfdd7511abfbbeba78323d113e12c47c9209ad72c6b33d8216ac337bc103d",
+        "lib/worldcraft-runtime.js": "de7fcc629b648a3b9df1ab7ebece4f437eab424dab5f524af0a884b54acd98f2",
+        "lib/worldcraft-scene.js": "4eee65c5fcffb5ae110c855be1870f5c8d40b092325a68999997fb60fe3d93a5",
+        "lib/worldcraft-resonance.js": "df997b0795d85f97df361edc137912dda140224f5bc6f7951c9b4f4f5d0a2c9d",
+        "lib/counterline-recording.js": "2c435e0004ac76b78f2aacde6b867acae8035ff2733d62774b4749df53bd535f",
+        "scripts/instrument-foundry/validate.mjs": "f17f70a75356058cf4e4f6cb3668edb50e88c41d22bdc1fbcbd6f76c22adbae4"
+      }
+    },
+    {
+      "instrument": "exchange-departure-v1",
+      "cases": 10,
+      "fired": 88,
+      "centralPathsMatchSubmitted": true,
+      "centralTimes": [
+        [
+          0.8583333333333327,
+          1.549999999999997
+        ],
+        [
+          0.9166666666666659,
+          1.5333333333333303
+        ],
+        [
+          0.8333333333333328,
+          1.3083333333333311,
+          1.7083333333333297
+        ],
+        [
+          0.49166666666666736,
+          2.7666666666666595
+        ],
+        [
+          1.4916666666666638
+        ],
+        [
+          0.5166666666666673,
+          2.366666666666661
+        ],
+        [
+          0.5166666666666673,
+          2.366666666666661
+        ],
+        [
+          0.9583333333333324
+        ],
+        [],
+        []
+      ],
+      "resources": {
+        "scope": "Runtime-only; excludes presentation, launcher, trails and shadows",
+        "ready": {
+          "staticBodies": 9,
+          "dynamicBodies": 0,
+          "meshes": 9,
+          "materials": 7
+        },
+        "buildCpuMs": 23.38808599999993,
+        "afterRuntime": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        },
+        "afterScene": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        }
+      },
+      "sourceHashes": {
+        "lib/instrument-foundry.js": "54e46195d84d82e37435b80419847c9e5331cf1a133816bd19100dc9345913ea",
+        "lib/worldcraft-model.js": "49adfdd7511abfbbeba78323d113e12c47c9209ad72c6b33d8216ac337bc103d",
+        "lib/worldcraft-runtime.js": "de7fcc629b648a3b9df1ab7ebece4f437eab424dab5f524af0a884b54acd98f2",
+        "lib/worldcraft-scene.js": "4eee65c5fcffb5ae110c855be1870f5c8d40b092325a68999997fb60fe3d93a5",
+        "lib/worldcraft-resonance.js": "df997b0795d85f97df361edc137912dda140224f5bc6f7951c9b4f4f5d0a2c9d",
+        "lib/counterline-recording.js": "2c435e0004ac76b78f2aacde6b867acae8035ff2733d62774b4749df53bd535f",
+        "scripts/instrument-foundry/validate.mjs": "f17f70a75356058cf4e4f6cb3668edb50e88c41d22bdc1fbcbd6f76c22adbae4"
+      }
+    },
+    {
+      "instrument": "clap-wicket-v1",
+      "cases": 6,
+      "fired": 54,
+      "centralPathsMatchSubmitted": true,
+      "centralTimes": [
+        [
+          0.8583333333333327,
+          1.0499999999999987,
+          1.2999999999999978
+        ],
+        [
+          0.7749999999999997
+        ],
+        [
+          0.5333333333333339
+        ],
+        [
+          0.7416666666666665,
+          0.9499999999999991,
+          1.1833333333333316
+        ],
+        [],
+        []
+      ],
+      "resources": {
+        "scope": "Runtime-only; excludes presentation, launcher, trails and shadows",
+        "ready": {
+          "staticBodies": 4,
+          "dynamicBodies": 0,
+          "meshes": 4,
+          "materials": 7
+        },
+        "buildCpuMs": 20.027536000000055,
+        "afterRuntime": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        },
+        "afterScene": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        }
+      },
+      "sourceHashes": {
+        "lib/instrument-foundry.js": "54e46195d84d82e37435b80419847c9e5331cf1a133816bd19100dc9345913ea",
+        "lib/worldcraft-model.js": "49adfdd7511abfbbeba78323d113e12c47c9209ad72c6b33d8216ac337bc103d",
+        "lib/worldcraft-runtime.js": "de7fcc629b648a3b9df1ab7ebece4f437eab424dab5f524af0a884b54acd98f2",
+        "lib/worldcraft-scene.js": "4eee65c5fcffb5ae110c855be1870f5c8d40b092325a68999997fb60fe3d93a5",
+        "lib/worldcraft-resonance.js": "df997b0795d85f97df361edc137912dda140224f5bc6f7951c9b4f4f5d0a2c9d",
+        "lib/counterline-recording.js": "2c435e0004ac76b78f2aacde6b867acae8035ff2733d62774b4749df53bd535f",
+        "scripts/instrument-foundry/validate.mjs": "f17f70a75356058cf4e4f6cb3668edb50e88c41d22bdc1fbcbd6f76c22adbae4"
+      }
+    },
+    {
+      "instrument": "open-span-v1",
+      "cases": 7,
+      "fired": 63,
+      "centralPathsMatchSubmitted": true,
+      "centralTimes": [
+        [
+          0.5333333333333339
+        ],
+        [
+          0.49166666666666736,
+          2.6083333333333267
+        ],
+        [
+          0.7416666666666665
+        ],
+        [
+          1.141666666666665
+        ],
+        [
+          0.5333333333333339,
+          2.0333333333333288
+        ],
+        [],
+        []
+      ],
+      "resources": {
+        "scope": "Runtime-only; excludes presentation, launcher, trails and shadows",
+        "ready": {
+          "staticBodies": 5,
+          "dynamicBodies": 0,
+          "meshes": 6,
+          "materials": 8
+        },
+        "buildCpuMs": 36.52693299999987,
+        "afterRuntime": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        },
+        "afterScene": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        }
+      },
+      "sourceHashes": {
+        "lib/instrument-foundry.js": "54e46195d84d82e37435b80419847c9e5331cf1a133816bd19100dc9345913ea",
+        "lib/worldcraft-model.js": "49adfdd7511abfbbeba78323d113e12c47c9209ad72c6b33d8216ac337bc103d",
+        "lib/worldcraft-runtime.js": "de7fcc629b648a3b9df1ab7ebece4f437eab424dab5f524af0a884b54acd98f2",
+        "lib/worldcraft-scene.js": "4eee65c5fcffb5ae110c855be1870f5c8d40b092325a68999997fb60fe3d93a5",
+        "lib/worldcraft-resonance.js": "df997b0795d85f97df361edc137912dda140224f5bc6f7951c9b4f4f5d0a2c9d",
+        "lib/counterline-recording.js": "2c435e0004ac76b78f2aacde6b867acae8035ff2733d62774b4749df53bd535f",
+        "scripts/instrument-foundry/validate.mjs": "f17f70a75356058cf4e4f6cb3668edb50e88c41d22bdc1fbcbd6f76c22adbae4"
+      }
+    },
+    {
+      "instrument": "far-bells-v1",
+      "cases": 5,
+      "fired": 45,
+      "centralPathsMatchSubmitted": true,
+      "centralTimes": [
+        [
+          0.8749999999999993
+        ],
+        [
+          2.866666666666659
+        ],
+        [],
+        [],
+        []
+      ],
+      "resources": {
+        "scope": "Runtime-only; excludes presentation, launcher, trails and shadows",
+        "ready": {
+          "staticBodies": 4,
+          "dynamicBodies": 0,
+          "meshes": 4,
+          "materials": 7
+        },
+        "buildCpuMs": 28.207063999999946,
+        "afterRuntime": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        },
+        "afterScene": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        }
+      },
+      "sourceHashes": {
+        "lib/instrument-foundry.js": "54e46195d84d82e37435b80419847c9e5331cf1a133816bd19100dc9345913ea",
+        "lib/worldcraft-model.js": "49adfdd7511abfbbeba78323d113e12c47c9209ad72c6b33d8216ac337bc103d",
+        "lib/worldcraft-runtime.js": "de7fcc629b648a3b9df1ab7ebece4f437eab424dab5f524af0a884b54acd98f2",
+        "lib/worldcraft-scene.js": "4eee65c5fcffb5ae110c855be1870f5c8d40b092325a68999997fb60fe3d93a5",
+        "lib/worldcraft-resonance.js": "df997b0795d85f97df361edc137912dda140224f5bc6f7951c9b4f4f5d0a2c9d",
+        "lib/counterline-recording.js": "2c435e0004ac76b78f2aacde6b867acae8035ff2733d62774b4749df53bd535f",
+        "scripts/instrument-foundry/validate.mjs": "f17f70a75356058cf4e4f6cb3668edb50e88c41d22bdc1fbcbd6f76c22adbae4"
+      }
+    },
+    {
+      "instrument": "rain-step-v1",
+      "cases": 9,
+      "fired": 79,
+      "centralPathsMatchSubmitted": true,
+      "centralTimes": [
+        [
+          3.049999999999992,
+          4.550000000000016
+        ],
+        [
+          3.7333333333333227
+        ],
+        [
+          4.308333333333337
+        ],
+        [
+          3.249999999999991
+        ],
+        [
+          2.64166666666666,
+          3.54999999999999,
+          4.983333333333371
+        ],
+        [],
+        [
+          2.583333333333327
+        ],
+        [],
+        []
+      ],
+      "resources": {
+        "scope": "Runtime-only; excludes presentation, launcher, trails and shadows",
+        "ready": {
+          "staticBodies": 7,
+          "dynamicBodies": 0,
+          "meshes": 8,
+          "materials": 8
+        },
+        "buildCpuMs": 301.74047999999993,
+        "afterRuntime": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        },
+        "afterScene": {
+          "staticBodies": 0,
+          "dynamicBodies": 0,
+          "meshes": 0,
+          "materials": 0
+        }
+      },
+      "sourceHashes": {
+        "lib/instrument-foundry.js": "54e46195d84d82e37435b80419847c9e5331cf1a133816bd19100dc9345913ea",
+        "lib/worldcraft-model.js": "49adfdd7511abfbbeba78323d113e12c47c9209ad72c6b33d8216ac337bc103d",
+        "lib/worldcraft-runtime.js": "de7fcc629b648a3b9df1ab7ebece4f437eab424dab5f524af0a884b54acd98f2",
+        "lib/worldcraft-scene.js": "4eee65c5fcffb5ae110c855be1870f5c8d40b092325a68999997fb60fe3d93a5",
+        "lib/worldcraft-resonance.js": "df997b0795d85f97df361edc137912dda140224f5bc6f7951c9b4f4f5d0a2c9d",
+        "lib/counterline-recording.js": "2c435e0004ac76b78f2aacde6b867acae8035ff2733d62774b4749df53bd535f",
+        "scripts/instrument-foundry/validate.mjs": "f17f70a75356058cf4e4f6cb3668edb50e88c41d22bdc1fbcbd6f76c22adbae4"
+      }
+    }
+  ]
+}
