@@ -1,0 +1,129 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "ricochet-hall-v1",
+    "name": "Ricochet Hall",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": 0
+    },
+    "objects": [
+      {
+        "id": "west-1",
+        "kind": "bank",
+        "x": -6.5,
+        "z": 16.5,
+        "yaw": 95,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "east-1",
+        "kind": "bank",
+        "x": 6.5,
+        "z": 16.5,
+        "yaw": 85,
+        "voice": {
+          "material": "metal",
+          "degree": 1
+        }
+      },
+      {
+        "id": "west-2",
+        "kind": "bank",
+        "x": -5.0,
+        "z": 28.5,
+        "yaw": 95,
+        "voice": {
+          "material": "timber",
+          "degree": 2
+        }
+      },
+      {
+        "id": "east-2",
+        "kind": "bank",
+        "x": 5.0,
+        "z": 28.5,
+        "yaw": 85,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      },
+      {
+        "id": "west-3",
+        "kind": "bank",
+        "x": -4.0,
+        "z": 40.5,
+        "yaw": 95,
+        "voice": {
+          "material": "timber",
+          "degree": 4
+        }
+      },
+      {
+        "id": "east-3",
+        "kind": "bank",
+        "x": 4.0,
+        "z": 40.5,
+        "yaw": 85,
+        "voice": {
+          "material": "metal",
+          "degree": 0
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": -23,
+        "elevation": 8.5,
+        "charge": 0.94
+      },
+      "fixed": [
+        "east-1",
+        "east-2",
+        "east-3",
+        "west-1",
+        "west-2",
+        "west-3"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "Two lines of walls narrow as they run away from the tee. A hard, low shot into the hall bounces from side to side on its way down it. Where you stand and which way you aim decide which wall it meets first.",
+  "sourceBuild": "9c3ace925ef7e7feaa7a0a29a8bd542080255016",
+  "opening": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": -23,
+    "elevation": 8.5,
+    "charge": 0.94
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 3,
+      "z": 28
+    },
+    "radius": 62,
+    "yaw": -35,
+    "elevation": 42
+  }
+}

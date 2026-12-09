@@ -760,7 +760,9 @@ export default function Worldcraft() {
           if (drag.type === 'object' && drag.object && drag.ground && drag.moved) {
             const point = groundPoint(e); if (!point) return;
             if (!drag.preview) {
-              const prefab = WORLDCRAFT_CATALOG[drag.object.kind];
+              // Curved receivers are code-owned and always fixed; only catalog boxes can be dragged.
+              const prefab = WORLDCRAFT_CATALOG[drag.object.kind as keyof typeof WORLDCRAFT_CATALOG];
+              if (!prefab) return;
               drag.preview = MeshBuilder.CreateBox('worldcraft-drag-preview', { width: prefab.width, height: prefab.height, depth: prefab.depth }, activeScene);
               drag.preview.position.copyFrom(drag.original!.position); drag.preview.rotation.copyFrom(drag.original!.rotation);
               drag.preview.rotationQuaternion = drag.original!.rotationQuaternion?.clone() ?? null;
