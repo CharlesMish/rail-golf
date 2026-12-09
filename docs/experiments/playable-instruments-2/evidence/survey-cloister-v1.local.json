@@ -1,0 +1,959 @@
+{
+ "instrument": "cloister-v1",
+ "shots": 7605,
+ "rejected": 0,
+ "audibleShare": 0.7665,
+ "relationshipShare": 0.4918,
+ "distinctPitchShare": 0.4928,
+ "returnShare": 0.3726,
+ "dribbleShare": 0.0214,
+ "meanBeatsWhenSounding": 2.856,
+ "pieceReach": {
+  "back": 0.6418,
+  "back-floor": 0.5709,
+  "west": 0.0171,
+  "west-floor": 0.0764,
+  "east": 0.017,
+  "east-floor": 0.0764,
+  "eave-w": 0.0001,
+  "eave-e": 0.0001
+ },
+ "pitchesHeard": [
+  "A4",
+  "C4",
+  "D4",
+  "E4",
+  "G4"
+ ],
+ "distinctRelationships": 120,
+ "findableRelationships": 14,
+ "findable": [
+  {
+   "rel": "back-floor > back > back-floor",
+   "share": 0.2022
+  },
+  {
+   "rel": "back > back-floor",
+   "share": 0.1023
+  },
+  {
+   "rel": "back-floor > back > back-floor > west-floor",
+   "share": 0.0318
+  },
+  {
+   "rel": "back-floor > back > back-floor > east-floor",
+   "share": 0.0318
+  },
+  {
+   "rel": "back > back-floor > back",
+   "share": 0.0218
+  },
+  {
+   "rel": "back > back-floor > back > back-floor",
+   "share": 0.0129
+  },
+  {
+   "rel": "back-floor > back > back-floor > back",
+   "share": 0.0107
+  },
+  {
+   "rel": "back-floor > back > back-floor > back > back-floor",
+   "share": 0.0095
+  },
+  {
+   "rel": "back-floor > back",
+   "share": 0.0084
+  },
+  {
+   "rel": "back-floor > back > back-floor > west-floor > west",
+   "share": 0.0082
+  },
+  {
+   "rel": "back-floor > back > back-floor > east-floor > east",
+   "share": 0.0082
+  },
+  {
+   "rel": "back-floor > back > back-floor > back > back-floor > back",
+   "share": 0.003
+  },
+  {
+   "rel": "back-floor > back > back-floor > west-floor > west > west-floor",
+   "share": 0.0025
+  },
+  {
+   "rel": "back-floor > back > back-floor > east-floor > east > east-floor",
+   "share": 0.0025
+  }
+ ],
+ "gridNeighbourSameRelationship": 0.6584,
+ "gridNeighbourSameFirstPiece": 0.8635,
+ "noteAccess": {
+  "back": {
+   "firstShare": 0.311,
+   "anyShare": 0.6418,
+   "gain": [
+    0.566,
+    0.638,
+    0.685
+   ]
+  },
+  "back-floor": {
+   "firstShare": 0.4195,
+   "anyShare": 0.5709,
+   "gain": [
+    0.251,
+    0.335,
+    0.622
+   ]
+  },
+  "west": {
+   "firstShare": 0,
+   "anyShare": 0.0171,
+   "gain": [
+    0.298,
+    0.371,
+    0.404
+   ]
+  },
+  "west-floor": {
+   "firstShare": 0.0189,
+   "anyShare": 0.0764,
+   "gain": [
+    0.183,
+    0.262,
+    0.394
+   ]
+  },
+  "east": {
+   "firstShare": 0,
+   "anyShare": 0.017,
+   "gain": [
+    0.298,
+    0.371,
+    0.405
+   ]
+  },
+  "east-floor": {
+   "firstShare": 0.0189,
+   "anyShare": 0.0764,
+   "gain": [
+    0.183,
+    0.262,
+    0.394
+   ]
+  },
+  "eave-w": {
+   "firstShare": 0,
+   "anyShare": 0.0001,
+   "gain": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "eave-e": {
+   "firstShare": 0,
+   "anyShare": 0.0001,
+   "gain": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  }
+ },
+ "neighbourContrast": {
+  "same": 0.5828,
+  "differentSounding": 0.2982,
+  "toSilence": 0.1189,
+  "pairs": 22013
+ },
+ "meanPitchesWhenSounding": 1.825,
+ "families": [
+  {
+   "rel": "(silent)",
+   "count": 1776,
+   "share": 0.2335,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.39
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 43,
+     "charge": 0.39
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 44,
+     "charge": 0.39
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor",
+   "count": 1538,
+   "share": 0.2022,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 43,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 45,
+     "charge": 0.33
+    }
+   ]
+  },
+  {
+   "rel": "back",
+   "count": 1215,
+   "share": 0.1598,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.41
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.45
+    }
+   ]
+  },
+  {
+   "rel": "back > back-floor",
+   "count": 778,
+   "share": 0.1023,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 42,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 43,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 44,
+     "charge": 0.43
+    }
+   ]
+  },
+  {
+   "rel": "back-floor",
+   "count": 632,
+   "share": 0.0831,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.31
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.37
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 43,
+     "charge": 0.31
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > west-floor",
+   "count": 242,
+   "share": 0.0318,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 42,
+     "charge": 0.37
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 43,
+     "charge": 0.37
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 44,
+     "charge": 0.37
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > east-floor",
+   "count": 242,
+   "share": 0.0318,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 4,
+     "elevation": 43,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 4,
+     "elevation": 44,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 4,
+     "elevation": 45,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "back > back-floor > back",
+   "count": 166,
+   "share": 0.0218,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 43,
+     "charge": 0.41
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 44,
+     "charge": 0.41
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -4,
+     "elevation": 44,
+     "charge": 0.41
+    }
+   ]
+  },
+  {
+   "rel": "west-floor",
+   "count": 117,
+   "share": 0.0154,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.29
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 43,
+     "charge": 0.29
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 44,
+     "charge": 0.29
+    }
+   ]
+  },
+  {
+   "rel": "east-floor",
+   "count": 117,
+   "share": 0.0154,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": 6,
+     "elevation": 42,
+     "charge": 0.29
+    },
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": 6,
+     "elevation": 43,
+     "charge": 0.29
+    },
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": 6,
+     "elevation": 44,
+     "charge": 0.29
+    }
+   ]
+  },
+  {
+   "rel": "back > back-floor > back > back-floor",
+   "count": 98,
+   "share": 0.0129,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -3,
+     "elevation": 46,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -3,
+     "elevation": 47,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 47,
+     "charge": 0.43
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > back",
+   "count": 81,
+   "share": 0.0107,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 49,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -1,
+     "elevation": 43,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -1,
+     "elevation": 45,
+     "charge": 0.33
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > back > back-floor",
+   "count": 72,
+   "share": 0.0095,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -3,
+     "elevation": 42,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -3,
+     "elevation": 49,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -1,
+     "elevation": 44,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back",
+   "count": 64,
+   "share": 0.0084,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 43,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -6,
+     "elevation": 44,
+     "charge": 0.33
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > west-floor > west",
+   "count": 62,
+   "share": 0.0082,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 42,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 43,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 44,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > east-floor > east",
+   "count": 62,
+   "share": 0.0082,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 54,
+     "charge": 0.37
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 6,
+     "elevation": 44,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 6,
+     "elevation": 47,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > back > back-floor > back",
+   "count": 23,
+   "share": 0.003,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -3,
+     "elevation": 53,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 0,
+     "elevation": 45,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 3,
+     "elevation": 53,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > west-floor > west > west-floor",
+   "count": 19,
+   "share": 0.0025,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -4,
+     "elevation": 49,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -4,
+     "elevation": 54,
+     "charge": 0.37
+    },
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": -6,
+     "elevation": 42,
+     "charge": 0.37
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > east-floor > east > east-floor",
+   "count": 19,
+   "share": 0.0025,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": 6,
+     "elevation": 49,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 4,
+     "elevation": 54,
+     "charge": 0.37
+    },
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 5,
+     "elevation": 47,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "back > back-floor > back > back-floor > back",
+   "count": 15,
+   "share": 0.002,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -5,
+     "elevation": 42,
+     "charge": 0.41
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 0,
+     "elevation": 47,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 42,
+     "charge": 0.41
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > east-floor > back-floor",
+   "count": 15,
+   "share": 0.002,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 43,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 44,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 47,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > back > back-floor > west-floor > back-floor",
+   "count": 14,
+   "share": 0.0018,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -4,
+     "elevation": 42,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 43,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 43,
+     "charge": 0.37
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > west-floor > back-floor",
+   "count": 11,
+   "share": 0.0014,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -4,
+     "elevation": 52,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -4,
+     "elevation": 53,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": -5,
+     "elevation": 52,
+     "charge": 0.33
+    }
+   ]
+  },
+  {
+   "rel": "back > back-floor > back > back-floor > back > back-floor",
+   "count": 11,
+   "share": 0.0014,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 0,
+     "elevation": 46,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 3,
+     "elevation": 47,
+     "charge": 0.43
+    },
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": 0,
+     "elevation": 46,
+     "charge": 0.43
+    }
+   ]
+  },
+  {
+   "rel": "back-floor > east-floor > back-floor",
+   "count": 11,
+   "share": 0.0014,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": 6,
+     "elevation": 52,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": -0.5,
+     "yaw": 6,
+     "elevation": 53,
+     "charge": 0.33
+    },
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 5,
+     "elevation": 52,
+     "charge": 0.33
+    }
+   ]
+  }
+ ],
+ "anchor": {
+  "railIndex": 1,
+  "originX": 0,
+  "yaw": 0,
+  "elevation": 48,
+  "charge": 0.37
+ },
+ "nearestFirst": {
+  "back": {
+   "steps": 2,
+   "setup": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": 0,
+    "elevation": 48,
+    "charge": 0.41
+   }
+  },
+  "back-floor": {
+   "steps": 0,
+   "setup": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": 0,
+    "elevation": 48,
+    "charge": 0.37
+   }
+  },
+  "west": null,
+  "west-floor": {
+   "steps": 10,
+   "setup": {
+    "railIndex": 1,
+    "originX": -1,
+    "yaw": -4,
+    "elevation": 48,
+    "charge": 0.29
+   }
+  },
+  "east": null,
+  "east-floor": {
+   "steps": 10,
+   "setup": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": 6,
+    "elevation": 48,
+    "charge": 0.29
+   }
+  },
+  "eave-w": null,
+  "eave-e": null
+ },
+ "cpuSeconds": 40.8,
+ "grid": {
+  "originX": [
+   -1,
+   1,
+   5
+  ],
+  "yaw": [
+   -6,
+   6,
+   13
+  ],
+  "elevation": [
+   42,
+   54,
+   13
+  ],
+  "charge": [
+   0.29,
+   0.45,
+   9
+  ]
+ },
+ "definitions": {
+  "audible": "voiced gain >= 0.05",
+  "beat": "audible onsets within 80 ms merged into one",
+  "relationship": "two or more different pieces in order, immediate repeats collapsed",
+  "return": "a piece heard again after another piece",
+  "noteAccess": "firstShare: the piece is the first audible beat; anyShare: it sounds at all; gain: 10/50/90th percentile of its audible strikes",
+  "neighbourContrast": "one-step neighbour pairs where at least one shot sounds: same phrase / a different sounding phrase / a change to silence",
+  "local": "anchor \u00b16 deg yaw and elevation on 1 deg steps, \u00b10.08 power on 0.02 steps, \u00b11 m origin on 0.5 m steps",
+  "nearestFirst": "fewest grid steps from the anchor to a setup whose first audible beat is that piece, inside the local window"
+ }
+}

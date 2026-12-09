@@ -73,7 +73,7 @@ export default function SpatialLab({config,playPresentation,yardVersion}:{config
         const {world:materials,equipment:presentationMaterials}=buildSpatialLabMaterials(scene);
         const root=new TransformNode('mr-world',scene),world=config.buildWorld(scene,root,materials,shadows);
         const shelf:ReturnType<typeof createGateShelf>|null=createBrowserGateShelf(config.shelf?.id)??createBrowserPlaygroundShelf(config.playground?{...config.playground,station:config.station}:undefined);
-        const sound=config.playground?createPlaygroundAudio():null;
+        const sound=config.playground?(world.audio??createPlaygroundAudio()):null;
         sound?.setEnabled(soundEnabledRef.current);
         soundControl.current=sound?(enabled=>{sound.setEnabled(enabled);if(enabled)sound.unlock();}):null;
         if(shelf){setKept(shelf.entries());setShelfWarning(shelf.warning());}

@@ -1,0 +1,171 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "rain-garden-v1",
+    "name": "Rain Garden",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": 0
+    },
+    "objects": [
+      {
+        "id": "rain-west",
+        "kind": "ramp",
+        "x": -10,
+        "z": 31,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "rain-east",
+        "kind": "ramp",
+        "x": 10,
+        "z": 42,
+        "yaw": 0,
+        "voice": {
+          "material": "metal",
+          "degree": 2
+        }
+      },
+      {
+        "id": "low-answer",
+        "kind": "ramp",
+        "x": -10,
+        "z": 15.5,
+        "yaw": -180,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      },
+      {
+        "id": "east-answer",
+        "kind": "ramp",
+        "x": 10,
+        "z": 25,
+        "yaw": -180,
+        "voice": {
+          "material": "timber",
+          "degree": 1
+        }
+      },
+      {
+        "id": "east-step",
+        "kind": "plate",
+        "x": 12.5,
+        "z": 32,
+        "yaw": 0,
+        "lift": 5,
+        "tilt": 25,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      },
+      {
+        "id": "west-step",
+        "kind": "plate",
+        "x": -12.5,
+        "z": 23,
+        "yaw": 0,
+        "lift": 5,
+        "tilt": 25,
+        "voice": {
+          "material": "metal",
+          "degree": 1
+        }
+      },
+      {
+        "id": "centre-answer",
+        "kind": "ramp",
+        "x": 0,
+        "z": 22,
+        "yaw": -180,
+        "voice": {
+          "material": "timber",
+          "degree": 3
+        }
+      },
+      {
+        "id": "centre-rain",
+        "kind": "ramp",
+        "x": 0,
+        "z": 38,
+        "yaw": 0,
+        "voice": {
+          "material": "metal",
+          "degree": 1
+        }
+      },
+      {
+        "id": "centre-step",
+        "kind": "plate",
+        "x": 2.5,
+        "z": 30,
+        "yaw": 0,
+        "lift": 5,
+        "tilt": 25,
+        "voice": {
+          "material": "metal",
+          "degree": 0
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 18,
+        "elevation": 65,
+        "charge": 0.35
+      },
+      "fixed": [
+        "centre-answer",
+        "centre-rain",
+        "centre-step",
+        "east-answer",
+        "east-step",
+        "low-answer",
+        "rain-east",
+        "rain-west",
+        "west-step"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": null
+  },
+  "invitation": "Rain Step's two courts are still here, with a third court between them and three metal plates hanging in the air above the lanes. High arcs fall into a court and skip on; some skip across into a neighbouring lane. A single note is still a complete contribution.",
+  "sourceBuild": "e4f789d06e432dbc21a9b92fe27fa4b62a40fcaf",
+  "opening": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": -4,
+    "elevation": 56,
+    "charge": 0.26
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 6,
+      "z": 30
+    },
+    "radius": 80,
+    "yaw": -20,
+    "elevation": 32
+  }
+}

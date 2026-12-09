@@ -1,0 +1,362 @@
+{
+ "instrument": "answering-bow-v1",
+ "shots": 7605,
+ "rejected": 0,
+ "audibleShare": 0.9231,
+ "relationshipShare": 0.226,
+ "distinctPitchShare": 0.226,
+ "returnShare": 0.0001,
+ "dribbleShare": 0,
+ "meanBeatsWhenSounding": 1.254,
+ "pieceReach": {
+  "bow": 0.9231,
+  "west": 0.0241,
+  "east": 0.1201,
+  "west-wall": 0.0003,
+  "east-wall": 0.0895
+ },
+ "pitchesHeard": [
+  "A4",
+  "C4",
+  "D4",
+  "E4",
+  "G4"
+ ],
+ "distinctRelationships": 6,
+ "findableRelationships": 4,
+ "findable": [
+  {
+   "rel": "bow > east",
+   "share": 0.1124
+  },
+  {
+   "rel": "bow > east-wall",
+   "share": 0.0818
+  },
+  {
+   "rel": "bow > west",
+   "share": 0.0241
+  },
+  {
+   "rel": "bow > east-wall > east",
+   "share": 0.0074
+  }
+ ],
+ "gridNeighbourSameRelationship": 0.8712,
+ "gridNeighbourSameFirstPiece": 0.9794,
+ "noteAccess": {
+  "bow": {
+   "firstShare": 0.9231,
+   "anyShare": 0.9231,
+   "gain": [
+    0.617,
+    0.818,
+    0.934
+   ]
+  },
+  "west": {
+   "firstShare": 0,
+   "anyShare": 0.0241,
+   "gain": [
+    0.561,
+    0.661,
+    0.767
+   ]
+  },
+  "east": {
+   "firstShare": 0,
+   "anyShare": 0.1201,
+   "gain": [
+    0.54,
+    0.652,
+    0.75
+   ]
+  },
+  "west-wall": {
+   "firstShare": 0,
+   "anyShare": 0.0003,
+   "gain": [
+    0.433,
+    0.462,
+    0.462
+   ]
+  },
+  "east-wall": {
+   "firstShare": 0,
+   "anyShare": 0.0895,
+   "gain": [
+    0.604,
+    0.695,
+    0.756
+   ]
+  }
+ },
+ "neighbourContrast": {
+  "same": 0.8628,
+  "differentSounding": 0.1166,
+  "toSilence": 0.0206,
+  "pairs": 25226
+ },
+ "meanPitchesWhenSounding": 1.253,
+ "families": [
+  {
+   "rel": "bow",
+   "count": 5301,
+   "share": 0.697,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 10,
+     "charge": 0.47
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 10,
+     "charge": 0.49
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 10,
+     "charge": 0.51
+    }
+   ]
+  },
+  {
+   "rel": "bow > east",
+   "count": 855,
+   "share": 0.1124,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 13,
+     "charge": 0.63
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 18,
+     "charge": 0.47
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 5,
+     "elevation": 20,
+     "charge": 0.55
+    }
+   ]
+  },
+  {
+   "rel": "bow > east-wall",
+   "count": 622,
+   "share": 0.0818,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 8,
+     "elevation": 14,
+     "charge": 0.63
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 8,
+     "elevation": 15,
+     "charge": 0.61
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 8,
+     "elevation": 15,
+     "charge": 0.63
+    }
+   ]
+  },
+  {
+   "rel": "(silent)",
+   "count": 585,
+   "share": 0.0769,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 20,
+     "charge": 0.63
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 21,
+     "charge": 0.59
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 21,
+     "charge": 0.61
+    }
+   ]
+  },
+  {
+   "rel": "bow > west",
+   "count": 183,
+   "share": 0.0241,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 10,
+     "charge": 0.63
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 11,
+     "charge": 0.61
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": -2,
+     "elevation": 11,
+     "charge": 0.63
+    }
+   ]
+  },
+  {
+   "rel": "bow > east-wall > east",
+   "count": 56,
+   "share": 0.0074,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 8,
+     "elevation": 16,
+     "charge": 0.63
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 8,
+     "elevation": 17,
+     "charge": 0.63
+    },
+    {
+     "railIndex": 1,
+     "originX": -1,
+     "yaw": 8,
+     "elevation": 18,
+     "charge": 0.61
+    }
+   ]
+  },
+  {
+   "rel": "bow > east-wall > east > west-wall",
+   "count": 2,
+   "share": 0.0003,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": 0.5,
+     "yaw": 5,
+     "elevation": 19,
+     "charge": 0.63
+    },
+    {
+     "railIndex": 1,
+     "originX": 1,
+     "yaw": 4,
+     "elevation": 19,
+     "charge": 0.63
+    }
+   ]
+  },
+  {
+   "rel": "bow > east-wall > bow",
+   "count": 1,
+   "share": 0.0001,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": 0.5,
+     "yaw": 8,
+     "elevation": 21,
+     "charge": 0.55
+    }
+   ]
+  }
+ ],
+ "anchor": {
+  "railIndex": 1,
+  "originX": 0,
+  "yaw": 4,
+  "elevation": 16,
+  "charge": 0.55
+ },
+ "nearestFirst": {
+  "bow": {
+   "steps": 0,
+   "setup": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": 4,
+    "elevation": 16,
+    "charge": 0.55
+   }
+  },
+  "west": null,
+  "east": null,
+  "west-wall": null,
+  "east-wall": null
+ },
+ "cpuSeconds": 21.1,
+ "grid": {
+  "originX": [
+   -1,
+   1,
+   5
+  ],
+  "yaw": [
+   -2,
+   10,
+   13
+  ],
+  "elevation": [
+   10,
+   22,
+   13
+  ],
+  "charge": [
+   0.47,
+   0.63,
+   9
+  ]
+ },
+ "definitions": {
+  "audible": "voiced gain >= 0.05",
+  "beat": "audible onsets within 80 ms merged into one",
+  "relationship": "two or more different pieces in order, immediate repeats collapsed",
+  "return": "a piece heard again after another piece",
+  "noteAccess": "firstShare: the piece is the first audible beat; anyShare: it sounds at all; gain: 10/50/90th percentile of its audible strikes",
+  "neighbourContrast": "one-step neighbour pairs where at least one shot sounds: same phrase / a different sounding phrase / a change to silence",
+  "local": "anchor \u00b16 deg yaw and elevation on 1 deg steps, \u00b10.08 power on 0.02 steps, \u00b11 m origin on 0.5 m steps",
+  "nearestFirst": "fewest grid steps from the anchor to a setup whose first audible beat is that piece, inside the local window"
+ }
+}
