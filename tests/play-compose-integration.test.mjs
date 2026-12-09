@@ -35,7 +35,7 @@ test('all eighteen instruments and research comparisons restore inside the integ
 
 test('genuine curved capture survives collect, tune, rate, revoice, save, import, Film and silent restore',async()=>{
  const instrument=playableInstruments().find(i=>i.preset.id==='answering-bow-v1'),entry=instrumentWorld(instrument);
- const setup=directDragSetup(entry,entry.opening,0,0);setup.charge=directReleaseCharge(entry,'set',setup.charge,250);
+ const setup=directDragSetup(entry.world,entry.opening,0,0);setup.charge=directReleaseCharge(entry.world,'set',setup.charge,250);
  const capture=await captureInstrument(instrument,fixture.score.sources[0].line.worldSnapshot.build,setup);
  assert.deepEqual(capture.line.points,fixture.score.sources[0].line.points,'fresh authoritative shot matches the shipped captured path');
  assert.deepEqual(capture.line.performance.impacts.map(i=>i.note),['D4','A4']);

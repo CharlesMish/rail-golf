@@ -13,8 +13,9 @@ for(const instrument of playableInstruments()){
  const previous=JSON.parse(await readFile(new URL(`../../docs/experiments/${reportGroup}/evidence/${id}.json`,import.meta.url)));
  const report=await measureInstrument(instrument,probes,{sourceSha});
  let maxGainDifference=0;
+ const withoutGain=event=>{const copy={...event};delete copy.gain;return copy;};
  const compareImpacts=(actual,expected)=>{
-  assert.deepEqual(actual?.map(({gain,...event})=>event),expected?.map(({gain,...event})=>event),'pitch, surface and timestamps must match exactly');
+  assert.deepEqual(actual?.map(withoutGain),expected?.map(withoutGain),'pitch, surface and timestamps must match exactly');
   actual?.forEach((event,i)=>{const error=Math.abs(event.gain-expected[i].gain);maxGainDifference=Math.max(maxGainDifference,error);assert.ok(error<=1e-14,'gain differs beyond floating-point evaluation noise');});
  };
  const cases=report.cases.map(c=>{

@@ -1,6 +1,6 @@
 # Counterline — Play & Compose
 
-Start at `/lab/play-compose`. Choose **Discover a collection**: Claude's five new instruments, Grok's six shortlisted instruments, or the original seven. These are separate visits sharing one Phrase Library, not eighteen items in one menu.
+Start at [Play & Compose](https://ba6414b4-rail-golf.charlesmish.workers.dev/lab/play-compose). Choose **Discover a collection**: Claude's five new instruments, Grok's six shortlisted instruments, or the original seven. These are separate visits sharing one Phrase Library, not eighteen items in one menu.
 
 In discovery, drag the scene to aim. Hold and release Space, or the stage Fire button. **Set power** releases at the displayed power; **Timed charge** lets the hold choose power. The exact controls remain available. Escape cancels; changing collections stops the current shot. Overview helps reveal the receiving surfaces. A faint previous path helps compare the next shot.
 
@@ -18,4 +18,4 @@ The transport beside **Performance Film** plays the same composition and clock a
 
 Export a composition with **Export JSON**, or use **Export whole workspace** to include the Phrase Library and saved interpretations. Import JSON or paste the export to recover it. Loads stay silent. WAV uses the selected musical interpretation and complete acoustic tails.
 
-The scheduling watchdog is unchanged. If a slow device interrupts playback, retry explicitly and report the device/view; the app will not silently continue late. The research browser could not initialize WebGL, so rendered direct play and curved Film still need your device check. The checked-in verification report distinguishes actual Havok and audio evidence from rendered observations.
+The scheduling watchdog is unchanged. If a slow device interrupts playback, retry explicitly and report the device/view; the app will not silently continue late. The hosted research browser could not initialize WebGL, but a local software-rendered browser completed direct play, curved Film, and export/re-import. Your device still needs a check, particularly the first shot and Film on a slower screen. The verification report separates those rendered observations from actual Havok and numerical audio evidence.
