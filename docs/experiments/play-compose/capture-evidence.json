@@ -1,0 +1,132 @@
+{
+  "kind": "Actual Havok captures at 120 Hz; NullEngine, not rendered or listening evidence",
+  "sourceBuild": "fc63cc089a36abb111bffa0687652bf27ca880a9",
+  "captures": [
+    {
+      "instrument": "answering-bow-v1",
+      "build": "fc63cc089a36abb111bffa0687652bf27ca880a9",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 4,
+        "elevation": 16,
+        "charge": 0.55
+      },
+      "terminal": {
+        "reason": "first-ground-contact",
+        "elapsed": 1.5916666666666635,
+        "position": [
+          8.511298179626465,
+          0.43000078201293945,
+          18.049131393432617
+        ]
+      },
+      "notes": [
+        {
+          "piece": "bow",
+          "note": "D4",
+          "time": 0.8083333333333329,
+          "gain": 0.8559969717625147
+        },
+        {
+          "piece": "east",
+          "note": "A4",
+          "time": 1.3749999999999976,
+          "gain": 0.6544807432837478
+        }
+      ],
+      "trajectorySha256": "6cfc23109b7e56970352d395882e222bcef3c7fb2a15fc5dda92b3ff616ef1f9"
+    },
+    {
+      "instrument": "ricochet-hall-v1",
+      "build": "fc63cc089a36abb111bffa0687652bf27ca880a9",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -23,
+        "elevation": 8.5,
+        "charge": 0.94
+      },
+      "terminal": {
+        "reason": "first-ground-contact",
+        "elapsed": 1.249999999999998,
+        "position": [
+          -1.943118929862976,
+          0.4300011098384857,
+          36.13785171508789
+        ]
+      },
+      "notes": [
+        {
+          "piece": "west-1",
+          "note": "C4",
+          "time": 0.2333333333333333,
+          "gain": 0.637698457967978
+        },
+        {
+          "piece": "east-2",
+          "note": "G4",
+          "time": 0.7666666666666664,
+          "gain": 0.7305740660309904
+        },
+        {
+          "piece": "west-3",
+          "note": "A4",
+          "time": 1.1583333333333317,
+          "gain": 0.7288027827567034
+        }
+      ],
+      "trajectorySha256": "ac9d235a4add593c9ecf491968504b2aedffd90ad39d69858b98568dad8362ec"
+    },
+    {
+      "instrument": "open-span-floor-v1",
+      "build": "fc63cc089a36abb111bffa0687652bf27ca880a9",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -3,
+        "elevation": 28,
+        "charge": 0.5
+      },
+      "terminal": {
+        "reason": "first-ground-contact",
+        "elapsed": 6.275000000000102,
+        "position": [
+          -3.992690324783325,
+          0.7300000190734863,
+          2.3331139087677
+        ]
+      },
+      "notes": [
+        {
+          "piece": "step-3",
+          "note": "A4",
+          "time": 1.7749999999999961,
+          "gain": 0.7536201437404996
+        },
+        {
+          "piece": "far-floor",
+          "note": "G4",
+          "time": 2.116666666666662,
+          "gain": 0.48793416227871944
+        },
+        {
+          "piece": "step-1",
+          "note": "C4",
+          "time": 4.7583333333333595,
+          "gain": 0.32981582129948817
+        }
+      ],
+      "trajectorySha256": "445e352d9438cfe8349f48c291051b8745051fbf91ebc5f747de5554c6138da9"
+    }
+  ],
+  "audioPlan": {
+    "attacks": 8,
+    "overlap": 3,
+    "peakSources": 81,
+    "peakNodes": 205,
+    "totalSources": 81,
+    "fullSeconds": 15.558663697513984,
+    "physicalSeconds": 10.641666666666772
+  }
+}
