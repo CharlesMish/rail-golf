@@ -1760,5 +1760,6 @@
         }
       }
     }
-  ]
+  ],
+  "measurementContext": "Measured in the candidate worktree based on sourceSha, before the runtime commit. Listed physics source hashes are unchanged in published runtime 60c0280806e0a24bca561bd00ef4514aa0af33e6."
 }

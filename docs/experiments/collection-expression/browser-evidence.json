@@ -9,7 +9,7 @@
         "D4",
         "A4"
       ],
-      "bytes": 10616
+      "bytes": 10610
     },
     {
       "step": "repeat-collect-idempotent"
@@ -17,7 +17,7 @@
     {
       "step": "rename-pin-and-direct-companion",
       "name": "Bow at dusk",
-      "selected": "phrase-622be15d45d0dfca"
+      "selected": "phrase-82a7709f1fca074f"
     },
     {
       "step": "marimba-audition-started",
@@ -35,11 +35,11 @@
     },
     {
       "step": "same-phrase-composed-and-voiced",
-      "source": "phrase-622be15d45d0dfca"
+      "source": "phrase-82a7709f1fca074f"
     },
     {
       "step": "actual-file-backup-import-exact",
-      "bytes": 74035
+      "bytes": 74017
     },
     {
       "step": "portrait-no-horizontal-overflow"
@@ -50,5 +50,6 @@
     {
       "step": "completed"
     }
-  ]
+  ],
+  "build": "Instrument Foundry · references and authoring · Previous Counterline repertoire · Other experiments · Contact Loops · Original Worldcraft / solo editor\n\nBuild 60c0280806. Descending Resonance and Chime Terraces reuse their registered Foundry documents; historical worlds, solo editing and Contact Loops remain available."
 }
