@@ -1,6 +1,6 @@
 import type {SpatialConfig,SpatialSetup,SpatialStation,SpatialRecord,SpatialCameraFrame} from './spatial-lab-session';
 import type {VectorLike} from './rail-golf-v02';
-export type ExchangeSolid={id:string;region:string;x:number;y:number;z:number;w:number;h:number;d:number;shape:'box'|'gable'|'barrel';segments?:number;ground?:boolean};
+export type ExchangeSolid={id:string;region:string;x:number;y:number;z:number;w:number;h:number;d:number;shape:'box'|'gable'|'barrel'|'wedge';segments?:number;rise?:'+z'|'-z'|'+x'|'-x';ground?:boolean};
 export const EXCHANGE_LAYOUT:string;
 export const EXCHANGE_GROUND:ExchangeSolid;
 export const EXCHANGE_SOLIDS:readonly ExchangeSolid[];
@@ -30,3 +30,8 @@ export const EXCHANGE_FORMS_SOLIDS:readonly ExchangeSolid[];
 export const PLACES_ARCHITECTURE_FORMS:SpatialConfig;
 
 export function exchangeFormsFollowOffsets(ball:VectorLike,velocity:VectorLike|null,heading:VectorLike|null,setup?:SpatialSetup):{position:VectorLike;target:VectorLike};
+
+export const EXCHANGE_RAMP_LAYOUT:string;
+export const EXCHANGE_RAMP_ADDITION:readonly ExchangeSolid[];
+export const EXCHANGE_RAMP_SOLIDS:readonly ExchangeSolid[];
+export const PLACES_ARCHITECTURE_RAMP:SpatialConfig;
