@@ -1,0 +1,20 @@
+{
+  "fixture": "Synthetic capacity identities around one genuine immutable capture; not 64 independently discovered physical performances.",
+  "sizes": {
+    "utf8": 675280,
+    "utf16": 1350560
+  },
+  "steps": [
+    "Standalone 64-phrase collection imported through actual file input; phrase 64 placed in the studio.",
+    "Whole workspace exports all 64 entries and pins exactly.",
+    "Phrase 64 searched and selected directly as live companion 2.",
+    "Delayed file import preserves a pin edit made while decoding."
+  ],
+  "actualBrowserQuota": {
+    "lastSuccessfulASCIICharacters": 5177344,
+    "stillPresentAfterFailure": 5177344,
+    "failure": "QuotaExceededError",
+    "note": "Isolated throwaway origin storage, 64 Ki-character increments; not a cross-browser guarantee."
+  },
+  "completed": true
+}
