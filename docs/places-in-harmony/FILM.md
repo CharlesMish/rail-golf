@@ -1,6 +1,6 @@
 # Reading the journey
 
-Open [Journeys](/counterline/journeys) and press **Play journey**. The yard leads in mint. The two amber replies enter separately. Move one launch a little later and listen for the extra breathing room. Use **Scrub silently** while stopped to inspect the crossings and rebounds. Playback starts from the beginning.
+Open [Journeys](https://e025d4e9-rail-golf.charlesmish.workers.dev/counterline/journeys) and press **Play journey**. The yard leads in mint. The two amber replies enter separately. Move one launch a little later and listen for the extra breathing room. Use **Scrub silently** while stopped to inspect the crossings and rebounds. Playback starts from the beginning.
 
 The pale path previews the whole flight. Colour follows the ball. Dashes show where the path passes behind a building or receiver. The round marker magnifies the recorded centre for legibility. In the yard, a ring and the caption identify the struck surface and note. The little ticks above the slider show each part’s attacks, so you can line up a reply with a particular landing. The flight clock stops at the final recorded centre while the music can ring on.
 

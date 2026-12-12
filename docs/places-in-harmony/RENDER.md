@@ -48,3 +48,16 @@ One [diagnostic pass](evidence/exchange-probe.csv) isolated single effects at th
 The two normal readings differ by more than the difference between the opening reading and any single trial. This does not isolate a dominant cause. I retained shadows and crisp track markings and would prioritise hardware profiling over another quality cut.
 
 Both real 80% releases also matched ball centres at 0.600 s and 0.633 s using the capture clock. The full-history checks live in [art-flight.test.mjs](../../tests/art-flight.test.mjs). These are scripted checks, with no new device testing or first-time human play implied.
+
+## Final integrated comparison on both pinned sites
+
+I followed up the instrumented runs with [a sequential browser comparison](evidence/hosted-frames.json) after the concurrent builds and tests had ended. This includes the new dock and its change to the launch camera. Chromium 158 with SwiftShader, DPR 1, one foreground page, default Forecourt, 24 warm-up frames then 24 animation-frame intervals, in this order.
+
+| Build | Window | Canvas | Median ms | 90th percentile ms |
+| --- | --- | --- | ---: | ---: |
+| #117 | 1300 × 600 | 960 × 600 | 66.7 | 99.9 |
+| #120 | 960 × 600 | 960 × 600 | 66.7 | 166.7 |
+| #120 | 1300 × 600 | 1300 × 600 | 100.0 | 183.2 |
+| #117 repeat | 1300 × 600 | 960 × 600 | 66.7 | 116.8 |
+
+The sidebar previously occupied 340 px here. The full stage shades roughly 35% more pixels in the same window. Equal canvas medians match but high intervals are worse, and the full-width median was 50% longer than the earlier build's in this sample. These short measurements include browser scheduling. Camera framing differs. No hardware speedup or causal attribution follows. On a laptop and tablet, compare sustained time on the same track, then consecutive shots while watching the charge response. If it stutters, try an explicit resolution option before reducing the legibility of track and roof materials.
