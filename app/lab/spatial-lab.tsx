@@ -22,6 +22,8 @@ import {createBrowserPlaygroundShelf} from '@/lib/playgrounds-shelf';
 import {createPlaygroundAudio} from '@/lib/playgrounds-audio';
 import {contactStrike} from '@/lib/worldcraft-resonance';
 import {YardControls} from './places-architecture/yard-controls';
+import {ScoreMode,LiveScore,useArcade,type LiveDisplay,FinalScore} from '../open-lines/arcade';
+import {exchangeArcade} from '@/lib/line-arcade';
 import {ExchangeDiscoveries} from '../exchange-yard/discoveries';
 import {YardNotebook} from './places-architecture/yard-notebook';
 import yard from './places-architecture/yard-play.module.css';
@@ -29,6 +31,9 @@ import yard from './places-architecture/yard-play.module.css';
 type Phase='loading'|'ready'|'charging'|'flight'|'result'|'error';
 type Actions={begin():void;release():void;cancel():void;retry():void;stop():void;changeView():void;selectView(mode:'launch'|'survey'|'flight'):void;reset():void;recall():void;keep():void;restoreKept(id:string):void;removeKept(id:string):void;downloadKept(id:string):void;selectStation(id:string):void};
 export default function SpatialLab({config,playPresentation,yardVersion,publicYard=false}:{publicYard?:boolean;config:SpatialConfig;playPresentation?:'yard';yardVersion?:ReactNode}){
+  const canScore=Boolean(publicYard&&config.intentions&&config.playground);
+  const display=useArcade(canScore);
+  const liveDisplay=useRef<LiveDisplay|null>(null);
   const hasShelf=Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
   const aimStep=config.playground ? 0.5 : 0.7;
   const canvas=useRef<HTMLCanvasElement>(null),actions=useRef<Actions|null>(null);
@@ -212,6 +217,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
           if(captionUntil&&performance.now()>captionUntil){setCaption('');captionUntil=0;}
           departureMarkers.update(performance.now());
           const f=session.flight;
+          if(f&&!f.ended)liveDisplay.current?.sample(f);
           if(f&&projectile){projectile.select(visualModeRef.current);projectile.sync(f.aggregate.body.getLinearVelocity());}
           if(f&&view.getSnapshot()==='flight'&&!config.overviewFlight){
             const p=f.mesh.position,v=f.aggregate.body.getLinearVelocity();heading=followHeading(heading,v,dt);
@@ -231,19 +237,23 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
   const shownPower=ready||playPresentation==='yard'&&['loading','error'].includes(phase)?(max?1:powerMode==='set'?setup.charge:power):power;
   const feedback=transferFeedback(discovered,floor);
   const receipt=rangeLineReceipt(last);
+  const score=canScore&&phase==='result'&&last&&['first-ground-contact','out-of-bounds','settled'].includes(last.reason)
+    ?exchangeArcade(last):null;
   const returnOrigin=()=>{if(phaseRef.current!=='ready'||!last||!config.originControl?.returnTo)return;const next=config.originControl.returnTo(setupRef.current,last.setup);setupRef.current=next;setSetup(next);originClock.current?.reset(performance.now());};
   if(playPresentation==='yard')return <main className={yard.shell} data-public-yard={publicYard||undefined} data-camera-mode={viewMode} data-phase={phase}>
     <section className={yard.stage} aria-label="Exchange Yard scene">
       <canvas ref={canvas} className={yard.canvas} aria-label={`${config.title}. Drag to aim; Survey to inspect the space.`}/>
       <header className={yard.header}>
         {publicYard?<><Link className={yard.backLink} href="/" prefetch={false}>← Rail Golf</Link><h1>{config.title}</h1></>:<><div><h1>{config.title}</h1><p>{config.subtitle??config.station(setup).label}</p></div><span>BUILD {BUILD_ID}</span></>}
+        {canScore&&<ScoreMode display={display} disabled={!ready&&phase!=='result'}/>}
       </header>
-      {caption&&<div className={yard.caption} role="status">{caption}</div>}
+      {display.score&&live&&<LiveScore yard="exchange" ref={liveDisplay}/>}
+      {!display.score&&caption&&<div className={yard.caption} role="status">{caption}</div>}
       {phase==='loading'&&<div className={yard.message}>Opening Exchange Yard…</div>}
       {phase==='error'&&<div className={yard.message} role="alert">{error}</div>}
     </section>
     <YardControls discoveries={publicYard&&config.intentions&&config.playground&&
-      <ExchangeDiscoveries layout={config.playground.layout} station={setup.carriageMode??'forecourt'} record={phase==='result'?last:null}/>}
+      <ExchangeDiscoveries score={score} layout={config.playground.layout} station={setup.carriageMode??'forecourt'} record={phase==='result'?last:null}/>}
       publicYard={publicYard} onRecall={last?()=>actions.current?.recall():undefined} phase={phase} setup={setup} stations={publicYard?(config.stationChoices??[]).map(s=>({...s,label:s.label.split(' · ')[0]})):config.stationChoices??[]} view={viewMode} powerMode={powerMode} shownPower={shownPower} max={max} notice={recoveryNotice}
       onSetup={update} onStation={id=>actions.current?.selectStation(id)} onView={mode=>actions.current?.selectView(mode)}
       onPowerMode={mode=>{powerModeRef.current=mode;setPowerMode(mode);maxRef.current=false;setMax(false);}}
@@ -255,7 +265,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
         onKeyDown:e=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();e.stopPropagation();actions.current?.begin();}},
         onKeyUp:e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopPropagation();actions.current?.release();}},
       }}
-      result={phase==='result'&&<section className={yard.result} aria-label="Line result"><p role="status">{config.flightPresentation?.terminalLabel(last)??receipt.terminal}</p><button disabled={keptLast||kept.length>=shelfLimit||last?.reason==='interrupted'} onClick={()=>actions.current?.keep()}>{keptLast?'Kept':'Keep this line'}</button>{kept.length>=shelfLimit&&!keptLast&&<p>The shelf is full. Remove a kept line below to make room.</p>}{publicYard&&receipt.events.length>0&&<p className={yard.rebounds}>{receipt.events.slice(0,5).map(event=>event.label).join(' → ')}{receipt.events.length>5?' …':''}</p>}
+      result={phase==='result'&&<section className={yard.result} aria-label="Line result">{display.score&&score&&<FinalScore score={score}/>}<p role="status">{config.flightPresentation?.terminalLabel(last)??receipt.terminal}</p><button disabled={keptLast||kept.length>=shelfLimit||last?.reason==='interrupted'} onClick={()=>actions.current?.keep()}>{keptLast?'Kept':'Keep this line'}</button>{kept.length>=shelfLimit&&!keptLast&&<p>The shelf is full. Remove a kept line below to make room.</p>}{publicYard&&receipt.events.length>0&&<p className={yard.rebounds}>{receipt.events.slice(0,5).map(event=>event.label).join(' → ')}{receipt.events.length>5?' …':''}</p>}
       {receipt.events.length>0&&(!publicYard||receipt.events.length>5)&&<details><summary>Rebounds · {receipt.events.length}</summary><ol aria-label="Qualified line events">{receipt.events.map((event,index)=><li key={index}>{event.label}</li>)}</ol></details>}</section>}
     >
       {!publicYard&&config.intentions&&config.playground&&<YardNotebook layout={config.playground.layout} intentions={config.intentions} record={phase==='result'?last:null}/>}

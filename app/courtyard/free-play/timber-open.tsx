@@ -4,12 +4,13 @@ import {useEffect,useRef,useState} from 'react';
 import {BUILD_ID} from '@/lib/build-identity';
 import {createTimberKeeps,type TimberKeep} from '@/lib/timber-keeps';
 import {TIMBER_IDEAS,timberDescription} from '@/lib/open-lines';
-import {scoreLine} from '@/lib/line-score';
+import {timberArcade} from '@/lib/line-arcade';
+import {FinalScore} from '../../open-lines/arcade';
 import type {SavedLine} from '@/lib/shot-library';
 import {Evaluation,IdeasForNext,Notebook,useDiscoveries} from '../../open-lines/discoveries';
 import styles from './timber.module.css';
 
-type Props={phase:string;station:string;shot:SavedLine|null;onNext:()=>void;onRestore:(line:SavedLine)=>void};
+type Props={scoring:boolean;phase:string;station:string;shot:SavedLine|null;onNext:()=>void;onRestore:(line:SavedLine)=>void};
 
 function download(entry:TimberKeep){
   const url=URL.createObjectURL(new Blob([JSON.stringify(entry)],{type:'application/json'}));
@@ -20,7 +21,7 @@ function download(entry:TimberKeep){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-export function TimberOpen({phase,station,shot,onNext,onRestore}:Props) {
+export function TimberOpen({scoring,phase,station,shot,onNext,onRestore}:Props) {
   const store=useRef<ReturnType<typeof createTimberKeeps>|null>(null);
   const [entries,setEntries]=useState<TimberKeep[]>([]);
   const [warning,setWarning]=useState('');
@@ -28,6 +29,7 @@ export function TimberOpen({phase,station,shot,onNext,onRestore}:Props) {
   const [confirm,setConfirm]=useState<string|null>(null);
   const panel=useRef<HTMLElement>(null);
   const result=phase==='result'?shot:null;
+  const score=result?timberArcade(result.ledger??[]):null;
   const book=useDiscoveries('timber-free-v1',TIMBER_IDEAS,station,result);
   function refresh(){
     if(!store.current)return;
@@ -51,9 +53,10 @@ export function TimberOpen({phase,station,shot,onNext,onRestore}:Props) {
     }catch(error){setWarning((error as Error).message);}
   }
   return <>
-    {result&&<section role="dialog" aria-labelledby="free-heading" className={styles.result}>
+    {result&&score&&<section role="dialog" aria-labelledby="free-heading" className={styles.result}>
       <p className={styles.eyebrow}>{station==='gate'?'Yard Gate':'Lumber Walk'} · {result.receipt.endsWith('TIME LIMIT')?'Time limit':result.lineReceipt?.ending==='oob'?'Out of bounds':'First ground contact'}</p>
       <h2 id="free-heading">{timberDescription(result)}</h2>
+      {scoring&&<FinalScore score={score}/>}
       <IdeasForNext book={book}/>
       <div className={styles.actions}>
         <button type="button" onClick={onNext}>Next shot <kbd>R</kbd></button>
@@ -61,7 +64,7 @@ export function TimberOpen({phase,station,shot,onNext,onRestore}:Props) {
       </div>
       {entries.length>=4&&!already&&<p>Four lines kept. Remove one to make room.</p>}
       {warning&&<p role="alert">{warning}</p>}
-      <Evaluation score={scoreLine(result.ledger??[])}/>
+      <Evaluation score={score}/>
     </section>}
     <aside ref={panel} hidden={phase!=='ready'&&!result} className={styles.panel} aria-label="Free Play notebook and kept lines">
       <Notebook book={book} compact/>

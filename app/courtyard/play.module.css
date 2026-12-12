@@ -111,3 +111,8 @@
 @media (orientation:landscape) and (max-height:520px) {
   .courtyard[data-free-play] :global(.retry-notice) {top:auto;bottom:8px;left:24%;}
 }
+/* Keep an unobstructed view during scoring. The station name stays above. */
+.courtyard[data-free-play]:has([aria-label="Live line score"]) :global(.manners-brief) {visibility:hidden;}
+@media(max-height:520px) and (orientation:landscape) {
+  .courtyard[data-free-play] :global(.course-readout) {max-width:calc(26vw - 16px);}
+}
