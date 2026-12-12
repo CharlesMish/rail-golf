@@ -4,6 +4,7 @@ import Link from 'next/link';
 import play from './courtyard/play.module.css';
 import {OPEN_TIMBER_CARDS, OPEN_TIMBER_SCENE, outsideTimberRange} from '@/lib/open-timber';
 import {createLineArt,showLineArt} from '@/lib/line-art';
+import {ScoreMode,LiveScore,useArcade,type LiveDisplay} from './open-lines/arcade';
 import {TimberOpen} from './courtyard/free-play/timber-open';
 import {courtyardWriter} from './courtyard/saves';
 import {configureCharge, launcherBus, pressLauncher, releaseLauncher, updateCharge, type Tone} from '@/lib/yard-launcher';
@@ -408,6 +409,8 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
   const holeUnlocked = (index: number) => index >= 0 && index < HOLES.length &&
     (freePlay || lineLab || !courtyard || isCourtyardChallengeUnlocked(index, recordsRef.current));
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const display=useArcade(freePlay);
+  const liveDisplay=useRef<LiveDisplay|null>(null);
   const [liveLineTotal,setLiveLineTotal] = useState(0);
   const [sessionBest,setSessionBest] = useState<Record<string,number>>({});
   const componentIdRef=useRef<string|null>(null);
@@ -2626,6 +2629,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
           }
 
           equipment?.charge(phaseRef.current==='charging' ? chargeRef.current : 0);
+          if(freePlay&&flight)liveDisplay.current?.sample(flight.ledger);
           const recoilAge = flight ? (now - flight.launchedAt) / 1000 : 10;
           const recoil = recoilAge < 0.5 ? Math.sin(Math.min(1, recoilAge / 0.075) * Math.PI / 2) * Math.exp(-recoilAge * 10) : 0;
           elevationPivot.position.z = -recoil * 0.48;
@@ -3122,18 +3126,18 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
           </div>
         </div>}
         <div className="course-readout" aria-label="Current trick information">
-          <div>
-            <span>{freePlay?'PLAY':'CARD'}</span>
-            <strong>{freePlay?'FREE':hole.number}</strong>
-          </div>
+          {freePlay?<ScoreMode display={display} disabled={!['ready','result'].includes(phase)}/>:<div>
+            <span>CARD</span>
+            <strong>{hole.number}</strong>
+          </div>}
           <div>
             <span>ATTEMPT</span>
             <strong>{String(attempt).padStart(2, "0")}</strong>
           </div>
-          <div className={lineLab?'line-score-readout':undefined}>
+          {!freePlay&&<div className={lineLab?'line-score-readout':undefined}>
             <span>{linecraftLab?'SCORE':intentLab&&!intentScored?'CONDITION':lineLab?'LINE':'WIND'}</span>
             <strong className={lineLab?'line-hud-total':undefined} title={lineLab&&intentScored&&linecraftScored?'NON-CANONICAL PLACEHOLDERS · line score':undefined}>{linecraftLab&&!linecraftScored?linecraftSession.stage.toUpperCase():intentLab&&!intentScored?intentCondition.toUpperCase():lineLab?liveLineTotal:hole.wind.speedLabel}</strong>
-          </div>
+          </div>}
         </div>
       </header>
 
@@ -3177,7 +3181,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         </a>}
       </nav>}
 
-      {freePlay&&<TimberOpen phase={phase} station={hole.station!.id} shot={lastShot}
+      {freePlay&&<TimberOpen scoring={display.score} phase={phase} station={hole.station!.id} shot={lastShot}
         onNext={()=>performUI('retry',[])} onRestore={line=>restoreKept.current?.(line)}/>}
       <aside inert={linecraftShelfOpen||linecraftReplaying||(lineLab&&phase==='result')?true:undefined} className="hole-brief manners-brief">
         <p className="eyebrow">{timberReceiver ? `Timber Receiver · ${hole.station?.label}` : lineLab ? hole.station?.label : diverterLab ? "Experimental mill bay" : courtyard ? hole.station?.label ?? "Timber Courtyard" : "Practice Range"} · {hole.number} / {String(HOLES.length).padStart(2, "0")}</p>
@@ -3448,15 +3452,16 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
       </button>}
       {retryNotice && phase === 'ready' && <div className="retry-notice" role="status">{retryNotice}</div>}
 
-      {phase === "flight" ? (
+      {display.score && (phase==='flight'||phase==='theatre')&&<LiveScore yard="timber" ref={liveDisplay}/>}
+      {!display.score && phase === "flight" ? (
         <div className="flight-status" role="status">ROUND DOWNRANGE</div>
       ) : null}
 
-      {phase === "theatre" ? (
+      {!display.score && phase === "theatre" ? (
         <div className="flight-status theatre-status" role="status">RULING LOCKED</div>
       ) : null}
 
-      {mechanismInFlight && !(hole.id === "mill-delivery" && deliveryLive.length > 0) && (phase === "flight" || phase === "theatre") ? (
+      {!display.score && mechanismInFlight && !(hole.id === "mill-delivery" && deliveryLive.length > 0) && (phase === "flight" || phase === "theatre") ? (
         <div className="breach-status" role="status">
           {mechanismInFlight} REGISTERED · {phase === "flight" ? (hole.target?"TARGET STILL LIVE":"LINE STILL LIVE") : "RULING LOCKED"}
         </div>

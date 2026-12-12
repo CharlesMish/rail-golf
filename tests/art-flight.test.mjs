@@ -107,7 +107,11 @@ test('the visible ball fits its 0.43 m envelope in all orientations, follows the
       assert.ok(parts.every(m => m !== carrier && !m.physicsBody && !m.isPickable));
       ball.select('ball');
       assert.ok(parts.every(m => !m.isVisible));
-      assert.equal(ball.root.getChildMeshes().filter(m => m.isVisible).length, 1);
+      const visible = ball.root.getChildMeshes().filter(m => m.isVisible);
+      assert.equal(visible.length, 1);
+      assert.ok(casters.has(visible[0]));
+      ball.select('ball');
+      assert.equal(casters.size, baseline.at(-1)+2);
       ball.select('round');
       assert.ok(parts.every(m => m.isVisible));
       for (const [x,y,z] of [[1,10,32],[0,-20,0],[-22,17,-5],[0,0,0]]) {

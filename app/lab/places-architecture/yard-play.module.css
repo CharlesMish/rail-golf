@@ -67,3 +67,16 @@
 .discoveries { border-block:1px solid #30484f; margin:0 0 10px; }
 .discoveries summary { min-height:40px; }
 .shell[data-public-yard] .result {margin-top:0;}
+.header [aria-label="Line display"] {margin-left:auto;flex-shrink:0;text-shadow:none;}
+.shell[data-public-yard] .header:has([aria-label="Line display"]) {flex-wrap:wrap;row-gap:4px;}
+/* At phone widths, keep the switch in the heading and the railway clear. */
+.stage:has([aria-label="Line display"]) {container-type:inline-size;}
+@container (min-width:320px) and (max-width:440px) {
+  .shell[data-public-yard] .header:has([aria-label="Line display"]) {
+    gap:6px;
+    padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));
+    flex-wrap:nowrap;
+  }
+  .shell[data-public-yard] .header h1 {font-size:15px;}
+  .shell .backLink {font-size:13px;padding-inline:6px;flex-shrink:0;}
+}

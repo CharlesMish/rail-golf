@@ -2,7 +2,7 @@
 
 import {useEffect, useMemo, useRef, useSyncExternalStore} from 'react';
 import {matchIntentions, type YardIntention} from '@/lib/exchange-yard-intentions';
-import type {scoreLine} from '@/lib/line-score';
+import {EXCHANGE_ARCADE_RULE,type ArcadeScore} from '@/lib/line-arcade';
 import {openNotebook,subscribe} from '../lab/places-architecture/yard-notebook';
 import styles from './open.module.css';
 
@@ -72,13 +72,15 @@ export function IdeasForNext({book}:{book:Book}){
   </div>;
 }
 
-export function Evaluation({score}:{score:ReturnType<typeof scoreLine>}){
+export function Evaluation({score}:{score:ArcadeScore}){
   return <details className={styles.score}>
     <summary>Line score · provisional</summary>
     <div className={styles.total}><b>{score.total} points</b><span>{score.claimIds.length} distinct {score.claimIds.length===1?'claim':'claims'}</span></div>
     {score.awards.map(a=><div key={a.id}><span>{a.label.replace(/ REJECT$/,' REBOUND')}</span><b>+{a.points}</b></div>)}
     <div><span>Run · {score.runDistance.toFixed(1)} m</span><b>+{score.run}</b></div>
     <div><span>Variety</span><b>+{score.secondary}</b></div>
-    <p>Clean rebounds count once per feature. Run measures clear travel after the first claim. Variety rewards different claims. Notebook ticks add no points.</p>
+    <p>Clean rebounds score once per feature. Run rewards clear travel after recognition. Variety rewards different claims.</p>
+    {score.ruleSet===EXCHANGE_ARCADE_RULE&&<p>A clean railway passage adds 150 once. Only the best linked route adds a bonus. Run and Variety use rebounds alone.</p>}
+    <small>Notebook ticks add no points. Rules · {score.ruleSet}</small>
   </details>;
 }
