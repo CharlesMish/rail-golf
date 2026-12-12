@@ -4,7 +4,7 @@ import { FirstShot } from './first-shot';
 const yards = [
   {
     path: '/courtyard', title: 'Timber Courtyard', image: 'timber-courtyard',
-    mode: 'Target challenges', action: 'Courtyard',
+    mode: 'Challenges & Free Play', action: 'Courtyard',
     description: 'Land on the cyan Mill Bell. Unlock bank shots and a run down the lumber stacks.',
   },
   {
@@ -63,6 +63,20 @@ export default function Home() {
         </div>
         <span className={styles.open}>Open<span className={styles.longLabel}>Counterline</span> <span aria-hidden="true">→</span></span>
       </a>
+      <nav className={styles.visits} aria-label="New places to try">
+        <a href="/autumn-court">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local in-game capture */}
+          <img src="/start/autumn-court.webp" alt=""/>
+          <div><span className={styles.kind}>Third yard · audition</span><h2>Autumn Court</h2></div>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/lab/yard-music">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local in-game capture */}
+          <img src="/start/resonance.webp" alt=""/>
+          <div><span className={styles.kind}>Musical yard · audition</span><h2>Exchange Resonance</h2></div>
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
     </div>
   </main>;
 }

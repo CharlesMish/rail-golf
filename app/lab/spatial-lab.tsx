@@ -9,6 +9,9 @@ import {createSpatialSession,createSpatialOriginClock,spatialSetup,spatialContro
 import {advanceFlightCamera,followOffsets,followHeading} from '@/lib/flight-framing';
 import {launchCharge,maxLatchAfter} from '@/lib/shot-tools';
 import {rangeRail,rangeDrag,createRangeView,rangeViewLabel,transferFeedback} from '@/lib/mechanism-range-controls';
+import {equipment as courtEquipment} from '@/lib/line-equipment';
+import {ShootingDock} from './places-architecture/shooting-dock';
+import dock from './places-architecture/shooting-dock.module.css';
 import {createLineArt,showLineArt} from '@/lib/line-art';
 import {buildRangeLauncher,buildRangeProjectile} from '@/lib/mechanism-range-presentation';
 import {RANGE_EVENT_HOLD_MS,rangeLineReceipt,createRangeDepartureMarkers} from '@/lib/mechanism-range-legibility';
@@ -30,11 +33,15 @@ import yard from './places-architecture/yard-play.module.css';
 
 type Phase='loading'|'ready'|'charging'|'flight'|'result'|'error';
 type Actions={begin():void;release():void;cancel():void;retry():void;stop():void;changeView():void;selectView(mode:'launch'|'survey'|'flight'):void;reset():void;recall():void;keep():void;restoreKept(id:string):void;removeKept(id:string):void;downloadKept(id:string):void;selectStation(id:string):void};
-export default function SpatialLab({config,playPresentation,yardVersion,publicYard=false}:{publicYard?:boolean;config:SpatialConfig;playPresentation?:'yard';yardVersion?:ReactNode}){
-  const canScore=Boolean(publicYard&&config.intentions&&config.playground);
+export default function SpatialLab({config,playPresentation,yardVersion,yardInvitation,frameLanding=false,yardInstrument,publicYard=false}:{frameLanding?:boolean;yardInvitation?:string;yardInstrument?:ReactNode;publicYard?:boolean;config:SpatialConfig;playPresentation?:'yard';yardVersion?:ReactNode}){
+  const canScore=Boolean(publicYard&&!yardInstrument&&config.intentions&&config.playground);
   const display=useArcade(canScore);
   const liveDisplay=useRef<LiveDisplay|null>(null);
-  const hasShelf=Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
+  const study=Boolean(yardInstrument),hasShelf=!study&&Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
+  const autumn=config.id==='autumn-court';
+  const docked=publicYard&&config.id!=='tile-court';
+  const classicRound=useRef(false);
+  const [dart,setDart]=useState(false);
   const aimStep=config.playground ? 0.5 : 0.7;
   const canvas=useRef<HTMLCanvasElement>(null),actions=useRef<Actions|null>(null);
   const [phase,setPhase]=useState<Phase>('loading'),phaseRef=useRef<Phase>('loading');
@@ -81,7 +88,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
         const shadows=new ShadowGenerator(1024,sun);shadows.useBlurExponentialShadowMap=true;shadows.blurKernel=12;
         const {world:materials,equipment:presentationMaterials}=buildSpatialLabMaterials(scene);
         const root=new TransformNode('mr-world',scene),world=config.buildWorld(scene,root,materials,shadows);
-        const shelf:ReturnType<typeof createGateShelf>|null=createBrowserGateShelf(config.shelf?.id)??createBrowserPlaygroundShelf(config.playground?{...config.playground,station:config.station}:undefined);
+        const shelf:ReturnType<typeof createGateShelf>|null=study?null:createBrowserGateShelf(config.shelf?.id)??createBrowserPlaygroundShelf(config.playground?{...config.playground,station:config.station}:undefined);
         const sound=config.playground?(world.audio??createPlaygroundAudio({publicYard})):null;
         sound?.setEnabled(soundEnabledRef.current);
         soundControl.current=sound?(enabled=>{sound.setEnabled(enabled);if(enabled)sound.unlock();}):null;
@@ -92,7 +99,18 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
         environmentAction.current=(id,value)=>{if(phaseRef.current!=='ready')return;if(world.environment?.setControl)world.environment.setControl(id,value);else world.environment?.restore({...world.environment.snapshot(),[id]:value});setEnvironment(world.environment?.snapshot()??{});setDiagnostics(world.diagnostics?.()??{});};
         let captionUntil=0,chargeStart=0,lastCharge=-1;
         let drag:{id:number;x:number;y:number}|null=null,keyboardCharge=false;
-        const cameraFrame=(mode=view.getSnapshot())=>spatialCameraFrame(config,setupRef.current,activeEngine.getRenderWidth(),activeEngine.getRenderHeight(),mode);
+        const cameraFrame=(mode=view.getSnapshot())=>{
+          const frame=spatialCameraFrame(config,setupRef.current,activeEngine.getRenderWidth(),activeEngine.getRenderHeight(),mode);
+          // Leave the full launch carriage above the dock. Keep the original
+          // horizontal eye position, especially against the Freight wall.
+          if(docked&&!autumn&&mode==='launch'&&!frame.horizontal){
+            const freight=setupRef.current.carriageMode==='freight';
+            frame.position[1]-=freight?2.35:1.55;
+            frame.target[1]-=freight?5.45:3.55;
+            frame.fov=freight?.94:.78;
+          }
+          return frame;
+        };
         const showReadyView=()=>{if(config.openInSurvey){view.set('survey');placeRangeCamera(camera,target,cameraFrame('survey'));}else{view.set('launch');placeRangeCamera(camera,target,cameraFrame('launch'));}};
         const releaseInputs=()=>{
           if(drag&&surface.hasPointerCapture(drag.id))surface.releasePointerCapture(drag.id);drag=null;keyboardCharge=false;chargeStart=0;lastCharge=-1;
@@ -113,8 +131,10 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
         let acousticIncoming:Vector3|null=null;
         scene.onBeforePhysicsObservable.add(()=>{const f=session.flight;acousticIncoming=sound&&f&&!f.ended?f.aggregate.body.getLinearVelocity().clone():null;session.beforeStep();});scene.onAfterPhysicsObservable.add(()=>session.afterStep());
         if(shelf)scene.onAfterPhysicsObservable.add(()=>{const f=session.flight;if(f&&!f.ended&&++physicsSamples%12===0)actualPath.push([f.elapsed,...f.mesh.position.asArray()]);});
-        const art=publicYard&&showLineArt()?createLineArt(scene,shadows,'exchange'):null;
-        art?.dress(root);
+        const edition=docked&&showLineArt();
+        const painted=edition&&!autumn?createLineArt(scene,shadows,'exchange'):null;
+        painted?.dress(root);
+        const art=edition&&autumn?courtEquipment(scene,shadows):painted;
         const equipment=art?.launcher();
         const {launcher,yaw,loft}=equipment??buildRangeLauncher(scene,presentationMaterials,shadows);
         let projectile:Pick<ReturnType<typeof buildRangeProjectile>,"dispose"|"sync"|"select">|null=null;
@@ -132,7 +152,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
             setupRef.current=launchSetup;setSetup(launchSetup);setEnvironment(world.environment?.snapshot()??{});setDiagnostics(world.diagnostics?.()??{});
             phaseTo('flight');setPower(charge);setCaption('');setRecoveryNotice('');departureMarkers.clear();view.set('flight');
             const direction=spatialLaunch(config,setupRef.current).aim;heading={x:direction.x,y:0,z:direction.z};previous=null;
-            projectile?.dispose();projectile=art?.projectile(session.flight!.mesh)??buildRangeProjectile(activeScene,session.flight!.mesh,presentationMaterials,shadows,visualModeRef.current);projectile.sync(session.flight!.aggregate.body.getLinearVelocity());trail?.dispose();trail=null;points=[];
+            projectile?.dispose();projectile=(classicRound.current?null:art?.projectile(session.flight!.mesh))??buildRangeProjectile(activeScene,session.flight!.mesh,presentationMaterials,shadows,visualModeRef.current);projectile.sync(session.flight!.aggregate.body.getLinearVelocity());trail?.dispose();trail=null;points=[];
           }
         };
         let recovering=false;
@@ -145,7 +165,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
           setupRef.current=next;setSetup(next);if(action==='recall'){powerModeRef.current='set';setPowerMode('set');}
           maxRef.current=maxLatchAfter(maxRef.current,action==='reset'?'retry':action);setMax(maxRef.current);
           showReadyView();phaseTo('ready');
-          setRecoveryNotice(action==='reset'?(publicYard?'Yard reset. Your kept lines are still here.':'Ready · experiment reset.'):action==='recall'?'Ready · last line restored.':'Ready · take another shot.');}finally{recovering=false;}
+          setRecoveryNotice(action==='reset'?(study?'Opening aim restored.':publicYard?'Yard reset. Your kept lines are still here.':'Ready · experiment reset.'):action==='recall'?'Ready · last line restored.':'Ready · take another shot.');}finally{recovering=false;}
         };
         const selectView=(mode:'launch'|'survey'|'flight')=>{
           if(!config.flightPresentation||!['ready','result','flight'].includes(phaseRef.current))return;
@@ -161,7 +181,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
           retry(){restore('retry');},stop(){if(!config.flightPresentation||phaseRef.current!=='flight')return;sound?.chargeStop();releaseInputs();session.action('stop');projectile?.dispose();projectile=null;previous=null;},reset(){restore('reset');},recall(){restore('recall');},
           keep(){if(!shelf||phaseRef.current!=='result'||!session.last||alreadyKept)return;try{const entry=shelf.keep(session.last,savedPath,BUILD_ID);if(entry){alreadyKept=true;setKeptLast(true);}publishShelf();}catch(e){setShelfWarning(String(e));}},
           restoreKept(id){if(!shelf||!['ready','result'].includes(phaseRef.current))return;const entry=shelf.get(id);if(!entry)return;restore('retry');trail?.dispose();trail=null;points=[];world.environment!.restore(entry.record.environment);const next={...entry.record.setup};setupRef.current=next;setSetup(next);powerModeRef.current='set';setPowerMode('set');maxRef.current=false;setMax(false);setEnvironment(world.environment!.snapshot());setDiagnostics(world.diagnostics?.()??{});showReadyView();setRecoveryNotice(`${config.playground?'Kept starting setup restored':'Kept setup and release phase restored'} · fire when ready. Recorded build ${entry.build}${entry.build===BUILD_ID?'':'; current build differs'}.`);},
-          selectStation(id){if(!config.stationChoices?.some(choice=>choice.id===id)||!['ready','result'].includes(phaseRef.current))return;const current={...setupRef.current};restore('retry');const next=spatialSetup(config,current,{carriageMode:id});setupRef.current=next;setSetup(next);trail?.dispose();trail=null;points=[];setLast(null);showReadyView();setRecoveryNotice(`${config.station(next).label} · ready. Kept lines retain their original station.`);},
+          selectStation(id){if(!config.stationChoices?.some(choice=>choice.id===id)||!['ready','result'].includes(phaseRef.current))return;const current={...setupRef.current};restore('retry');const next=spatialSetup(config,current,{carriageMode:id});setupRef.current=next;setSetup(next);trail?.dispose();trail=null;points=[];setLast(null);showReadyView();setRecoveryNotice(`${config.station(next).label} · ready.${study?'':' Kept lines retain their original station.'}`);},
           removeKept(id){shelf?.remove(id);publishShelf();},
           downloadKept(id){const entry=shelf?.get(id);if(!entry)return;const url=URL.createObjectURL(new Blob([JSON.stringify(entry,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${config.playground?config.id:'swing-gate'}-${entry.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},
         };
@@ -227,12 +247,23 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
             camera.position.copyFromFloats(frame.position.x,frame.position.y,frame.position.z);target.copyFromFloats(frame.target.x,frame.target.y,frame.target.z);camera.fov=frame.fov;previous=p.clone();
           }else if(view.getSnapshot()==='launch'||view.getSnapshot()==='survey'||config.overviewFlight&&view.getSnapshot()==='flight'){advanceRangeCamera(camera,target,cameraFrame(config.overviewFlight&&view.getSnapshot()==='flight'?'survey':view.getSnapshot()),dt);}
           if(f&&(view.getSnapshot()==='flight'||config.flightPresentation&&phaseRef.current==='flight')&&++trailFrame%3===0){points.push(f.mesh.position.clone());if(points.length>900)points.shift();if(points.length>1){trail?.dispose();trail=MeshBuilder.CreateLines('mr-trail',{points},activeScene);trail.color=new Color3(.1,.8,.85);}}
+          // On a long frame several solver steps can finish a return behind
+          // the previous eye. Reframe the final position once in opted-in
+          // follow views. An explicit Survey stays where the player put it.
+          if(frameLanding&&f?.ended&&previous&&view.getSnapshot()==='impact'&&config.flightPresentation?.desired){
+            const p=f.mesh.position,rig=config.flightPresentation;
+            const desired=config.flightPresentation.desired(p,f.aggregate.body.getLinearVelocity(),heading,s);
+            const frame=rig.constrain({...desired,fov:camera.fov},p);
+            camera.position.copyFromFloats(frame.position.x,frame.position.y,frame.position.z);
+            target.copyFromFloats(frame.target.x,frame.target.y,frame.target.z);
+            previous=null;
+          }
           camera.setTarget(target);activeScene.render();
         });
       }catch(e){if(disposed)return;setError(e instanceof Error?e.message:String(e));phaseTo('error');}
     };
     void boot();return()=>{disposed=true;cleanup();scene?.dispose();engine?.dispose();};
-  },[view,config,aimStep,playPresentation,publicYard]);
+  },[view,config,aimStep,playPresentation,publicYard,study,frameLanding,docked,autumn]);
   const ready=phase==='ready',canAim=ready||phase==='charging',live=phase==='flight',available=!['loading','error'].includes(phase);
   const shownPower=ready||playPresentation==='yard'&&['loading','error'].includes(phase)?(max?1:powerMode==='set'?setup.charge:power):power;
   const feedback=transferFeedback(discovered,floor);
@@ -240,8 +271,9 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
   const score=canScore&&phase==='result'&&last&&['first-ground-contact','out-of-bounds','settled'].includes(last.reason)
     ?exchangeArcade(last):null;
   const returnOrigin=()=>{if(phaseRef.current!=='ready'||!last||!config.originControl?.returnTo)return;const next=config.originControl.returnTo(setupRef.current,last.setup);setupRef.current=next;setSetup(next);originClock.current?.reset(performance.now());};
-  if(playPresentation==='yard')return <main className={yard.shell} data-public-yard={publicYard||undefined} data-camera-mode={viewMode} data-phase={phase}>
-    <section className={yard.stage} aria-label="Exchange Yard scene">
+  const Controls=docked?ShootingDock:YardControls;
+  if(playPresentation==='yard')return <main className={yard.shell+(docked?' '+dock.shell:'')} data-public-yard={publicYard||undefined} data-camera-mode={viewMode} data-phase={phase}>
+    <section className={yard.stage} aria-label={config.title+" scene"}>
       <canvas ref={canvas} className={yard.canvas} aria-label={`${config.title}. Drag to aim; Survey to inspect the space.`}/>
       <header className={yard.header}>
         {publicYard?<><Link className={yard.backLink} href="/" prefetch={false}>← Rail Golf</Link><h1>{config.title}</h1></>:<><div><h1>{config.title}</h1><p>{config.subtitle??config.station(setup).label}</p></div><span>BUILD {BUILD_ID}</span></>}
@@ -249,10 +281,11 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
       </header>
       {display.score&&live&&<LiveScore yard="exchange" ref={liveDisplay}/>}
       {!display.score&&caption&&<div className={yard.caption} role="status">{caption}</div>}
-      {phase==='loading'&&<div className={yard.message}>Opening Exchange Yard…</div>}
+      {phase==='loading'&&<div className={yard.message}>Opening {config.title}…</div>}
       {phase==='error'&&<div className={yard.message} role="alert">{error}</div>}
     </section>
-    <YardControls discoveries={publicYard&&config.intentions&&config.playground&&
+    <Controls title={config.title} invitation={yardInvitation} sound={soundEnabled} onSound={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}
+      instrument={yardInstrument} discoveries={!study&&publicYard&&config.intentions&&config.playground&&
       <ExchangeDiscoveries score={score} layout={config.playground.layout} station={setup.carriageMode??'forecourt'} record={phase==='result'?last:null}/>}
       publicYard={publicYard} onRecall={last?()=>actions.current?.recall():undefined} phase={phase} setup={setup} stations={publicYard?(config.stationChoices??[]).map(s=>({...s,label:s.label.split(' · ')[0]})):config.stationChoices??[]} view={viewMode} powerMode={powerMode} shownPower={shownPower} max={max} notice={recoveryNotice}
       onSetup={update} onStation={id=>actions.current?.selectStation(id)} onView={mode=>actions.current?.selectView(mode)}
@@ -265,16 +298,16 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
         onKeyDown:e=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();e.stopPropagation();actions.current?.begin();}},
         onKeyUp:e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopPropagation();actions.current?.release();}},
       }}
-      result={phase==='result'&&<section className={yard.result} aria-label="Line result">{display.score&&score&&<FinalScore score={score}/>}<p role="status">{config.flightPresentation?.terminalLabel(last)??receipt.terminal}</p><button disabled={keptLast||kept.length>=shelfLimit||last?.reason==='interrupted'} onClick={()=>actions.current?.keep()}>{keptLast?'Kept':'Keep this line'}</button>{kept.length>=shelfLimit&&!keptLast&&<p>The shelf is full. Remove a kept line below to make room.</p>}{publicYard&&receipt.events.length>0&&<p className={yard.rebounds}>{receipt.events.slice(0,5).map(event=>event.label).join(' → ')}{receipt.events.length>5?' …':''}</p>}
+      result={phase==='result'&&<section className={yard.result} aria-label="Line result">{display.score&&score&&<FinalScore score={score}/>}<p role="status">{config.flightPresentation?.terminalLabel(last)??receipt.terminal}</p>{hasShelf&&<button disabled={keptLast||kept.length>=shelfLimit||last?.reason==='interrupted'} onClick={()=>actions.current?.keep()}>{keptLast?'Kept':'Keep this line'}</button>}{kept.length>=shelfLimit&&!keptLast&&<p>The shelf is full. Open Kept lines to make room.</p>}{publicYard&&receipt.events.length>0&&<p className={yard.rebounds}>{receipt.events.slice(0,5).map(event=>event.label).join(' → ')}{receipt.events.length>5?' …':''}</p>}
       {receipt.events.length>0&&(!publicYard||receipt.events.length>5)&&<details><summary>Rebounds · {receipt.events.length}</summary><ol aria-label="Qualified line events">{receipt.events.map((event,index)=><li key={index}>{event.label}</li>)}</ol></details>}</section>}
     >
       {!publicYard&&config.intentions&&config.playground&&<YardNotebook layout={config.playground.layout} intentions={config.intentions} record={phase==='result'?last:null}/>}
       {publicYard&&shelfWarning&&<p className={yard.shelfWarning} role="alert">{shelfWarning}</p>}
-      <details><summary>Kept lines · {kept.length}/{shelfLimit}</summary><p>Restore returns the recorded station, setup and starting world. Fire remains your choice.</p>{!publicYard&&shelfWarning&&<p role="status">{shelfWarning}</p>}{kept.map((entry,index)=><div key={entry.id} className={yard.entry}><strong>Line {index+1} · {entry.record.station.label}</strong><p>{entry.record.elapsed.toFixed(2)} s · {entry.record.reason.replaceAll('-',' ')}</p><div className={yard.actions}><button disabled={!['ready','result'].includes(phase)} onClick={()=>actions.current?.restoreKept(entry.id)}>Restore line {index+1}</button><button onClick={()=>actions.current?.downloadKept(entry.id)}>Download</button><button onClick={()=>actions.current?.removeKept(entry.id)}>Remove line {index+1}</button></div></div>)}</details>
-      <details><summary>About the yard &amp; controls</summary>{publicYard?<p>Play freely from either end of the railway. Rings mark rebounds. The shot ends when the ball hits the street, settles or leaves the yard.</p>:<><p>{config.brief}</p><p>Glowing rings mark qualified physical redirects. They are feedback, with no scoring or collection requirement.</p></>}<p>Arrows or WASD aim · Q/E move along the launch rail · Space fires · R retries · L recalls · V changes view. Timed hold reaches 80% in two seconds and full power in three.</p><p>Drag the scene to aim. The short muzzle line shows direction; it does not predict the landing.</p>{yardVersion}</details>
-      <details><summary>{publicYard?'Fine aim & reset':'Precision & physical evidence'}</summary><label>Exact yaw <input className={yard.numberInput} aria-label="Exact yaw" type="number" min={RAIL_RULES.minYaw} max={RAIL_RULES.maxYaw} step={.5} disabled={!canAim} value={Number(setup.yaw.toFixed(1))} onChange={e=>update({yaw:Number(e.target.value)})}/></label><label>Exact elevation <input className={yard.numberInput} aria-label="Exact elevation" type="number" min={RAIL_RULES.minElevation} max={RAIL_RULES.maxElevation} step={.5} disabled={!canAim} value={Number(setup.elevation.toFixed(1))} onChange={e=>update({elevation:Number(e.target.value)})}/></label><div className={yard.actions}>{!publicYard&&<button disabled={!['ready','result'].includes(phase)||!last} onClick={()=>actions.current?.recall()}>Recall last line</button>}<button disabled={!available} onClick={()=>actions.current?.reset()}>Reset yard</button></div><label>Projectile <select aria-label="Projectile visual" value={visualMode} onChange={e=>{const mode=e.target.value as 'round'|'ball';visualModeRef.current=mode;setVisualMode(mode);}}><option value="round">Rail round</option><option value="ball">Ball</option></select></label>{!publicYard&&last&&<details><summary>Physical record</summary><pre>{JSON.stringify({setup:last.setup,station:last.station,environment:last.environment,qualified:last.evidence.filter(e=>e.kind==='redirect'),diagnostics:last.evidence.filter(e=>e.kind!=='redirect'),rawContacts:last.contacts},null,2)}</pre></details>}</details>
-      <footer><button aria-pressed={soundEnabled} onClick={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}>{soundEnabled?'Sound on':'Sound off'}</button>{publicYard?<a href="/courtyard/free-play">Timber Free Play →</a>:<><a href="/lab/refinement">Other experiments</a><a href="https://a44866f1-rail-golf.charlesmish.workers.dev/lab/places-architecture">Original preview</a><span>Build {BUILD_ID}</span></>}</footer>
-    </YardControls>
+      {hasShelf&&<details><summary>Kept lines · {kept.length}/{shelfLimit}</summary><p>Restore returns the recorded station, setup and starting world. Fire remains your choice.</p>{!publicYard&&shelfWarning&&<p role="status">{shelfWarning}</p>}{kept.map((entry,index)=><div key={entry.id} className={yard.entry}><strong>Line {index+1} · {entry.record.station.label}</strong><p>{entry.record.elapsed.toFixed(2)} s · {entry.record.reason.replaceAll('-',' ')}</p><div className={yard.actions}><button disabled={!['ready','result'].includes(phase)} onClick={()=>actions.current?.restoreKept(entry.id)}>Restore line {index+1}</button><button onClick={()=>actions.current?.downloadKept(entry.id)}>Download</button><button onClick={()=>actions.current?.removeKept(entry.id)}>Remove line {index+1}</button></div></div>)}</details>}
+      <details><summary>{docked?'About the yard':'About the yard & controls'}</summary>{publicYard?<p>{yardInvitation?config.brief:'Play freely from either end of the railway. Rings mark rebounds. The shot ends when the ball hits the street, settles or leaves the yard.'}</p>:<><p>{config.brief}</p><p>Glowing rings mark qualified physical redirects. They are feedback, with no scoring or collection requirement.</p></>}<p>Arrows or WASD aim · Q/E move along the launch rail · Space fires · R retries · L recalls · V changes view. Timed hold reaches 80% in two seconds and full power in three.</p><p>Drag the scene to aim. The short muzzle line shows direction; it does not predict the landing.</p>{yardVersion}</details>
+      <details><summary>{publicYard?'Fine aim & reset':'Precision & physical evidence'}</summary><label>Exact yaw <input className={yard.numberInput} aria-label="Exact yaw" type="number" min={RAIL_RULES.minYaw} max={RAIL_RULES.maxYaw} step={.5} disabled={!canAim} value={Number(setup.yaw.toFixed(1))} onChange={e=>update({yaw:Number(e.target.value)})}/></label><label>Exact elevation <input className={yard.numberInput} aria-label="Exact elevation" type="number" min={RAIL_RULES.minElevation} max={RAIL_RULES.maxElevation} step={.5} disabled={!canAim} value={Number(setup.elevation.toFixed(1))} onChange={e=>update({elevation:Number(e.target.value)})}/></label><div className={yard.actions}>{!publicYard&&<button disabled={!['ready','result'].includes(phase)||!last} onClick={()=>actions.current?.recall()}>Recall last line</button>}<button disabled={!available} onClick={()=>actions.current?.reset()}>Reset yard</button></div><label>Projectile <select aria-label="Projectile visual" disabled={docked&&!ready} value={dart?'dart':visualMode} onChange={e=>{const mode=e.target.value==='ball'?'ball':'round';classicRound.current=e.target.value==='dart';setDart(classicRound.current);visualModeRef.current=mode;setVisualMode(mode);}}><option value="round">Rail round</option>{docked&&<option value="dart">Classic dart</option>}<option value="ball">Plain ball</option></select></label>{docked&&dart&&<p>The classic dart has a longer shell. Contact uses the same sphere at its centre.</p>}{!publicYard&&last&&<details><summary>Physical record</summary><pre>{JSON.stringify({setup:last.setup,station:last.station,environment:last.environment,qualified:last.evidence.filter(e=>e.kind==='redirect'),diagnostics:last.evidence.filter(e=>e.kind!=='redirect'),rawContacts:last.contacts},null,2)}</pre></details>}</details>
+      {!docked&&<footer><button aria-pressed={soundEnabled} onClick={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}>{soundEnabled?'Sound on':'Sound off'}</button>{publicYard?study?<a href="/exchange-yard">Ordinary yard →</a>:<a href="/courtyard/free-play">Timber Free Play →</a>:<><a href="/lab/refinement">Other experiments</a><a href="https://a44866f1-rail-golf.charlesmish.workers.dev/lab/places-architecture">Original preview</a><span>Build {BUILD_ID}</span></>}</footer>}
+    </Controls>
   </main>;
   return <main className={`${styles.shell} ${config.flightPresentation?refinement.inhabited:''}`} data-camera-mode={viewMode} data-phase={phase}>
     <canvas ref={canvas} className={styles.canvas} aria-label={`${config.title}. Drag to aim; survey to inspect the space.`} />

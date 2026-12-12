@@ -370,6 +370,8 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
   courtyard = courtyard || courtyardDiverter;
   diverterLab = diverterLab || courtyardDiverter;
   const publicYard = courtyard && !diverterLab;
+  const dartVisual = useRef(false);
+  const [painted, setPainted] = useState(false);
   freePlay = publicYard && freePlay;
   // Observe the same confirmed departures as Open Line without selecting any
   // lab geometry, launch control, environment, survey journal or progression.
@@ -722,6 +724,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         sun.intensity = 1.65;
         sun.diffuse = new Color3(1, 0.83, 0.62);
         const paintedYard = publicYard && showLineArt();
+        setPainted(paintedYard);
         const shadows = new ShadowGenerator(window.innerWidth > 930 && !paintedYard ? 2048 : 1024, sun);
         shadows.useBlurExponentialShadowMap = true;
         shadows.blurKernel = 12;
@@ -1931,8 +1934,9 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
             scene!,
           );
 
-          const visual = art?.projectile(bodyMesh).root ?? new TransformNode(`round-visual-${projectileCounter + 1}`, scene!);
-          if (!art) {
+          const shellArt = dartVisual.current ? null : art;
+          const visual = shellArt?.projectile(bodyMesh).root ?? new TransformNode(`round-visual-${projectileCounter + 1}`, scene!);
+          if (!shellArt) {
             visual.position.copyFrom(muzzle);
             const shell = MeshBuilder.CreateCylinder(
               `round-shell-${projectileCounter + 1}`,
@@ -3264,6 +3268,11 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
               <small>FLOOR {floorState} · {lineLab ? 'KICKER PALLET' : courtyardDiverter ? 'LOADING DOCK' : FLOOR_STATES[floorState].label}. {lineLab?'Pallet switch':courtyardDiverter?'Switch at Lumber Walk':'Switch'} changes once per shot. {linecraftLab?'Retry keeps current state. New lessons/stations restore A. Keep survives every stage.':intentLab?'Retry keeps state. Condition, prompt or station changes start a fresh block at A.':'Cards, stations and Retry keep the state.'} Recall restores the recorded starting state.</small>
               <button type="button" disabled={phase === 'booting' || phase === 'error'} onClick={() => performUI('reset',[false])}>Reset Card · restore FLOOR A</button>
             </>}
+            {painted && <label>Projectile <select aria-label="Projectile visual" disabled={phase !== 'ready'}
+              defaultValue="round" onChange={event => {dartVisual.current = event.target.value === 'dart';}}>
+              <option value="round">Rail round</option>
+              <option value="dart">Classic dart · sphere contact</option>
+            </select></label>}
             <label>Power control <select value={powerMode} disabled={phase !== 'ready'} onChange={event => {
               clearMax(); const mode = event.target.value as 'hold' | 'set'; powerModeRef.current = mode; setPowerMode(mode);
             }}><option value="hold">Timed hold</option><option value="set">Set power</option></select></label>
