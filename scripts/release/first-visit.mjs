@@ -91,8 +91,9 @@ async function courtyard(){
   await button(fresh,'Aim right').click();
   await button(fresh,/HOLD TO CHARGE/i).press('Space',{delay:380});
   await result(fresh);
-  await shot(fresh,'courtyard-result');
   const headline=await fresh.locator('#range-result-heading').innerText();
+  await fresh.locator('.manners-result').evaluate(card=>Promise.all(card.getAnimations().map(a=>a.finished)));
+  await shot(fresh,'courtyard-result');
   await button(fresh,/Adjust last line/i).click();await ready(fresh);
   assert.ok(JSON.parse(await get(fresh,key))['mill-delivery'].attempts>0);
   assert.ok(JSON.parse(await get(fresh,'rail-golf-shot-library-v1-yard')).holes['mill-delivery'].recent.length);
@@ -138,7 +139,7 @@ async function yard(){
   note('Blocked localStorage still allows a yard shot and temporary Keep with a warning');await blocked.close();
 }
 try {
-  for(const check of [landing,yard,courtyard,music]) {
+  for(const check of [landing,yard,courtyard,music,sample]) {
     if(process.env.ONLY && !process.env.ONLY.split(',').includes(check.name))continue;
     try{await check();}catch(e){
       report.errors.push([check.name,String(e).slice(0,800)]);
@@ -162,7 +163,8 @@ async function music(){
     await button(p,/^Fire ·/).click();
     await p.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent==='Collect phrase'&&!b.disabled)||/fell behind|interrupted/.test(document.body.innerText));
     if(await button(p,'Collect phrase').isEnabled())break;
-    note('Visible interruption, explicit retry',{i});
+    const reason=await p.evaluate(()=>document.body.innerText.split('\n').find(row=>/fell behind|interrupted/i.test(row)));
+    note('Visible interruption, explicit retry',{i,reason});
     await button(p,'Retry / adjust').click();
   }
   assert.ok(await button(p,'Collect phrase').isEnabled());
@@ -216,4 +218,48 @@ async function music(){
   await restored.locator('nav a[href="/"]').click();await restored.locator('a[href="/counterline"]').waitFor();
   note('Studio places the exact phrase, changes voice, plays and stops Film, restores full backup in a fresh browser and returns silently',{workspaceBytes:readFileSync(path).length});
   await restored.close();
+}
+
+async function sample(){
+  // The same studio has a read-only diagnostic for the scheduler and source ledgers.
+  const p=await makePage(1050,720);
+  await visit(p,'/counterline/studio?qa=1');
+  await button(p,'Open Bow and answer').click();
+  const play=p.locator('[aria-label="Composition transport"]').getByRole('button',{name:/Play composition/});
+  await play.click();
+  await p.waitForFunction(()=>window.openedAudio.some(ctx=>ctx.state==='running'));
+  await p.waitForTimeout(1600);
+  await p.locator('[aria-label="Composition transport"]').getByRole('button',{name:/Stop/}).click();
+  await p.waitForFunction(()=>window.openedAudio.every(ctx=>ctx.state==='closed'));
+  await button(p,'Show playback clock / cleanup').click();
+  const audit=JSON.parse(await p.locator('[data-intent-audit]').innerText());
+  assert.equal(audit.active,false);
+  assert.equal(audit.audit.late.length,0);
+  assert.ok(audit.sources.some(track=>track.started>0));
+  // The ledger retires natural endings before Stop releases the remaining nodes.
+  assert.ok(audit.sources.every(track=>track.active===0&&track.cleaned+track.finished===track.started));
+  const download=p.waitForEvent('download');
+  await button(p,'Export WAV').click();
+  const file=join(out,'sample.wav');
+  await (await download).saveAs(file);
+  const wav=readFileSync(file);
+  assert.equal(wav.subarray(0,4).toString(),'RIFF');
+  assert.equal(wav.subarray(8,12).toString(),'WAVE');
+  assert.equal(wav.readUInt16LE(22),2);
+  assert.equal(wav.readUInt16LE(34),16);
+  assert.equal(wav.readUInt32LE(40),wav.length-44);
+  const frames=(wav.length-44)/4, rate=wav.readUInt32LE(24);
+  assert.ok(wav.subarray(44).some(byte=>byte!==0));
+  assert.ok(Math.abs(frames/rate-audit.duration)<.001);
+  const key='rail-golf:collection-studio:v1', raw=await get(p,key);
+  assert.ok(raw);
+  await p.reload();
+  await button(p,'Import JSON').waitFor();
+  assert.equal(await get(p,key),raw);
+  await p.waitForFunction(()=>!document.querySelector('[aria-label="Composition transport"] button').disabled);
+  assert.equal(await p.evaluate(()=>window.openedAudio.length),0);
+  note('Direct studio, Bow and answer, Stop, closed contexts, stereo PCM16 WAV and silent reload',{
+    rate,frames,bytes:wav.length,duration:audit.duration,tracks:audit.sources,
+  });
+  await p.close();
 }
