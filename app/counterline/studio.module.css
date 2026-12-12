@@ -1,0 +1,20 @@
+.studio{overflow-wrap:anywhere}
+.intro{max-width:1500px;margin:auto;padding:10px 28px 12px}
+.intro nav{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;border-bottom:1px solid #b8c4b8;padding-bottom:4px;margin-bottom:14px}
+.intro nav a,.intro summary,.studio .start{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:600;text-decoration:none}
+.intro nav a:first-child{margin-right:auto}
+.intro nav a:hover,.studio .start:hover{text-decoration:underline}
+.intro h1{font-size:clamp(2rem,3.4vw,3.25rem);letter-spacing:-.04em;line-height:1.1;font-weight:600;margin:0}
+.intro h1 span{font-weight:400;color:#456453}
+.intro p{color:#48615a;margin:8px 0 14px}
+.intro summary{display:list-item;cursor:pointer;color:#306653;line-height:44px}
+.studio .start{background:#326450;color:#fffef8;padding:8px 14px;border-radius:7px}
+.studio :is(input,button,select){min-width:0;max-width:100%}
+.studio section{min-width:0}
+@media(max-width:800px){
+ .intro{padding:6px 14px}
+ .intro nav{gap:0 14px}
+ .intro nav a{font-size:.87rem}
+ .intro nav a:first-child{margin-right:0}
+ .studio button{min-height:44px}
+}

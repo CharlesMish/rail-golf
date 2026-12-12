@@ -1,0 +1,13 @@
+'use client';
+import {useState} from 'react';
+import type {ScoreGrid} from '@/lib/counterline-score-model';
+import {musicalPositionToSeconds,musicalSecondsToPosition} from '@/lib/counterline-placement';
+import styles from './studio.module.css';
+/** Display coordinates are a convenience; only an explicit edit writes seconds. */
+export default function Entrance({value,grid,onChange}:{value:string;grid:ScoreGrid;onChange:(value:string)=>void}){
+ const [unit,setUnit]=useState<'musical'|'seconds'>('musical'),[draft,setDraft]=useState<{bar:string;beat:string;fraction:string}|null>(null),[error,setError]=useState('');
+ const seconds=Number(value),position=Number.isFinite(seconds)?musicalSecondsToPosition(seconds,grid):{bar:1,beat:1,fraction:0};
+ const fields=draft??{bar:String(position.bar),beat:String(position.beat),fraction:String(position.fraction)};
+ const edit=(patch:Partial<typeof fields>)=>{const next={...fields,...patch};setDraft(next);try{if(Object.values(next).some(x=>!x.trim()))throw Error('Complete the entrance coordinate.');const time=musicalPositionToSeconds({bar:Number(next.bar),beat:Number(next.beat),fraction:Number(next.fraction)},grid);if(time<0||time>120)throw Error('Place an entrance from 0 through 120 seconds.');onChange(String(time));setError('');}catch(e){setError(e instanceof Error?e.message:String(e));onChange('');}};
+ return <div className={styles.newEntrance}><label>Entrance units<select aria-label="New phrase entrance units" value={unit} onChange={event=>{setUnit(event.target.value as 'musical'|'seconds');setDraft(null);setError('');}}><option value="musical">Bar / beat</option><option value="seconds">Seconds</option></select></label>{unit==='seconds'?<label>Musical entrance · seconds<input aria-label="New phrase exact entrance" type="number" min={0} max={120} step="any" value={value} onChange={event=>{onChange(event.target.value);setError('');}}/></label>:<><label>Bar<input aria-label="New phrase bar" type="number" min={1} step={1} value={fields.bar} onChange={event=>edit({bar:event.target.value})}/></label><label>Beat<input aria-label="New phrase beat" type="number" min={1} max={4} step={1} value={fields.beat} onChange={event=>edit({beat:event.target.value})}/></label><label>Beat fraction<input aria-label="New phrase beat fraction" type="number" min={0} max={.9999999999999999} step={1/grid.subdivision} value={fields.fraction} onChange={event=>edit({fraction:event.target.value})}/></label></>}<p className={styles.muted}>{error||`${value||'—'} seconds · ${grid.bpm} BPM reference. The chosen Align setting determines which point enters here.`}</p></div>;
+}

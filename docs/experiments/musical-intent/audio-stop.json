@@ -1,0 +1,47 @@
+{
+  "active": false,
+  "context": "uncreated",
+  "elapsed": 0.41083900226757364,
+  "pending": 18,
+  "duration": 25.508333333333475,
+  "attacks": 18,
+  "overlap": 6,
+  "sources": [
+    {
+      "partId": "motif",
+      "started": 0,
+      "cleaned": 0,
+      "finished": 0,
+      "active": 0
+    },
+    {
+      "partId": "west-answer",
+      "started": 0,
+      "cleaned": 0,
+      "finished": 0,
+      "active": 0
+    },
+    {
+      "partId": "east-answer",
+      "started": 0,
+      "cleaned": 0,
+      "finished": 0,
+      "active": 0
+    },
+    {
+      "partId": "foundation",
+      "started": 0,
+      "cleaned": 0,
+      "finished": 0,
+      "active": 0
+    }
+  ],
+  "audit": {
+    "status": "stopped",
+    "detail": "",
+    "audioOrigin": 0.21029478458049888,
+    "delay": 0.1,
+    "scheduled": [],
+    "late": []
+  }
+}

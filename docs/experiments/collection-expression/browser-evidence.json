@@ -1,0 +1,55 @@
+{
+  "runtime": "Local production build; headless Chromium with SwiftShader; no subjective listening",
+  "errors": [],
+  "steps": [
+    {
+      "step": "actual-shot-collected",
+      "world": "answering-bow-v1",
+      "notes": [
+        "D4",
+        "A4"
+      ],
+      "bytes": 10610
+    },
+    {
+      "step": "repeat-collect-idempotent"
+    },
+    {
+      "step": "rename-pin-and-direct-companion",
+      "name": "Bow at dusk",
+      "selected": "phrase-82a7709f1fca074f"
+    },
+    {
+      "step": "marimba-audition-started",
+      "text": "Collection · 1/64\n\nTwo recorded companions + one live shot · six composition parts. Pins are a working set, not additional voices.\n\nRecorded playback; no physical simulation.\n\nAudition voice\nOriginal capture\nHeartwood · concert marimba\nHeartwood · hard rosewood\nHeartwood · marimba, damped\nHeartwood · muted bronze\n\nThis voice applies to recorded audition and its WAV. Fire and live companions retain their captured sound.\n\nHear latest shot\nExport latest audition WAV\nStop audition / shot\nExport late"
+    },
+    {
+      "step": "muted-bronze-WAV-export",
+      "bytes": 861916
+    },
+    {
+      "step": "restore-silent-after-world-change"
+    },
+    {
+      "step": "second-tab-write-refused"
+    },
+    {
+      "step": "same-phrase-composed-and-voiced",
+      "source": "phrase-82a7709f1fca074f"
+    },
+    {
+      "step": "actual-file-backup-import-exact",
+      "bytes": 74017
+    },
+    {
+      "step": "portrait-no-horizontal-overflow"
+    },
+    {
+      "step": "quota-failure-preserves-saved-bytes-and-exports-page-changes"
+    },
+    {
+      "step": "completed"
+    }
+  ],
+  "build": "Instrument Foundry · references and authoring · Previous Counterline repertoire · Other experiments · Contact Loops · Original Worldcraft / solo editor\n\nBuild 60c0280806. Descending Resonance and Chime Terraces reuse their registered Foundry documents; historical worlds, solo editing and Contact Loops remain available."
+}

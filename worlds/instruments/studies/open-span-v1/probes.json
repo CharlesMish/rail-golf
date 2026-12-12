@@ -1,0 +1,90 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "ramp-only",
+      "family": "A short shot ends on the near timber ramp.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 0,
+        "elevation": 8,
+        "charge": 0.35
+      }
+    },
+    {
+      "id": "skip-to-bank",
+      "family": "The ramp lofts over the plate and reaches the far bank after a pause.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 0,
+        "elevation": 8,
+        "charge": 0.45
+      }
+    },
+    {
+      "id": "plate-only",
+      "family": "A separate aim meets only the metal plate.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 6,
+        "elevation": 12,
+        "charge": 0.75
+      }
+    },
+    {
+      "id": "bank-only",
+      "family": "A harder shot meets only the far timber bank.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -4,
+        "yaw": 0,
+        "elevation": 12,
+        "charge": 0.75
+      }
+    },
+    {
+      "id": "ramp-to-plate",
+      "family": "The ramp reaches the plate and not the bank.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 8,
+        "charge": 0.35
+      }
+    },
+    {
+      "id": "wide-miss",
+      "family": "A wide low shot misses the line.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 40,
+        "elevation": 8,
+        "charge": 0.25
+      }
+    },
+    {
+      "id": "high-carry",
+      "family": "A high carry passes over the line.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 70,
+        "charge": 0.9
+      }
+    }
+  ]
+}

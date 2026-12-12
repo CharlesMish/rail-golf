@@ -1,0 +1,10 @@
+{
+  "channels": 2,
+  "sampleRate": 44100,
+  "frames": 686138,
+  "sampleBytes": 2,
+  "duration": 15.558684807256236,
+  "peak": 0.0447998046875,
+  "clippedSamples": 0,
+  "sha256": "7871e8fca12eb1764f18cfba1d1a3aed5092c7119d3bafd5757f78c7508b35b8"
+}

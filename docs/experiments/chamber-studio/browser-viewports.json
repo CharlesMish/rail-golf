@@ -1,0 +1,27 @@
+{
+  "portrait": {
+    "height": 842,
+    "overflow": "auto",
+    "scrollHeight": 4920,
+    "scrollWidth": 373,
+    "width": 373,
+    "zoom": "1"
+  },
+  "landscape": {
+    "height": 388,
+    "overflow": "auto",
+    "scrollHeight": 2840,
+    "scrollWidth": 827,
+    "width": 827,
+    "zoom": "1"
+  },
+  "desktop": {
+    "height": 618,
+    "overflow": "auto",
+    "scrollHeight": 2858,
+    "scrollWidth": 1263,
+    "width": 1263,
+    "zoom": "1"
+  },
+  "scope": "CSS iframe viewports at zoom1; not physical phones/tablets; WebGL unavailable"
+}

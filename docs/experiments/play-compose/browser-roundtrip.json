@@ -1,0 +1,44 @@
+{
+  "method": "Actual UI export to file, clear this test profile storage, paste file through UI import",
+  "exactStudioRoundtrip": true,
+  "exactPhrasesRoundtrip": true,
+  "status": [
+    "Imported material. Loaded silently; press Play when ready.",
+    "All lanes use the same C3–C5 pitch scale. 0.817 s of physical pre-roll is retained before bar 1."
+  ],
+  "geometry": "rail-golf-curved-receiver-v1",
+  "sourceNotes": [
+    "D4",
+    "A4"
+  ],
+  "tuning": [
+    [
+      {
+        "piece": "bow",
+        "midi": 60
+      },
+      {
+        "piece": "east",
+        "midi": 67
+      }
+    ]
+  ],
+  "voices": [
+    {
+      "partId": "part-1",
+      "voiceId": "heartwood-rosewood-dry-v1"
+    },
+    {
+      "partId": "part-2",
+      "voiceId": "original-v1"
+    },
+    {
+      "partId": "part-3",
+      "voiceId": "original-v1"
+    },
+    {
+      "partId": "part-4",
+      "voiceId": "original-v1"
+    }
+  ]
+}

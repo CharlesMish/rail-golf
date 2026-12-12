@@ -1,0 +1,104 @@
+{
+  "ownerFileSHA256": "2e417a804a9a41eebb662a3f813825f12aefc5fc8f06ebe615ab978ec20abe5d",
+  "ownerRuntime": "e5a984d25de70057536342c30041a4114da91eda",
+  "sourceAuthority": "9179453a28abe92d1cd20bd3e0483fe88effa5ae",
+  "sources": [
+    {
+      "id": "phrase-74eb4880fdc82de1",
+      "physicalId": "line-098518d0-d44f-406a-8655-af1966e2ffda",
+      "summary": {
+        "notes": [
+          "D4",
+          "E4",
+          "G4",
+          "E4",
+          "G4"
+        ],
+        "times": [
+          0.7583333333333331,
+          1.3166666666666644,
+          1.716666666666663,
+          2.0249999999999955,
+          2.56666666666666
+        ],
+        "duration": 3.691666666666656,
+        "impacts": 5,
+        "instrument": "Exchange",
+        "build": "e5a984d25d",
+        "acoustics": "Face-speed capture · H tuned timber banks; original times and recorded dynamics"
+      }
+    },
+    {
+      "id": "phrase-c2ceeec44f1bc5d5",
+      "physicalId": "line-6f8382e4-749c-4300-83ba-da00385b06f6",
+      "summary": {
+        "notes": [
+          "G4",
+          "E4",
+          "E4",
+          "G4",
+          "A4"
+        ],
+        "times": [
+          0.7916666666666663,
+          0.8166666666666662,
+          1.1499999999999984,
+          2.9583333333333255,
+          4.325000000000005
+        ],
+        "duration": 6.38333333333344,
+        "impacts": 5,
+        "instrument": "Hairpin",
+        "build": "e5a984d25d",
+        "acoustics": "Face-speed capture · H tuned timber banks; original times and recorded dynamics"
+      }
+    },
+    {
+      "id": "phrase-50c310c067cd6fdc",
+      "physicalId": "line-601e884a-d8c5-4529-af6a-26c700133c51",
+      "summary": {
+        "notes": [
+          "D4",
+          "A4",
+          "C4",
+          "A4",
+          "E4"
+        ],
+        "times": [
+          0.483333333333334,
+          1.4333333333333307,
+          2.3249999999999944,
+          3.5333333333333234,
+          4.02499999999999
+        ],
+        "duration": 4.208333333333332,
+        "impacts": 5,
+        "instrument": "Antiphonal Arc",
+        "build": "e5a984d25d",
+        "acoustics": "Face-speed capture · H tuned timber banks; original times and recorded dynamics"
+      }
+    },
+    {
+      "id": "phrase-829a66aead120543",
+      "physicalId": "chamber-reference-descending-space",
+      "summary": {
+        "notes": [
+          "E4"
+        ],
+        "times": [
+          0.7999999999999996
+        ],
+        "duration": 1.6749999999999965,
+        "impacts": 1,
+        "instrument": "Descending Resonance",
+        "build": "9179453a28abe92d1cd20bd3e0483fe88effa5ae",
+        "acoustics": "Face-speed capture · H tuned timber banks; original times and recorded dynamics"
+      }
+    }
+  ],
+  "arrangement": {
+    "physicalHistoryModified": false,
+    "contactTimesQuantized": false,
+    "transposition": "Only fourth part lowered 12 semitones in arrangement metadata; its captured E4 remains unchanged."
+  }
+}

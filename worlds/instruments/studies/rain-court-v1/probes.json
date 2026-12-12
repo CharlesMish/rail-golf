@@ -1,0 +1,114 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "east-answer",
+      "family": "An elevated falling arc opens a spaced timber-to-metal answer.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 18,
+        "elevation": 65,
+        "charge": 0.35
+      }
+    },
+    {
+      "id": "west-foundation",
+      "family": "One broad western receiving strike leaves room after the flight.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -18,
+        "elevation": 70,
+        "charge": 0.45
+      }
+    },
+    {
+      "id": "east-single",
+      "family": "A higher-energy arc reaches the distant metal court directly.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 18,
+        "elevation": 70,
+        "charge": 0.55
+      }
+    },
+    {
+      "id": "west-return",
+      "family": "A descending impact returns to the near court and crosses back again.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -10,
+        "elevation": 65,
+        "charge": 0.45
+      }
+    },
+    {
+      "id": "near-high-answer",
+      "family": "A steep, low-energy arc ends in the nearer western court.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -18,
+        "elevation": 75,
+        "charge": 0.35
+      }
+    },
+    {
+      "id": "forward-gap",
+      "family": "A central arc lands between the separate courts.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 70,
+        "charge": 0.45
+      }
+    },
+    {
+      "id": "overshoot",
+      "family": "High power carries beyond the useful receiving region.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 18,
+        "elevation": 70,
+        "charge": 0.9
+      }
+    },
+    {
+      "id": "too-short",
+      "family": "Insufficient carry reaches ground before the court.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 18,
+        "elevation": 65,
+        "charge": 0.1
+      }
+    },
+    {
+      "id": "edge-crossfire",
+      "family": "An edge strike can cross the center gap unexpectedly.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -10,
+        "elevation": 80,
+        "charge": 0.65
+      }
+    }
+  ]
+}

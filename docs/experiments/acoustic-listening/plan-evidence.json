@@ -1,0 +1,536 @@
+{
+  "kind": "Deterministic plan metrics, not rendered audio",
+  "results": [
+    {
+      "voice": "original-v1",
+      "attacks": 28,
+      "attackOverlap": 7,
+      "totalSources": 134,
+      "conservativePeakSources": 33,
+      "conservativePeakVoiceGraphNodes": 113,
+      "physicalSeconds": 24.608333333333324,
+      "fullSeconds": 27.008333333333322,
+      "sourceSeconds": 321.59999999999997
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "attacks": 28,
+      "attackOverlap": 7,
+      "totalSources": 288,
+      "conservativePeakSources": 215,
+      "conservativePeakVoiceGraphNodes": 535,
+      "physicalSeconds": 24.608333333333324,
+      "fullSeconds": 40.13665440880551,
+      "sourceSeconds": 3627.8659779949035
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "attacks": 28,
+      "attackOverlap": 7,
+      "totalSources": 292,
+      "conservativePeakSources": 205,
+      "conservativePeakVoiceGraphNodes": 510,
+      "physicalSeconds": 24.608333333333324,
+      "fullSeconds": 37.66112514023098,
+      "sourceSeconds": 3105.478982229537
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "attacks": 28,
+      "attackOverlap": 7,
+      "totalSources": 288,
+      "conservativePeakSources": 93,
+      "conservativePeakVoiceGraphNodes": 240,
+      "physicalSeconds": 24.608333333333324,
+      "fullSeconds": 27.947186716447067,
+      "sourceSeconds": 567.1691980418283
+    },
+    {
+      "voice": "heartwood-bronze-dry-v1",
+      "rejected": "Acoustic capacity exceeded (473 simultaneous sources, 1002 graph nodes, 54.4 s). Use fewer ringing parts or wider spacing. No notes were shortened or discarded."
+    }
+  ],
+  "registers": [
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 4,
+      "sources": 13,
+      "nodes": 31,
+      "duration": 20.640898077430823,
+      "conservativeSourceSeconds": 268.3316750066007
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 16,
+      "sources": 15,
+      "nodes": 35,
+      "duration": 21.099109545809817,
+      "conservativeSourceSeconds": 316.48664318714725
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 28,
+      "sources": 15,
+      "nodes": 35,
+      "duration": 21.099109545809817,
+      "conservativeSourceSeconds": 316.48664318714725
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 4,
+      "sources": 12,
+      "nodes": 29,
+      "duration": 17.222522514833024,
+      "conservativeSourceSeconds": 206.6702701779963
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 16,
+      "sources": 13,
+      "nodes": 31,
+      "duration": 17.372767559403492,
+      "conservativeSourceSeconds": 225.8459782722454
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 28,
+      "sources": 14,
+      "nodes": 33,
+      "duration": 17.63894396716193,
+      "conservativeSourceSeconds": 246.945215540267
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 4,
+      "sources": 10,
+      "nodes": 25,
+      "duration": 14.206893953013065,
+      "conservativeSourceSeconds": 142.06893953013065
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 16,
+      "sources": 11,
+      "nodes": 27,
+      "duration": 14.359877421748227,
+      "conservativeSourceSeconds": 157.95865163923048
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 28,
+      "sources": 11,
+      "nodes": 27,
+      "duration": 14.359877421748227,
+      "conservativeSourceSeconds": 157.95865163923048
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 4,
+      "sources": 8,
+      "nodes": 21,
+      "duration": 11.655586263977025,
+      "conservativeSourceSeconds": 93.2446901118162
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 16,
+      "sources": 9,
+      "nodes": 23,
+      "duration": 11.818625636719394,
+      "conservativeSourceSeconds": 106.36763073047454
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 28,
+      "sources": 9,
+      "nodes": 23,
+      "duration": 11.818625636719394,
+      "conservativeSourceSeconds": 106.36763073047454
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 4,
+      "sources": 7,
+      "nodes": 19,
+      "duration": 9.658781626557245,
+      "conservativeSourceSeconds": 67.61147138590071
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 16,
+      "sources": 7,
+      "nodes": 19,
+      "duration": 9.658781626557245,
+      "conservativeSourceSeconds": 67.61147138590071
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 28,
+      "sources": 7,
+      "nodes": 19,
+      "duration": 9.658781626557245,
+      "conservativeSourceSeconds": 67.61147138590071
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 4,
+      "sources": 14,
+      "nodes": 33,
+      "duration": 17.780713768402325,
+      "conservativeSourceSeconds": 248.92999275763256
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 16,
+      "sources": 14,
+      "nodes": 33,
+      "duration": 17.780713768402325,
+      "conservativeSourceSeconds": 248.92999275763256
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 28,
+      "sources": 14,
+      "nodes": 33,
+      "duration": 17.780713768402325,
+      "conservativeSourceSeconds": 248.92999275763256
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 4,
+      "sources": 13,
+      "nodes": 31,
+      "duration": 14.750035574635193,
+      "conservativeSourceSeconds": 191.7504624702575
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 16,
+      "sources": 13,
+      "nodes": 31,
+      "duration": 14.862731464012935,
+      "conservativeSourceSeconds": 193.21550903216814
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 28,
+      "sources": 13,
+      "nodes": 31,
+      "duration": 14.862731464012935,
+      "conservativeSourceSeconds": 193.21550903216814
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 4,
+      "sources": 11,
+      "nodes": 27,
+      "duration": 12.083664094862323,
+      "conservativeSourceSeconds": 132.92030504348554
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 16,
+      "sources": 11,
+      "nodes": 27,
+      "duration": 12.083664094862323,
+      "conservativeSourceSeconds": 132.92030504348554
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 28,
+      "sources": 11,
+      "nodes": 27,
+      "duration": 12.083664094862323,
+      "conservativeSourceSeconds": 132.92030504348554
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 4,
+      "sources": 9,
+      "nodes": 23,
+      "duration": 9.93707474588437,
+      "conservativeSourceSeconds": 89.43367271295934
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 16,
+      "sources": 9,
+      "nodes": 23,
+      "duration": 9.93707474588437,
+      "conservativeSourceSeconds": 89.43367271295934
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 28,
+      "sources": 9,
+      "nodes": 23,
+      "duration": 9.93707474588437,
+      "conservativeSourceSeconds": 89.43367271295934
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 4,
+      "sources": 7,
+      "nodes": 19,
+      "duration": 8.111835079179071,
+      "conservativeSourceSeconds": 56.7828455542535
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 16,
+      "sources": 7,
+      "nodes": 19,
+      "duration": 8.111835079179071,
+      "conservativeSourceSeconds": 56.7828455542535
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 28,
+      "sources": 7,
+      "nodes": 19,
+      "duration": 8.111835079179071,
+      "conservativeSourceSeconds": 56.7828455542535
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 4,
+      "sources": 13,
+      "nodes": 32,
+      "duration": 4.787759723501744,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.35429779838001,
+        "quiet": 7.692307692307692e-8
+      },
+      "sourceSeconds": 29.539237365790804
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 16,
+      "sources": 15,
+      "nodes": 36,
+      "duration": 4.830999497495421,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.35429779838001,
+        "quiet": 6.666666666666667e-8
+      },
+      "sourceSeconds": 31.680471485319945
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 36,
+      "syntheticFaceSpeed": 28,
+      "sources": 15,
+      "nodes": 36,
+      "duration": 4.830999497495421,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.35429779838001,
+        "quiet": 6.666666666666667e-8
+      },
+      "sourceSeconds": 32.03179599395613
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 4,
+      "sources": 12,
+      "nodes": 30,
+      "duration": 4.329269695909783,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.32602045871286706,
+        "quiet": 8.333333333333333e-8
+      },
+      "sourceSeconds": 24.731683466140428
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 16,
+      "sources": 13,
+      "nodes": 32,
+      "duration": 4.351220723292744,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.32602045871286706,
+        "quiet": 7.692307692307692e-8
+      },
+      "sourceSeconds": 26.34455666557879
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 48,
+      "syntheticFaceSpeed": 28,
+      "sources": 14,
+      "nodes": 34,
+      "duration": 4.371544200263023,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.32602045871286706,
+        "quiet": 7.142857142857142e-8
+      },
+      "sourceSeconds": 27.253606708670087
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 4,
+      "sources": 10,
+      "nodes": 26,
+      "duration": 3.885466772478496,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.29999999995863724,
+        "quiet": 1e-7
+      },
+      "sourceSeconds": 19.94494349107116
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 16,
+      "sources": 11,
+      "nodes": 28,
+      "duration": 3.9091637555367265,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.29999999995863724,
+        "quiet": 9.09090909090909e-8
+      },
+      "sourceSeconds": 21.537962861106184
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 60,
+      "syntheticFaceSpeed": 28,
+      "sources": 11,
+      "nodes": 28,
+      "duration": 3.9091637555367265,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.29999999995863724,
+        "quiet": 9.09090909090909e-8
+      },
+      "sourceSeconds": 21.904873143103295
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 4,
+      "sources": 8,
+      "nodes": 22,
+      "duration": 3.4741007942186033,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.276056295149401,
+        "quiet": 1.25e-7
+      },
+      "sourceSeconds": 15.945488125847913
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 16,
+      "sources": 9,
+      "nodes": 24,
+      "duration": 3.5006197685813922,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.276056295149401,
+        "quiet": 1.1111111111111111e-7
+      },
+      "sourceSeconds": 17.144512983572625
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 72,
+      "syntheticFaceSpeed": 28,
+      "sources": 9,
+      "nodes": 24,
+      "duration": 3.5006197685813922,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.276056295149401,
+        "quiet": 1.1111111111111111e-7
+      },
+      "sourceSeconds": 17.43994735387991
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 4,
+      "sources": 7,
+      "nodes": 20,
+      "duration": 3.120745877085344,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.2540235936737344,
+        "quiet": 1.4285714285714285e-7
+      },
+      "sourceSeconds": 13.19238823648904
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 16,
+      "sources": 7,
+      "nodes": 20,
+      "duration": 3.120745877085344,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.2540235936737344,
+        "quiet": 1.4285714285714285e-7
+      },
+      "sourceSeconds": 13.260610034056606
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "midi": 84,
+      "syntheticFaceSpeed": 28,
+      "sources": 7,
+      "nodes": 20,
+      "duration": 3.120745877085344,
+      "damper": {
+        "onset": 0.06,
+        "tau": 0.2540235936737344,
+        "quiet": 1.4285714285714285e-7
+      },
+      "sourceSeconds": 13.350038073184159
+    }
+  ],
+  "accounting": "Aggregate Heartwood source-seconds account for the strike buffer ending naturally. Natural-voice register rows retain their earlier conservative whole-voice upper bounds under conservativeSourceSeconds. Damped rows sum individual lifetimes. These are nominal planned source lifetimes, not CPU measurements. Peak admission remains conservative and unchanged."
+}

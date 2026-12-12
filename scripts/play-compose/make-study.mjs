@@ -1,0 +1,30 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {captureInstrument} from './capture.mjs';
+import {playableInstruments} from '../../lib/playable-collection.js';
+import {createChamberPhrase,chamberPart,chamberPhraseSummary} from '../../lib/chamber-model.js';
+import {createScoreComposition} from '../../lib/counterline-score-model.js';
+import {createSurfaceTuning} from '../../lib/musical-intent-model.js';
+import {acousticInterpretation,acousticPlan} from '../../lib/acoustic-foundry.js';
+const build=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const definitions=playableInstruments();
+const ids=['answering-bow-v1','ricochet-hall-v1','open-span-floor-v1'];
+const sources=[],evidence=[];
+for(const id of ids){
+ const instrument=definitions.find(i=>i.preset.id===id),record=await captureInstrument(instrument,build);
+ const phrase=createChamberPhrase(record.line,record.acoustics,`${instrument.name??instrument.preset.name} · opening capture`);
+ sources.push(phrase);evidence.push({instrument:id,build,setup:record.line.setup,terminal:record.line.terminal,notes:record.line.performance.impacts.map(i=>({piece:i.piece,note:i.note,time:i.time,gain:i.gain})),trajectorySha256:createHash('sha256').update(JSON.stringify(record.line.points)).digest('hex')});
+}
+const tuning=createSurfaceTuning(sources[0],{id:'play-compose-bow-c-g-v1',name:'Bow and answer · C–G',pitches:[{piece:'bow',midi:60},{piece:'east',midi:67}]});
+const parts=[{...chamberPart('bow','Bow motif'),pan:-.25,gain:.28},{...chamberPart('hall','Hall answer'),pan:.25,gain:.22},{...chamberPart('floor','Far return'),pan:0,gain:.26}];
+const score=createScoreComposition({version:2,id:'play-compose-bow-and-answer-v1',name:'Bow and answer · integration audition',sources,parts,tunings:[tuning],grid:{bpm:90,subdivision:2,snap:false,view:'beats'},clips:sources.map((s,i)=>({id:`gesture-${i+1}`,sourceId:s.id,partId:parts[i].id,start:[0,2.6666666666666665,5.333333333333333][i],anchor:'impact',rate:1,repeats:1,interval:Math.ceil(chamberPhraseSummary(s).duration*2)/2,tuningId:i===0?tuning.id:null}))});
+const interpretation=acousticInterpretation(score);
+interpretation.assignments.forEach((a,i)=>a.voiceId=['heartwood-marimba-dry-v1','heartwood-rosewood-dry-v1','heartwood-marimba-damped-v1'][i]);
+const plan=acousticPlan(interpretation);
+await mkdir(new URL('../../public/play-compose/',import.meta.url),{recursive:true});
+await mkdir(new URL('../../docs/experiments/play-compose/',import.meta.url),{recursive:true});
+await writeFile(new URL('../../public/play-compose/bow-and-answer.json',import.meta.url),JSON.stringify(interpretation,null,2)+'\n');
+const report={kind:'Actual Havok captures at 120 Hz; NullEngine, not rendered or listening evidence',sourceBuild:build,captures:evidence,audioPlan:{attacks:plan.attacks,overlap:plan.overlap,peakSources:plan.peakSources,peakNodes:plan.peakNodes,totalSources:plan.sourceNodes,fullSeconds:plan.duration,physicalSeconds:plan.physicalDuration}};
+await writeFile(new URL('../../docs/experiments/play-compose/capture-evidence.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report,null,2));

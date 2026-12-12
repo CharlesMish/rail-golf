@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "authority": "Actual Havok / NullEngine",
+  "worlds": 16,
+  "shots": 75,
+  "reports": [
+    {
+      "id": "foundry-template",
+      "shots": 1
+    },
+    {
+      "id": "overpass",
+      "shots": 7
+    },
+    {
+      "id": "crossing-house",
+      "shots": 5
+    },
+    {
+      "id": "bell-loft",
+      "shots": 6
+    },
+    {
+      "id": "return-address",
+      "shots": 8
+    },
+    {
+      "id": "right-angle",
+      "shots": 2
+    },
+    {
+      "id": "open-contacts",
+      "shots": 4
+    },
+    {
+      "id": "ricochet-garden-loop",
+      "shots": 6
+    },
+    {
+      "id": "descending-resonance",
+      "shots": 7
+    },
+    {
+      "id": "descending-resonance-flat",
+      "shots": 3
+    },
+    {
+      "id": "the-carry",
+      "shots": 2
+    },
+    {
+      "id": "the-other-way",
+      "shots": 4
+    },
+    {
+      "id": "soft-landing",
+      "shots": 1
+    },
+    {
+      "id": "chime-terraces",
+      "shots": 7
+    },
+    {
+      "id": "chime-fan",
+      "shots": 6
+    },
+    {
+      "id": "chime-garden",
+      "shots": 6
+    }
+  ]
+}
