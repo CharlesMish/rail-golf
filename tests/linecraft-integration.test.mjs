@@ -73,8 +73,8 @@ test('Linecraft is opt-in, separately namespaced and keeps the physics initializ
  const c={linecraftLab:true,intentLab:true,timberReceiver:true,lineLab:true,courtyardDiverter:true,diverterLab:true,courtyard:true};vm.createContext(c);
  assert.equal(compile(c,'key',expression('STORAGE_KEY')),'rail-golf-linecraft-v1');
  assert.match(source,/linecraftLab\?linecraftStorage\(storage\)/);assert.match(source,/linecraftLab\?"rail-golf-linecraft-survey"/);
- assert.match(source,/const saved = linecraftLab\?\{\}:intentLab\?\{\}:loadProgress/);
- assert.match(expression('rememberFlight'),/if\(!intentLab&&!linecraftLab\)try/);
+ assert.match(source,/const saved = freePlay\|\|linecraftLab\|\|intentLab\?\{\}:loadProgress/);
+ assert.match(expression('rememberFlight'),/if\(!freePlay&&!intentLab&&!linecraftLab\)try/);
 });
 
 test('actual stage reset clears stale attempt/progress/HUD/setup while preserving Shelf and refusing flight/replay transitions',()=>{

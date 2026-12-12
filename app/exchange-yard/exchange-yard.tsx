@@ -2,7 +2,8 @@
 import Link from 'next/link';
 
 import { useSyncExternalStore } from 'react';
-import { PLACES_ARCHITECTURE_FORMS, PLACES_ARCHITECTURE_RAMP } from '@/lib/places-architecture';
+import { PLACES_ARCHITECTURE_FORMS } from '@/lib/places-architecture';
+import { OPEN_YARD } from "@/lib/open-yard";
 import SpatialLab from '../lab/spatial-lab';
 import styles from '../lab/places-architecture/yard-play.module.css';
 
@@ -25,7 +26,7 @@ export default function ExchangeYard() {
     </section>
   </main>;
   const ramp = layout === 'ramp';
-  const config = ramp ? PLACES_ARCHITECTURE_RAMP : PLACES_ARCHITECTURE_FORMS;
+  const config = ramp ? OPEN_YARD : PLACES_ARCHITECTURE_FORMS;
   return <SpatialLab key={config.id} config={config} playPresentation="yard" publicYard
     yardVersion={<p>
       <a href={ramp ? '/exchange-yard?layout=forms' : '/exchange-yard'}>
