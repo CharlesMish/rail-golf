@@ -32,6 +32,7 @@ async function visit(path){
 }
 async function choose(name){
   await button(name).tap({timeout:45000});
+  assert.equal(await button(name).evaluate(el=>el===document.activeElement),false);
   assert.equal(await button(name).getAttribute('aria-pressed'),'true');
   await phase('ready');
 }
@@ -81,7 +82,15 @@ try{
   assert.equal(await button('Explore').getAttribute('aria-pressed'),'true');
   if(process.env.LAYOUTS)await checkWidths('exchange');
   await page.setViewportSize({width:844,height:390});
-  await choose('Score');assert.equal(await get(key),'score');
+  await button('Score').focus();
+  await page.keyboard.press('Space');
+  assert.equal(await button('Score').evaluate(el=>el===document.activeElement),true);
+  assert.equal(await button('Score').getAttribute('aria-pressed'),'true');
+  await choose('Explore');
+  await button('Score').click();
+  assert.equal(await button('Score').evaluate(el=>el===document.activeElement),false);
+  assert.equal(await get(key),'score');
+  note('Keyboard activation retains focus and pointer activation returns the keys to the yard');
   await scoreShot('exchange',/Fire · 80%/,475,'exchange-arcade-v1','Through the arch');
   await button(/Next shot/).tap();await phase('ready');
   await button(/Fire · 80%/).tap();await phase('flight');

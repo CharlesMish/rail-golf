@@ -1,6 +1,6 @@
 'use client';
 
-import {useImperativeHandle,useRef,useState,useSyncExternalStore,type Ref} from 'react';
+import {useImperativeHandle,useRef,useState,useSyncExternalStore,type MouseEvent,type Ref} from 'react';
 import {exchangeArcade,timberArcade,type ArcadeScore} from '@/lib/line-arcade';
 import type {LineEvidence} from '@/lib/line-score';
 import type {SpatialFlight} from '@/lib/spatial-lab-session';
@@ -46,9 +46,15 @@ export function useArcade(enabled:boolean) {
 
 type Display=ReturnType<typeof useArcade>;
 export function ScoreMode({display,disabled}:{display:Display;disabled?:boolean}) {
+  function choose(event:MouseEvent<HTMLButtonElement>,score:boolean) {
+    display.select(score);
+    // Pointer players can aim or fire immediately. Keyboard activation
+    // retains the native focus ring and the player's place in the group.
+    if(event.detail>0)event.currentTarget.blur();
+  }
   return <section className={styles.selector} role="group" aria-label="Line display">
-    <button type="button" disabled={disabled} aria-pressed={!display.score} onClick={()=>display.select(false)}>Explore</button>
-    <button type="button" disabled={disabled} aria-pressed={display.score} onClick={()=>display.select(true)}>Score</button>
+    <button type="button" disabled={disabled} aria-pressed={!display.score} onClick={event=>choose(event,false)}>Explore</button>
+    <button type="button" disabled={disabled} aria-pressed={display.score} onClick={event=>choose(event,true)}>Score</button>
     {display.temporary&&<small role="status">Mode for this visit only</small>}
   </section>;
 }
