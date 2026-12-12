@@ -46,7 +46,8 @@ const cases=modes.map(([mode,selected,ms,cancel=false])=>({
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true});
 try{
   const page=await browser.newPage();
-  const rows=await page.evaluate(async ({modules,cases})=>{
+  const {rows,examples}=await page.evaluate(async ({modules,cases,listen})=>{
+    const examples=[];
     const rate=48000, result=[];
     const peak=data=>data.reduce((a,b)=>Math.max(Math.abs(b),a),0);
     const db=n=>n ? +(20*Math.log10(n)).toFixed(2) : null;
@@ -98,6 +99,13 @@ try{
             else {voice.chargeStop();if(!cancel)voice.launch(power);}
           }finally{window.AudioContext=real;Math.random=random;}
           const pcm=(await ctx.startRendering()).getChannelData(0);
+          if(listen) {
+            // Two opening gestures per revision, then matching timed holds in
+            // the new build. Save the same samples used for the measurements.
+            const opener=ms===250 && mode===(yard==='Timber'?'hold':'set');
+            const timed=tag==='Open Lines' && ms===2000 && mode==='hold';
+            if(opener||timed)examples.push(Array.from(pcm));
+          }
           const pre=pcm.subarray(Math.max(0,start-rate*.1),start);
           const delta=reference ? pcm.reduce((d,s,i)=>Math.max(d,Math.abs(s-reference[i])),0) : null;
           reference=pcm;
@@ -110,8 +118,16 @@ try{
         }
       }
     }
-    return result;
-  },{modules:[['#113',timberModule(true),exchangeModule(true)],['Open Lines',timberModule(false),exchangeModule(false)]],cases});
+    return {rows:result,examples};
+  },{listen:!!process.env.LAUNCHER_MP3,modules:[['#113',timberModule(true),exchangeModule(true)],['Open Lines',timberModule(false),exchangeModule(false)]],cases});
+  if(process.env.LAUNCHER_MP3){
+    const starts=[0,1.4,3.2,4.6,6.4,9.6];
+    assert.equal(examples.length,starts.length);
+    const samples=new Float32Array(48000*12.5);
+    examples.forEach((clip,i)=>samples.set(clip,Math.round(48000*starts[i])));
+    execFileSync('ffmpeg',['-loglevel','error','-n','-f','f32le','-ar','48000','-ac','1','-i','pipe:0',
+      '-codec:a','libmp3lame','-b:a','96k',process.env.LAUNCHER_MP3],{input:Buffer.from(samples.buffer)});
+  }
   console.log(JSON.stringify({authority,chromium:browser.version(),rate:48000,rows},null,2));
   for(const row of rows.filter(r=>r.tag==='Open Lines')){
     assert.ok(row.delta===null||row.delta<.00001,'Shared launcher output disagrees at matched power');

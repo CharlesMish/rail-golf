@@ -27,6 +27,16 @@ const button=(p,name)=>p.getByRole('button',{name,exact:typeof name==='string'})
 const summary=(p,name)=>p.locator('summary').filter({hasText:name});
 const phase=(p,state)=>p.locator('main[data-phase="'+state+'"]').waitFor();
 const capture=(p,key)=>p.screenshot({path:join(dir,key+'.png')});
+// Count capped frame time like the game so a slow software GPU doesn't
+// photograph the camera partway through a change of station.
+const settled=p=>p.evaluate(()=>new Promise(done=>{
+  let elapsed=0,previous=performance.now();
+  function tick(now){
+    elapsed+=Math.max(0,Math.min(40,now-previous)); previous=now;
+    if(elapsed>=1050)done(true);else requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}));
 async function visit(p,path){
   const r=await p.goto(origin+path);
   assert.equal(r.status(),200);
@@ -63,6 +73,7 @@ async function timber(){
   await p.evaluate(data=>{for(const [k,v] of Object.entries(data))localStorage.setItem(k,v);},old);
   await visit(p,'/courtyard');
   assert.ok(await button(p,/Switchback Gallery, LOCKED/i).isDisabled());
+  await settled(p);await capture(p,'challenge-entry');
   await p.getByRole('link',{name:'Free Play'}).click();
   await phase(p,'ready');
   await p.waitForURL(origin+'/courtyard/free-play');
@@ -73,11 +84,12 @@ async function timber(){
   await button(p,'Lumber Walk').click();
   await p.locator('button[aria-label="Lumber Walk"][data-active="true"]').waitFor();
   await button(p,/Survey yard/i).click();
-  await p.waitForTimeout(1500); // Let the overview camera settle for the photograph.
+  await settled(p);
   await capture(p,'lumber-survey');
   await button(p,/Back to aim/i).click();
   await setPower(p,46);
   await button(p,/FIRE AT/).click();await phase(p,'result');
+  await settled(p);
   await capture(p,'timber-line');
   assert.ok((await p.locator('[role=dialog]').innerText()).includes('Tread run'));
   const score=summary(p,'Line score');
@@ -109,11 +121,21 @@ async function timber(){
   await button(p,'Restore line 1').click();await phase(p,'ready');
   await button(p,/FIRE AT 46/).waitFor();
   assert.equal(await button(p,'Lumber Walk').getAttribute('data-active'),'true');
+  await settled(p);
   await capture(p,'restored');
   await p.getByRole('link',{name:'Challenges'}).click();await phase(p,'ready');
   assert.ok(await button(p,/Lumber Cascade, LOCKED/i).isDisabled());
   for(const [k,v] of Object.entries(old))assert.equal(await get(p,k),v);
   note('Uncleared Timber, blur cancellation, keyboard notebook, both stations, survey, optional score, compare, zero-point Keep, exact reload, challenge keys unchanged',{notes:JSON.parse(await get(p,notesKey)).noted,receipt:entry.line.lineReceipt});
+  const ace='{"mill-delivery":{"attempts":5,"bestOutcome":"ace"}}';
+  const key='rail-golf-timber-courtyard-v01';
+  await p.evaluate(([key,v])=>localStorage.setItem(key,v),[key,ace]);
+  await visit(p,'/courtyard/free-play');
+  await p.getByRole('link',{name:'Challenges'}).click();await phase(p,'ready');
+  await p.waitForURL(origin+'/courtyard');
+  assert.match(await p.locator('.manners-brief > strong').first().innerText(),/Switchback Gallery/i);
+  assert.equal(await get(p,key),ace);
+  note('Returning Delivery ace resumes Switchback Gallery unchanged after Free Play');
   await p.close();
 }
 
@@ -121,10 +143,12 @@ async function touch(){
   const p=await page(390,844,true);
   await visit(p,'/courtyard');
   await p.getByRole('link',{name:'Free Play'}).tap();await p.waitForURL(origin+'/courtyard/free-play');await phase(p,'ready');
+  await settled(p);
   await capture(p,'phone');
   await button(p,'Lumber Walk').tap();
   await p.setViewportSize({width:844,height:390});
   await button(p,'Yard Gate').tap();
+  await settled(p);
   await capture(p,'landscape');
   const toggle=p.getByRole('switch',{name:'Enable range audio'}).filter({visible:true}).first();
   await toggle.tap();assert.equal(await toggle.getAttribute('aria-checked'),'false');
@@ -132,6 +156,7 @@ async function touch(){
   await button(p,/Next shot/i).tap();await phase(p,'ready');
   await button(p,/HOLD TO CHARGE/).waitFor();
   await button(p,'Recall last line').tap();await phase(p,'ready');
+  await capture(p,'landscape-recall');
   await button(p,/FIRE AT/).waitFor();
   assert.equal(await get(p,keepKey),null);
   await p.getByRole('link',{name:'Rail Golf',exact:true}).tap();await p.waitForURL(origin+'/');
