@@ -2,7 +2,7 @@
 
 ## A short route through the music
 
-1. Open Resonance at `/lab/yard-music` and fire the opening shot. Leave the ball to finish. A take needs a pitched encounter.
+1. Open Resonance at `/counterline/resonance` and fire the opening shot. Leave the ball to finish. A take needs a pitched encounter.
 2. Choose **Collect journey**, then **Arrange & watch**. The small download marked **Download journey** is a portable copy. The older strike-list download remains useful for inspection but lacks the flight.
 3. In Journeys at `/counterline/journeys`, give the yard a voice and place short Counterline replies around its pauses. Earlier saves live on the origin where they were made. Download the journey to move it between hosts.
 

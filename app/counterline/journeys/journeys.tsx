@@ -258,12 +258,12 @@ export default function Journeys(){
   return <main className={css.page}>
     <div className={css.frame}>
       <nav aria-label="Music destinations">
-        <Link href="/" prefetch={false}>← Rail Golf</Link><a href="/lab/yard-music">Resonance</a>
+        <Link href="/" prefetch={false}>← Rail Golf</Link><a href="/counterline/resonance">Resonance</a>
         <a href="/counterline">Discover</a><a href="/counterline/studio">Studio</a>
       </nav>
       <header>
         <div><p>Counterline · Performance Film</p><h1>Journeys</h1></div>
-        <a className={css.shoot} href="/lab/yard-music">Shoot in Exchange Yard →</a>
+        <a className={css.shoot} href="/counterline/resonance">Shoot in Exchange Yard →</a>
       </header>
       <section className={css.shelf} aria-label="Saved journeys">
         <label>Journey · {entries.length} / {YARD_LIMITS.entries} on shelf

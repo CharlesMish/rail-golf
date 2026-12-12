@@ -86,7 +86,7 @@ try{
   let file;
   if(!process.env.ONLY_EDITOR){
     await p.setViewportSize({width:390,height:844});
-    await p.goto(origin+'/lab/yard-music');await phase('ready');await shot('yard-phone');
+    await p.goto(origin+'/counterline/resonance');await phase('ready');await shot('yard-phone');
     const region=p.getByRole('region',{name:'Yard music'});
     if(!await region.isVisible())await p.locator('summary').filter({hasText:'Yard music'}).tap();
     await shot('yard-phone-open');

@@ -84,7 +84,7 @@ export function ShootingDock(p:YardControlProps){
     </button>
     {ready&&<div className={styles.invite} role={p.notice?'status':undefined}>
       <p>{direction}</p>
-      {!instrument&&p.discoveries&&<a href="/lab/yard-music"><AudioLines/>Play as music</a>}
+      {!instrument&&p.discoveries&&<a href="/counterline/resonance"><AudioLines/>Play as music</a>}
     </div>}
     <div ref={side} className={styles.side} data-music={instrument||undefined}>
       {instrument&&<details ref={music} className={styles.music}>
@@ -98,7 +98,7 @@ export function ShootingDock(p:YardControlProps){
         <a href="/courtyard/free-play">Timber Free Play</a>
         {(!p.discoveries||instrument)&&<a href="/exchange-yard">Exchange Yard</a>}
         {!p.invitation&&<a href="/autumn-court">Autumn Court</a>}
-        {!instrument&&<a href="/lab/yard-music">Exchange Yard · Resonance</a>}
+        {!instrument&&<a href="/counterline/resonance">Exchange Yard · Resonance</a>}
         <a href="/counterline/journeys">Journey Studio</a>
       </details>
     </div>

@@ -4,7 +4,7 @@ Open [Journeys](/counterline/journeys) for a performance without a prior save. O
 
 Press **Play journey**. Watch Exchange Yard at the top and listen for the first reply on the left. When stopped, scrub the Film in silence. Set either reply to **Silent** to give the yard more room. Try a different voice on the lead, move one reply earlier, then play again. **Export WAV** keeps the sound including the final ringing note.
 
-To replace the lead with your own shot, visit [Resonance](/lab/yard-music). Leave the ball to finish, then choose **Collect journey** and **Arrange & watch**. See [recording and recovery](RECORDING.md) for setup verification, the eight-place shelf and backup limits. **Download journey** saves the measured lead alone. Changing journeys or leaving the page resets the mix. The arrangement is temporary.
+To replace the lead with your own shot, visit [Resonance](/counterline/resonance). Leave the ball to finish, then choose **Collect journey** and **Arrange & watch**. See [recording and recovery](RECORDING.md) for setup verification, the eight-place shelf and backup limits. **Download journey** saves the measured lead alone. Changing journeys or leaving the page resets the mix. The arrangement is temporary.
 
 ## What plays
 

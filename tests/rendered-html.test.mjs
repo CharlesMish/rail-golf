@@ -18,10 +18,10 @@ test("serves the Rail Golf experience and metadata", async () => {
   assert.match(entrance, /Play trick shots in Timber Courtyard/);
   assert.doesNotMatch(entrance, /Starter Project|codex-preview|ADDRESS LAB|Diverter Floor|SHOOT SWITCH/);
   assert.doesNotMatch(entrance, /<canvas|\.wasm|manners-game-|webAudio|\/lab\/|Loading Havok/i);
-  for (const href of ['/courtyard','/exchange-yard','/counterline']) {
+  for (const href of ['/courtyard','/exchange-yard','/counterline','/autumn-court','/counterline/resonance']) {
     assert.ok(entrance.includes('href="' + href + '"'), href);
   }
-  for (const path of ['/courtyard/free-play','/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
+  for (const path of ['/autumn-court','/counterline/resonance','/counterline/journeys','/courtyard/free-play','/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
     const page = await worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),
       {ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},
       {waitUntil(){},passThroughOnException(){}});
@@ -34,7 +34,10 @@ test("serves the Rail Golf experience and metadata", async () => {
       assert.match(view,/Lumber Walk/);
       assert.match(view,/href="\/courtyard"/);
       assert.doesNotMatch(view,/Kicker Pallet|Winning lines|LOCKED|Linecraft|LAND HERE/);
-    } else assert.match(view,path.startsWith('/counterline')?/Counterline/:/Exchange Yard/,path);
+    } else if(path==='/autumn-court')assert.match(view,/Autumn Court/);
+    else if(path==='/counterline/resonance')assert.match(view,/Exchange Yard · Resonance/);
+    else if(path==='/counterline/journeys')assert.match(view,/Journeys/);
+    else assert.match(view,path.startsWith('/counterline')?/Counterline/:/Exchange Yard/,path);
   }
   const lab = await worker.fetch(
     new Request("http://localhost/lab/diverter", {headers:{accept:"text/html"}}),
