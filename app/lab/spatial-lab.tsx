@@ -9,6 +9,7 @@ import {createSpatialSession,createSpatialOriginClock,spatialSetup,spatialContro
 import {advanceFlightCamera,followOffsets,followHeading} from '@/lib/flight-framing';
 import {launchCharge,maxLatchAfter} from '@/lib/shot-tools';
 import {rangeRail,rangeDrag,createRangeView,rangeViewLabel,transferFeedback} from '@/lib/mechanism-range-controls';
+import {createLineArt,showLineArt} from '@/lib/line-art';
 import {buildRangeLauncher,buildRangeProjectile} from '@/lib/mechanism-range-presentation';
 import {RANGE_EVENT_HOLD_MS,rangeLineReceipt,createRangeDepartureMarkers} from '@/lib/mechanism-range-legibility';
 import {placeRangeCamera,advanceRangeCamera} from '@/lib/mechanism-range-framing';
@@ -107,8 +108,11 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
         let acousticIncoming:Vector3|null=null;
         scene.onBeforePhysicsObservable.add(()=>{const f=session.flight;acousticIncoming=sound&&f&&!f.ended?f.aggregate.body.getLinearVelocity().clone():null;session.beforeStep();});scene.onAfterPhysicsObservable.add(()=>session.afterStep());
         if(shelf)scene.onAfterPhysicsObservable.add(()=>{const f=session.flight;if(f&&!f.ended&&++physicsSamples%12===0)actualPath.push([f.elapsed,...f.mesh.position.asArray()]);});
-        const {launcher,yaw,loft}=buildRangeLauncher(scene,presentationMaterials,shadows);
-        let projectile:ReturnType<typeof buildRangeProjectile>|null=null;
+        const art=publicYard&&showLineArt()?createLineArt(scene,shadows,'exchange'):null;
+        art?.dress(root);
+        const equipment=art?.launcher();
+        const {launcher,yaw,loft}=equipment??buildRangeLauncher(scene,presentationMaterials,shadows);
+        let projectile:Pick<ReturnType<typeof buildRangeProjectile>,"dispose"|"sync"|"select">|null=null;
         let trail:LinesMesh|null=null,spine:LinesMesh|null=null,points:Vector3[]=[],trailFrame=0;
         let originPublished=0,diagnosticsPublished=0;
         originClock.current=createSpatialOriginClock(config,()=>setupRef.current,next=>{setupRef.current=next;if(performance.now()-originPublished>=80){originPublished=performance.now();setSetup({...next});}});originClock.current.reset(performance.now());
@@ -123,7 +127,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
             setupRef.current=launchSetup;setSetup(launchSetup);setEnvironment(world.environment?.snapshot()??{});setDiagnostics(world.diagnostics?.()??{});
             phaseTo('flight');setPower(charge);setCaption('');setRecoveryNotice('');departureMarkers.clear();view.set('flight');
             const direction=spatialLaunch(config,setupRef.current).aim;heading={x:direction.x,y:0,z:direction.z};previous=null;
-            projectile?.dispose();projectile=buildRangeProjectile(activeScene,session.flight!.mesh,presentationMaterials,shadows,visualModeRef.current);projectile.sync(session.flight!.aggregate.body.getLinearVelocity());trail?.dispose();trail=null;points=[];
+            projectile?.dispose();projectile=art?.projectile(session.flight!.mesh)??buildRangeProjectile(activeScene,session.flight!.mesh,presentationMaterials,shadows,visualModeRef.current);projectile.sync(session.flight!.aggregate.body.getLinearVelocity());trail?.dispose();trail=null;points=[];
           }
         };
         let recovering=false;
@@ -203,7 +207,8 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
             const changed=Math.abs(c-lastCharge)>.005;
             if(changed){lastCharge=c;setPower(c);}
             if(publicYard||changed)sound?.chargeUpdate(c);
-          }
+            equipment?.charge(c);
+          } else equipment?.charge(0);
           if(captionUntil&&performance.now()>captionUntil){setCaption('');captionUntil=0;}
           departureMarkers.update(performance.now());
           const f=session.flight;
