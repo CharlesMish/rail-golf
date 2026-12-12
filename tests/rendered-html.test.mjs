@@ -13,15 +13,24 @@ test("serves the Rail Golf experience and metadata", async () => {
   );
 
   assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /<title>Rail Golf<\/title>/i);
-  assert.match(html, /physics trick-shot timber yard/i);
-  assert.doesNotMatch(html, /Starter Project|codex-preview/i);
-  assert.doesNotMatch(html, /ADDRESS LAB/);
-  assert.match(html, /Across the Yard/);
-  assert.match(html, /Winning lines/);
-  assert.match(html, /BUILD .*?(?:[a-f0-9]{10}|unknown)/);
-  assert.doesNotMatch(html, /Diverter Floor|SHOOT SWITCH/);
+  const entrance = await response.text();
+  assert.match(entrance, /<title>Rail Golf<\/title>/i);
+  assert.match(entrance, /Play trick shots in Timber Courtyard/);
+  assert.doesNotMatch(entrance, /Starter Project|codex-preview|ADDRESS LAB|Diverter Floor|SHOOT SWITCH/);
+  assert.doesNotMatch(entrance, /<canvas|\.wasm|manners-game-|webAudio|\/lab\/|Loading Havok/i);
+  for (const href of ['/courtyard','/exchange-yard','/counterline']) {
+    assert.ok(entrance.includes('href="' + href + '"'), href);
+  }
+  for (const path of ['/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
+    const page = await worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),
+      {ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},
+      {waitUntil(){},passThroughOnException(){}});
+    assert.equal(page.status,200,path);
+    const view=await page.text();
+    assert.match(view,/href="\/"/,path);
+    assert.doesNotMatch(view,/href="\/lab\//,path);
+    assert.match(view,path.startsWith('/counterline')?/Counterline/:/Exchange Yard/,path);
+  }
   const lab = await worker.fetch(
     new Request("http://localhost/lab/diverter", {headers:{accept:"text/html"}}),
     {ASSETS:{fetch:async()=>new Response("Not found",{status:404})}},
@@ -47,6 +56,11 @@ test("serves the Rail Golf experience and metadata", async () => {
   );
   assert.equal(courtyard.status, 200);
   const yardHtml = await courtyard.text();
+  // The original game still owns all of these checks at its direct address.
+  const html = yardHtml;
+  assert.match(html, /Winning lines/);
+  assert.match(html, /BUILD .*?(?:[a-f0-9]{10}|unknown)/);
+  assert.doesNotMatch(html, /Diverter Floor|SHOOT SWITCH|ADDRESS LAB/);
   assert.match(yardHtml, /Across the Yard/);
   assert.match(yardHtml, /Switchback Gallery, LOCKED/);
   assert.match(yardHtml, /Timber Courtyard/);

@@ -1,0 +1,80 @@
+.home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  pointer-events: auto;
+  min-height: 42px;
+}
+.home:hover { color: var(--cyan); }
+.home:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.home :global(.brand-mark) { font: 22px/1 Arial, sans-serif; }
+.errorLink { padding: 12px; color: var(--cyan); text-decoration: underline; }
+.warning { color: #ffce96; }
+.courtyard :global(.manners-scorecard) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.courtyard:global(.rail-golf-shell) { min-height: 0; }
+@media (max-width:700px), (orientation: landscape) and (max-height: 520px) {
+  .home { gap: 7px; }
+  .home :global(.brand-mark) { width: 32px; height: 32px; }
+  .home :global(h1) { font-size: 17px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-scorecard) { width: min(48vw, 390px); }
+  .courtyard :global(.manners-scorecard button) { padding-left: 8px; }
+  .courtyard :global(.manners-scorecard b),
+  .courtyard :global(.manners-scorecard i) { display: none; }
+}
+.courtyard :global(.shot-tools-body .build-identity) {
+  position: static;
+  background: none;
+  padding: 0;
+  font-size: 10px;
+}
+.courtyard :global(.primary-options .mobile-utility-panel) {
+  position: static;
+  margin-left: auto;
+}
+.courtyard :global(.manners-console .control-hint) { font-size: 10px; }
+@media (max-width: 700px), (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-console) { width: calc(100vw - 20px); }
+  .courtyard :global(.manners-fire) { letter-spacing: .05em; }
+  .courtyard :global(.delivery-book[open]) {
+    z-index: 10;
+    max-height: 54dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 370px), (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-fire svg) { display: none; }
+  .courtyard :global(.manners-control-grid) {
+    grid-template-columns: 86px minmax(0, 1fr) 84px;
+    gap: 4px;
+  }
+  .courtyard :global(.rail-controls) { grid-template-columns: 39px 1fr 39px; }
+  .courtyard :global(.rail-controls > span) { font-size: 0; }
+}
+/* Keep the launcher clear of the console on short, wide touch screens. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-console) {
+    right: max(9px, env(safe-area-inset-right));
+    bottom: max(5px, env(safe-area-inset-bottom));
+    transform: none;
+    width: clamp(306px, 41vw, 390px);
+    padding: 7px 9px;
+  }
+  .courtyard :global(.manners-console .control-hint) {
+    display: block;
+    margin-top: 3px;
+  }
+  .courtyard :global(.desktop-control-hint) { display: none; }
+  .courtyard :global(.mobile-control-hint) { display: inline; }
+  .courtyard :global(.manners-control-grid) { margin-top: 8px; }
+  .courtyard :global(.manners-fire) { font-size: 10px !important; padding: 0 4px !important; }
+  .courtyard :global(.downrange-metrics) { gap: 4px; margin-bottom: 5px; }
+  .courtyard :global(.downrange-metrics .metric-block) { flex-direction: column; gap: 0; }
+  .courtyard :global(.downrange-metrics .metric-block strong) { font-size: 12px; }
+  .courtyard :global(.shot-tools-body) { max-height: min(240px, calc(100dvh - 225px)); }
+}

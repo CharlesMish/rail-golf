@@ -24,3 +24,43 @@
 .notebook li{display:grid;gap:.1rem;padding:.4rem .55rem;border:1px solid #2c4148;border-radius:6px;font-size:.82rem}
 .notebook li[data-noted=true]{border-color:#8fbfa8;background:#16302c}
 .notebook li span{color:#b9cbcb}
+
+/* Public play keeps the first action in view even on a short phone screen. */
+.shell[data-public-yard] .header {
+  inset: 0 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 18px 36px max(14px, env(safe-area-inset-left));
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(#061419db, transparent);
+}
+.shell .backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding-inline: 12px;
+  pointer-events: auto;
+  font-weight: 600;
+  color: #a1ecee;
+  background: #07191ed9;
+  border: 1px solid #4b656d;
+  border-radius: 5px;
+}
+.shell .backLink:hover { background: #153239; }
+.shell[data-public-yard] .fire { margin: 6px 0 14px; }
+.shell[data-public-yard] .stationRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shell[data-public-yard] .secondary footer { align-items: center; }
+.shell[data-public-yard] .secondary summary { padding-block: 10px; }
+.invitation { margin-bottom: 4px; color: #d7e7e6; text-wrap: pretty; }
+.rebounds { margin-top: 8px; color: #98e6e8; font-size: 12px; }
+.secondary .shelfWarning { color: #ffdbaa; }
+@media (max-width: 420px) {
+  .shell[data-public-yard] .header { gap: 12px; }
+  .shell[data-public-yard] .header h1 { font-size: 18px; }
+  .shell[data-public-yard] .aimLabel { display: flex; flex-wrap: wrap; gap: 4px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .shell[data-public-yard] .console { padding-right: max(12px, env(safe-area-inset-right)); }
+  .shell[data-public-yard] .header { padding-top: max(6px, env(safe-area-inset-top)); }
+  .shell[data-public-yard] .header h1 { font-size: 17px; }
+}

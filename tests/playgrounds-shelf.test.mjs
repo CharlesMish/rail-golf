@@ -45,3 +45,42 @@ test('blocked storage preserves in-memory chosen evidence with an explicit warni
  const shelf=createPlaygroundShelf(contract,{getItem:()=>null,setItem(){throw Error('Quota');}});
  assert.ok(shelf.keep(record,path,'4dab6e1'));assert.equal(shelf.entries().length,1);assert.match(shelf.warning(),/unavailable/);
 });
+test('stale Keep and Remove leave a newer shelf intact, including first use in two tabs',()=>{
+ const storage=memory(),writer=createPlaygroundShelf(contract,storage),other=createPlaygroundShelf(contract,storage);
+ const first=writer.keep(record,path,'4dab6e1'),staleRemove=createPlaygroundShelf(contract,storage);
+ const second=writer.keep(record,path,'4dab6e1'),saved=storage.value;
+ const temporary=other.keep(record,path,'4dab6e1');
+ assert.deepEqual(other.get(temporary.id),temporary);
+ assert.match(other.warning(),/Another tab/);
+ staleRemove.remove(first.id);
+ assert.match(staleRemove.warning(),/Another tab/);
+ assert.equal(storage.value,saved);assert.equal(storage.writes,2);
+ assert.deepEqual(createPlaygroundShelf(contract,storage).entries(),[first,second]);
+});
+test('failed quota write preserves saved lines and does not advance the expected snapshot',()=>{
+ const storage=memory();
+ const first=createPlaygroundShelf(contract,storage).keep(record,path,'4dab6e1'),saved=storage.value;
+ let full=true;
+ const shelf=createPlaygroundShelf(contract,{getItem:storage.getItem,setItem(key,raw){if(full)throw Error('Quota');storage.setItem(key,raw);}});
+ const temporary=shelf.keep(record,path,'4dab6e1');
+ assert.equal(storage.value,saved);assert.deepEqual(shelf.entries(),[first,temporary]);
+ assert.match(shelf.warning(),/unavailable/);
+ full=false;
+ shelf.remove(temporary.id);
+ assert.equal(shelf.warning(),'');assert.equal(storage.writes,2);
+ assert.deepEqual(createPlaygroundShelf(contract,storage).entries(),[first]);
+});
+test('a corrupt or externally removed shelf never gets replaced by a stale page',()=>{
+ for(const raw of ['','{broken',null]){
+  const storage=memory(),shelf=createPlaygroundShelf(contract,storage);
+  const first=shelf.keep(record,path,'4dab6e1');
+  storage.setItem('rail-golf:playgrounds:'+contract.layout,raw);
+  shelf.remove(first.id);
+  assert.match(shelf.warning(),/Another tab/);
+  if(raw!==null){
+   const reloaded=createPlaygroundShelf(contract,storage);
+   reloaded.keep(record,path,'4dab6e1');assert.match(reloaded.warning(),/preserved/);
+  }
+  assert.equal(storage.value,raw);assert.equal(storage.writes,2);
+ }
+});
