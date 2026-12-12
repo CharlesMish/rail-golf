@@ -5,7 +5,7 @@ import {RAIL_RULES} from '@/lib/rail-golf-v02';
 import styles from './yard-play.module.css';
 
 export type YardControlProps={
-  publicYard?:boolean; discoveries?:ReactNode; onRecall?:()=>void;
+  publicYard?:boolean; discoveries?:ReactNode; instrument?:ReactNode; onRecall?:()=>void;
   phase:string; setup:SpatialSetup; stations:{id:string;label:string}[]; view:string;
   powerMode:'hold'|'set'; shownPower:number; max:boolean; notice?:string;
   onSetup:(patch:Partial<SpatialSetup>)=>void; onStation:(id:string)=>void;
@@ -29,7 +29,7 @@ export function YardControls(p:YardControlProps){
   return <aside ref={consoleRef} className={styles.console} aria-label="Exchange Yard controls">
     {p.publicYard&&!live&&p.phase!=='result'&&<>
       <p className={styles.invitation}>
-        {p.view==='survey'?'Choose Launch view to aim, or fire from here.':p.powerMode==='hold'&&!p.max?'Drag to aim. Hold the orange button, then release to fire.':p.onRecall?'Drag to aim. Change one thing and try the shot again.':p.setup.carriageMode==='freight'?'Look back through the arches. Try a soft shot from the dock.':'Try the opening shot, then drag to aim under or over the railway.'}
+        {p.view==='survey'?'Choose Launch view to aim, or fire from here.':p.powerMode==='hold'&&!p.max?'Drag to aim. Hold the orange button, then release to fire.':p.onRecall?'Drag to aim. Change one thing and try the shot again.':p.instrument?'Fire to hear the long opening, or drag to find your own line.':p.setup.carriageMode==='freight'?'Look back through the arches. Try a soft shot from the dock.':'Try the opening shot, then drag to aim under or over the railway.'}
       </p>
       {fire}
     </>}
@@ -38,6 +38,7 @@ export function YardControls(p:YardControlProps){
       <button disabled={!['ready','result','flight'].includes(p.phase)} aria-pressed={p.view==='survey'} onClick={()=>p.onView('survey')}>Survey</button>
       {live&&<button aria-pressed={p.view==='flight'} onClick={()=>p.onView('flight')}>Follow ball</button>}
     </div>
+    {p.instrument}
     {!p.publicYard&&p.phase==='result'&&<div className={styles.actions}><button onClick={p.onRetry}>Next shot <kbd>R</kbd></button><span>Keep the completed line before moving on.</span></div>}
     {p.phase==='result'&&p.result}
     {p.publicYard&&p.phase==='result'&&<button className={styles.fire} onClick={p.onRetry}>Next shot <kbd>R</kbd></button>}

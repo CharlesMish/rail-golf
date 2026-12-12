@@ -1,0 +1,27 @@
+{
+  "chromium": "158.0.8127.0",
+  "sampleRate": 44100,
+  "channels": 1,
+  "elapsed": 13.649999999999865,
+  "voice": "heartwood-marimba-dry-v1",
+  "solo": {
+    "companion": null,
+    "delay": 0,
+    "attacks": 12,
+    "duration": 29.92252251483294,
+    "sources": 135,
+    "nodes": 330,
+    "peak": 0.13284707069396973,
+    "rms": 0.014490270874525939
+  },
+  "together": {
+    "companion": "Ricochet Hall",
+    "delay": 1.5,
+    "attacks": 15,
+    "duration": 29.92252251483294,
+    "sources": 174,
+    "nodes": 414,
+    "peak": 0.14423619210720062,
+    "rms": 0.014644274085788058
+  }
+}
