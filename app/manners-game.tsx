@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import play from './courtyard/play.module.css';
 import {OPEN_TIMBER_CARDS, OPEN_TIMBER_SCENE, outsideTimberRange} from '@/lib/open-timber';
+import {createLineArt,showLineArt} from '@/lib/line-art';
 import {TimberOpen} from './courtyard/free-play/timber-open';
 import {courtyardWriter} from './courtyard/saves';
 import {configureCharge, launcherBus, pressLauncher, releaseLauncher, updateCharge, type Tone} from '@/lib/yard-launcher';
@@ -717,7 +718,8 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         sun.position = new Vector3(38, 54, -34);
         sun.intensity = 1.65;
         sun.diffuse = new Color3(1, 0.83, 0.62);
-        const shadows = new ShadowGenerator(window.innerWidth > 930 ? 2048 : 1024, sun);
+        const paintedYard = publicYard && showLineArt();
+        const shadows = new ShadowGenerator(window.innerWidth > 930 && !paintedYard ? 2048 : 1024, sun);
         shadows.useBlurExponentialShadowMap = true;
         shadows.blurKernel = 12;
         shadows.setDarkness(0.2);
@@ -792,47 +794,50 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
           lime: makeMaterial("lime-seat-surface", new Color3(0.24, 0.36, 0.07), new Color3(0.07, 0.11, 0.01)),
         };
 
-        const launcher = new TransformNode("shared-launcher", scene);
-        const yawPivot = new TransformNode("launcher-yaw", scene);
-        yawPivot.parent = launcher;
-        yawPivot.position.y = 1.55;
-        const elevationPivot = new TransformNode("launcher-elevation", scene);
-        elevationPivot.parent = yawPivot;
+        const art=paintedYard?createLineArt(scene,shadows,'timber'):null;
+        const equipment=art?.launcher();
+        const launcher = equipment?.launcher ?? new TransformNode("shared-launcher", scene);
+        const yawPivot = equipment?.yaw ?? new TransformNode("launcher-yaw", scene);
+        const elevationPivot = equipment?.loft ?? new TransformNode("launcher-elevation", scene);
+        if(!equipment){
+          yawPivot.parent = launcher;
+          yawPivot.position.y = 1.55;
+          elevationPivot.parent = yawPivot;
+          const carriage = MeshBuilder.CreateBox("launcher-carriage", { width: 2.7, height: 1.05, depth: 2.5 }, scene);
+          carriage.parent = launcher;
+          carriage.position.y = 1.02;
+          carriage.material = materials.machine;
+          shadows.addShadowCaster(carriage);
 
-        const carriage = MeshBuilder.CreateBox("launcher-carriage", { width: 2.7, height: 1.05, depth: 2.5 }, scene);
-        carriage.parent = launcher;
-        carriage.position.y = 1.02;
-        carriage.material = materials.machine;
-        shadows.addShadowCaster(carriage);
+          const trim = MeshBuilder.CreateBox("launcher-trim", { width: 2.1, height: 0.09, depth: 2.58 }, scene);
+          trim.parent = launcher;
+          trim.position.y = 1.49;
+          trim.material = materials.cyan;
 
-        const trim = MeshBuilder.CreateBox("launcher-trim", { width: 2.1, height: 0.09, depth: 2.58 }, scene);
-        trim.parent = launcher;
-        trim.position.y = 1.49;
-        trim.material = materials.cyan;
+          const barrel = MeshBuilder.CreateBox("launcher-barrel", { width: 0.68, height: 0.56, depth: 5.7 }, scene);
+          barrel.parent = elevationPivot;
+          barrel.position.z = 2.45;
+          barrel.material = materials.machine;
+          shadows.addShadowCaster(barrel);
 
-        const barrel = MeshBuilder.CreateBox("launcher-barrel", { width: 0.68, height: 0.56, depth: 5.7 }, scene);
-        barrel.parent = elevationPivot;
-        barrel.position.z = 2.45;
-        barrel.material = materials.machine;
-        shadows.addShadowCaster(barrel);
+          for (const x of [-0.43, 0.43]) {
+            const coil = MeshBuilder.CreateBox(`launcher-coil-${x}`, { width: 0.08, height: 0.1, depth: 5.05 }, scene);
+            coil.parent = elevationPivot;
+            coil.position.set(x, 0.27, 2.42);
+            coil.material = materials.cyan;
+          }
 
-        for (const x of [-0.43, 0.43]) {
-          const coil = MeshBuilder.CreateBox(`launcher-coil-${x}`, { width: 0.08, height: 0.1, depth: 5.05 }, scene);
-          coil.parent = elevationPivot;
-          coil.position.set(x, 0.27, 2.42);
-          coil.material = materials.cyan;
+          const muzzleRing = MeshBuilder.CreateTorus(
+            "launcher-muzzle",
+            { diameter: 1.08, thickness: 0.12, tessellation: 28 },
+            scene,
+          );
+          muzzleRing.parent = elevationPivot;
+          muzzleRing.position.z = RAIL_RULES.muzzleLength;
+          muzzleRing.rotation.x = Math.PI / 2;
+          muzzleRing.material = materials.cyan;
+
         }
-
-        const muzzleRing = MeshBuilder.CreateTorus(
-          "launcher-muzzle",
-          { diameter: 1.08, thickness: 0.12, tessellation: 28 },
-          scene,
-        );
-        muzzleRing.parent = elevationPivot;
-        muzzleRing.position.z = RAIL_RULES.muzzleLength;
-        muzzleRing.rotation.x = Math.PI / 2;
-        muzzleRing.material = materials.cyan;
-
         let aimSpine: LinesMesh | null = null;
         let courseRoot: TransformNode | null = null;
         let diverterHandles: DiverterHandles | null = null;
@@ -1491,6 +1496,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
               dustMotes.push({ mesh: mote, seed });
             }
           }
+          art?.dress(courseRoot);
         };
 
         const disposeGhost = () => {
@@ -1922,35 +1928,38 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
             scene!,
           );
 
-          const visual = new TransformNode(`round-visual-${projectileCounter + 1}`, scene!);
-          visual.position.copyFrom(muzzle);
-          const shell = MeshBuilder.CreateCylinder(
-            `round-shell-${projectileCounter + 1}`,
-            { height: 1.7, diameter: 0.63, tessellation: 18 },
-            scene!,
-          );
-          shell.parent = visual;
-          shell.rotation.x = Math.PI / 2;
-          shell.material = materials.steel;
-          shadows.addShadowCaster(shell);
-          const nose = MeshBuilder.CreateCylinder(
-            `round-nose-${projectileCounter + 1}`,
-            { height: 0.58, diameterTop: 0, diameterBottom: 0.63, tessellation: 18 },
-            scene!,
-          );
-          nose.parent = visual;
-          nose.position.z = 1.12;
-          nose.rotation.x = Math.PI / 2;
-          nose.material = materials.amber;
-          const band = MeshBuilder.CreateTorus(
-            `round-band-${projectileCounter + 1}`,
-            { diameter: 0.69, thickness: 0.08, tessellation: 22 },
-            scene!,
-          );
-          band.parent = visual;
-          band.position.z = -0.56;
-          band.rotation.x = Math.PI / 2;
-          band.material = materials.cyan;
+          const visual = art?.projectile(bodyMesh).root ?? new TransformNode(`round-visual-${projectileCounter + 1}`, scene!);
+          if (!art) {
+            visual.position.copyFrom(muzzle);
+            const shell = MeshBuilder.CreateCylinder(
+              `round-shell-${projectileCounter + 1}`,
+              { height: 1.7, diameter: 0.63, tessellation: 18 },
+              scene!,
+            );
+            shell.parent = visual;
+            shell.rotation.x = Math.PI / 2;
+            shell.material = materials.steel;
+            shadows.addShadowCaster(shell);
+            const nose = MeshBuilder.CreateCylinder(
+              `round-nose-${projectileCounter + 1}`,
+              { height: 0.58, diameterTop: 0, diameterBottom: 0.63, tessellation: 18 },
+              scene!,
+            );
+            nose.parent = visual;
+            nose.position.z = 1.12;
+            nose.rotation.x = Math.PI / 2;
+            nose.material = materials.amber;
+            const band = MeshBuilder.CreateTorus(
+              `round-band-${projectileCounter + 1}`,
+              { diameter: 0.69, thickness: 0.08, tessellation: 22 },
+              scene!,
+            );
+            band.parent = visual;
+            band.position.z = -0.56;
+            band.rotation.x = Math.PI / 2;
+            band.material = materials.cyan;
+
+          }
 
           projectileCounter += 1;
           labLanding = null;
@@ -2616,6 +2625,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
             }
           }
 
+          equipment?.charge(phaseRef.current==='charging' ? chargeRef.current : 0);
           const recoilAge = flight ? (now - flight.launchedAt) / 1000 : 10;
           const recoil = recoilAge < 0.5 ? Math.sin(Math.min(1, recoilAge / 0.075) * Math.PI / 2) * Math.exp(-recoilAge * 10) : 0;
           elevationPivot.position.z = -recoil * 0.48;
