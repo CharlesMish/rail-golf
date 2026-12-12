@@ -1,12 +1,12 @@
 # Open Lines
 
-[Play the pinned build](https://aa6728f5-rail-golf.charlesmish.workers.dev/) · [Spoiler-free first round](FIRST-ROUND.md) · [Draft #114](https://github.com/CharlesMish/rail-golf/pull/114)
+[Play the pinned build](https://2d04a9e2-rail-golf.charlesmish.workers.dev/) · [Spoiler-free first round](FIRST-ROUND.md) · [Draft #114](https://github.com/CharlesMish/rail-golf/pull/114)
 
 ## What to try
 
-In [Timber Courtyard](https://aa6728f5-rail-golf.charlesmish.workers.dev/courtyard), the original three cards still teach the yard. [Free Play](https://aa6728f5-rail-golf.charlesmish.workers.dev/courtyard/free-play) is the fourth choice from the first visit. A free shot ends when it hits the ground, leaves the yard or reaches the existing cutoff. Aim from either end. Save any finished attempt, even an uneventful one. A line across three stacks and a line along their top faces are different discoveries.
+In [Timber Courtyard](https://2d04a9e2-rail-golf.charlesmish.workers.dev/courtyard), the original three cards still teach the yard. [Free Play](https://2d04a9e2-rail-golf.charlesmish.workers.dev/courtyard/free-play) is the fourth choice from the first visit. A free shot ends when it hits the ground, leaves the yard or reaches the existing cutoff. Aim from either end. Save any finished attempt, even an uneventful one. A line across three stacks and a line along their top faces are different discoveries.
 
-[Exchange Yard](https://aa6728f5-rail-golf.charlesmish.workers.dev/exchange-yard) opens in unrestricted play as before. Start by watching where the ball goes after the ramp. Then pick a notebook idea or change ends. A clean passage and a rebound answer different questions, so a discovery can be worth zero points.
+[Exchange Yard](https://2d04a9e2-rail-golf.charlesmish.workers.dev/exchange-yard) opens in unrestricted play as before. Start by watching where the ball goes after the ramp. Then pick a notebook idea or change ends. A clean passage and a rebound answer different questions, so a discovery can be worth zero points.
 
 ## Design decision
 
@@ -32,11 +32,17 @@ A full Timber shelf requires explicit removal. A blocked or unreadable store, fa
 
 ## Verification
 
-- Local production build, typecheck, lint with six warnings and no errors, and **1,000 passing tests**. The [passing runtime workflow](https://github.com/CharlesMish/rail-golf/actions/runs/48931509871) runs a clean installation, lint, typecheck, build and tests. The project retains existing large bundle warnings.
+- Local production build, typecheck, lint with six warnings and no errors, and **1,000 passing tests**. The [runtime workflow](https://github.com/CharlesMish/rail-golf/actions/runs/48932477963) runs a clean installation, lint, typecheck, build and tests. The project retains existing large bundle warnings.
 - [Havok in Timber](../../../tests/open-timber-physics.test.mjs) and [Havok in Exchange](../../../tests/open-yard.test.mjs) check both successful and near-miss relationships. The Exchange examples have 84 nearby variations and five unaffected full-path controls. [Keep tests](../../../tests/timber-keeps.test.mjs) exercise invalid, full, blocked, quota-limited and stale storage. [Audio tests](../../../tests/playgrounds-audio.test.mjs) cover cleanup, mute and source bounds.
-- [HTTP checks](evidence/http.json) returned 200 on 20 candidate pages and eight assets. The eight assets matched the checkout byte for byte. Both Courtyard routes identified build `008d32611d`. The live root still identified `4a2be20984`. HTTP checks of historical and musical routes test access only. The landing files, public assets and Counterline source were left alone.
-- [Hosted browser visits](evidence/visits.json) ran against the pin in Chromium 158 with SwiftShader. They exercised an uncleared save, station changes, survey, blur cancellation, a real tread sequence, a zero-point Keep, comparison, recall after reload, untouched old keys and a returning ace. Emulated touch checked both orientations, mute, ordinary timed retry, an actual Exchange crossing, earlier notebook credit, separate new credit, restoration, clearing, canopy isolation and return navigation. No page errors or failed same-origin responses were recorded.
-- [Earlier public checks rerun](evidence/returning.json) verified the landing page at six widths with zero canvases, scene requests, audio contexts or storage keys. They also verified Practice, a timed challenge shot, Adjust, history, and an Exchange shot with local storage denied. These are scripted checks. They do not measure human enjoyment, real-device performance or listening comfort.
+- [HTTP checks](evidence/http.json) returned 200 on 20 candidate pages and eight assets. The eight assets matched the checkout byte for byte. Both Courtyard routes identified build `063fbc1107`. The live root still identified `4a2be20984`. HTTP checks of historical and musical routes test access only. The landing files, public assets and Counterline source were left alone.
+- [Hosted browser visits](evidence/visits.json) ran against the [first Open Lines build](https://aa6728f5-rail-golf.charlesmish.workers.dev/) in Chromium 158 with SwiftShader. They exercised an uncleared save, station changes, survey, blur cancellation, a real tread sequence, a zero-point Keep, comparison, recall after reload, untouched old keys and a returning ace. Emulated touch checked both orientations, mute, ordinary timed retry, an actual Exchange crossing, earlier notebook credit, separate new credit, restoration, clearing, canopy isolation and return navigation. No page errors or failed same-origin responses were recorded.
+- [Earlier public checks rerun on the same build](evidence/returning.json) verified the landing page at six widths with zero canvases, scene requests, audio contexts or storage keys. They also verified Practice, a timed challenge shot, Adjust, history, and an Exchange shot with local storage denied. These are scripted checks. They do not measure human enjoyment, real-device performance or listening comfort.
+
+The first browser pass used gameplay commit `008d32611db2ce0095d429cce00d17656fdf1730`. The only application changes since then concern how Timber displays storage warnings and positions its panel on short phones. The screenshots below show that first pass. The physics, launcher, stored formats, Exchange behavior and landing page are unchanged.
+
+A separate [recovery check](evidence/recovery.json) runs against the final pin. On a 360 × 740 screen two long warnings originally covered the sound switch. The [revised panel](evidence/recovery.webp) shows a short notice on each closed section. Expand a section for the full explanation. At 320 × 568, 360 × 740 and 844 × 390, actual scripted taps reached the switch. With an unreadable notebook and a future shelf version, a temporary line could be kept, downloaded and restored without changing either saved value.
+
+A separate Chromium check on the first build cancelled two charges by blurring the window in each of the challenge game, Free Play and Exchange. Each visit used one active audio context and one canvas. On returning home the observed context closed and the canvas count returned to zero.
 
 | Timber at 960 × 660 | Exchange and touch |
 | --- | --- |
@@ -64,15 +70,15 @@ Recommend an owner round on this pin. Leave #113 available as the fallback. Do n
 3. Recheck a returning player's saves at the intended origin before release. Confirm the older mill roof stall and its 13-second cutoff remain acceptable. Keep the [#113 readiness gates](../place-to-begin/RELEASE.md) for Counterline. Its musical audition and owner sign-off remain independent.
 4. Only with owner approval, prepare the reviewed combined history for production, then smoke-test the stable paths on the existing subdomain. Leave the [website candidate](https://github.com/CharlesMish/cmish.dev/pull/80) gated until the matching game routes work there and separate approval is given.
 
-**Rollback.** For this audition, return directly to the [owner-played build](https://25ec7775-rail-golf.charlesmish.workers.dev/). If a later release needs rollback, restore the previous approved Worker version and its matching website links. Avoid clearing browser storage. The older game ignores the new keys. Its v4 notebook still sees the original six credits. [Earlier canopy yard](https://aa6728f5-rail-golf.charlesmish.workers.dev/exchange-yard?layout=forms) remains separately available.
+**Rollback.** For this audition, return directly to the [owner-played build](https://25ec7775-rail-golf.charlesmish.workers.dev/). If a later release needs rollback, restore the previous approved Worker version and its matching website links. Avoid clearing browser storage. The older game ignores the new keys. Its v4 notebook still sees the original six credits. [Earlier canopy yard](https://2d04a9e2-rail-golf.charlesmish.workers.dev/exchange-yard?layout=forms) remains separately available.
 
 | Authority | Exact revision |
 | --- | --- |
 | Unchanged Rail Golf production main at review | `4a2be20984da4e50d7f87f37e59d7d61ff384e2c` |
 | #113 owner-played runtime | `073a5a59bce88c6478e0582571a41a70c874a341` |
-| #113 handoff and direct parent | `17d297e8e2682a6f6dfcb8c99ec4fff042cfd2a2` |
-| [#114 runtime](https://github.com/CharlesMish/rail-golf/commit/008d32611db2ce0095d429cce00d17656fdf1730) | `008d32611db2ce0095d429cce00d17656fdf1730` |
-| [Pinned Worker](https://aa6728f5-rail-golf.charlesmish.workers.dev/) | `aa6728f5-a3cb-444a-ad35-13bf99b6df88` |
+| #113 handoff and branch point | `17d297e8e2682a6f6dfcb8c99ec4fff042cfd2a2` |
+| [#114 runtime](https://github.com/CharlesMish/rail-golf/commit/063fbc1107619ac12e3a367ed4ed27d331d5a3a6) | `063fbc1107619ac12e3a367ed4ed27d331d5a3a6` |
+| [Pinned Worker](https://2d04a9e2-rail-golf.charlesmish.workers.dev/) | `2d04a9e2-f1e7-441f-afff-21a5481ebc2b` |
 | Unchanged website draft #80 | `6ba70b6c1d06a38f74d0bcc2883565760a095b62` |
 
-The follow-up branch is `release/open-lines-20261212`, based on `release/a-place-to-begin-20261212`. The documentation commit after the runtime contains the report, evidence and browser check refinements. The versioned link above stays tied to the tested gameplay commit.
+The follow-up branch is `release/open-lines-20261212`, based on `release/a-place-to-begin-20261212`. The last commit updates only this handoff and its evidence. The versioned link above stays tied to the tested gameplay commit.

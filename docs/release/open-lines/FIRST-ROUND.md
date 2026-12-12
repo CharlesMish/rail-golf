@@ -1,8 +1,8 @@
 # Open Lines · A first round
 
-[Choose a yard](https://aa6728f5-rail-golf.charlesmish.workers.dev/) · [Timber Free Play](https://aa6728f5-rail-golf.charlesmish.workers.dev/courtyard/free-play) · [Exchange Yard](https://aa6728f5-rail-golf.charlesmish.workers.dev/exchange-yard)
+[Choose a yard](https://2d04a9e2-rail-golf.charlesmish.workers.dev/) · [Timber Free Play](https://2d04a9e2-rail-golf.charlesmish.workers.dev/courtyard/free-play) · [Exchange Yard](https://2d04a9e2-rail-golf.charlesmish.workers.dev/exchange-yard)
 
-**Timber Courtyard.** Choose **Free Play** beside the three [challenge cards](https://aa6728f5-rail-golf.charlesmish.workers.dev/courtyard). Both ends of the yard are open. Start at either one. Drag to aim, hold orange or Space, then release. Try to make the ball change direction before it touches the ground. Use **Survey yard** to look for another surface.
+**Timber Courtyard.** Choose **Free Play** beside the three [challenge cards](https://2d04a9e2-rail-golf.charlesmish.workers.dev/courtyard). Both ends of the yard are open. Start at either one. Drag to aim, hold orange or Space, then release. Try to make the ball change direction before it touches the ground. Use **Survey yard** to look for another surface.
 
 **Try the same shot twice.** Choose **Next shot**, then **Recall** to lock in the power you just used. Change only the angle. Does the ball meet the same face? Under **Shot tools**, compare up to three recent trails from that station. **Challenges** takes you back to your cards.
 
