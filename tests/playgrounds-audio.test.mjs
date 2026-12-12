@@ -129,3 +129,55 @@ test('mute stops active voices and charge; enabling never replays a past sound',
   audio.contact({ speed: 20 }); assert.equal(mock.sources().length, count + 3, 'an ended muted shot does not resume sounding');
   audio.dispose(); audio.setEnabled(true); assert.equal(audio.unlock(), false);
 });
+
+test('public yards use a short latch for set power and the original timed motor for a held charge', t => {
+  const mock = mockAudio(t), sound = createPlaygroundAudio({publicYard: true});
+  sound.unlock();
+  sound.chargeStart('set');
+  sound.chargeUpdate(.8);
+  assert.equal(mock.active().length, 1);
+  const [latch] = mock.active();
+  assert.equal(latch.type, 'triangle');
+  assert.deepEqual(latch.frequency.calls, [['set', 54, 0], ['ramp', 92, .16]]);
+  assert.deepEqual(latch.stops, [.19]);
+  const bus = latch.connected.connected;
+  assert.equal(bus.gain.value, Math.sqrt(.35));
+  mock.finish();
+  sound.chargeStart('hold');
+  const motor = mock.active().at(-1);
+  assert.equal(motor.type, 'sawtooth');
+  sound.chargeUpdate(.8);
+  assert.deepEqual(motor.frequency.calls.at(-1), ['target', 326, 0, .025]);
+  sound.launch(.8);
+  assert.equal(motor.stops.at(-1), .09);
+  const [low, high, noise] = mock.active().slice(-3);
+  assert.deepEqual(low.frequency.calls[0], ['set', 119.2, 0]);
+  assert.deepEqual(high.frequency.calls[0], ['set', 760, 0]);
+  assert.equal(noise.kind, 'noise');
+  for (const voice of mock.active()) assert.equal(voice.connected.connected, bus);
+  sound.contact({speed: 10});
+  assert.equal(mock.active().at(-1).connected.connected.gain.value, .35, 'impacts retain the existing output trim');
+  sound.dispose();
+  assert.equal(mock.contexts[0].closeCount, 1);
+  assert.ok(mock.contexts[0].nodes.every(n=>n.disconnected));
+});
+
+test('public launcher retains voice bounds, cancellation, mute and cleanup during rapid reuse', t => {
+  const mock = mockAudio(t), sound = createPlaygroundAudio({publicYard: true});
+  sound.unlock();
+  for (let i=0;i<40;i++) {
+    sound.chargeStart('hold');
+    assert.ok(mock.active().length <= 12);
+    const motor=mock.active().at(-1);
+    if (i%2===0) sound.chargeStop();
+    else sound.launch(1);
+    assert.deepEqual(motor.stops, [.09]);
+    assert.ok(mock.active().length <= 12);
+  }
+  sound.setEnabled(false);
+  assert.equal(mock.active().length, 0);
+  sound.chargeStart('set');
+  sound.setEnabled(true);
+  assert.equal(mock.active().length, 0);
+  sound.dispose();
+});

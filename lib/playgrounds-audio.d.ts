@@ -3,7 +3,7 @@ export type PlaygroundAudio = {
   setEnabled(enabled: boolean): void;
   /** Call synchronously from a player gesture; false means audio is unavailable. */
   unlock(): boolean;
-  chargeStart(): void;
+  chargeStart(mode?: 'hold' | 'set'): void;
   chargeUpdate(value: number): void;
   chargeStop(): void;
   launch(power?: number): void;
@@ -12,4 +12,4 @@ export type PlaygroundAudio = {
   terminal(reason: string): void;
   dispose(): void;
 };
-export function createPlaygroundAudio(): PlaygroundAudio;
+export function createPlaygroundAudio(options?: {publicYard?: boolean}): PlaygroundAudio;

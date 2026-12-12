@@ -5,7 +5,7 @@ import {RAIL_RULES} from '@/lib/rail-golf-v02';
 import styles from './yard-play.module.css';
 
 export type YardControlProps={
-  publicYard?:boolean; onRecall?:()=>void;
+  publicYard?:boolean; discoveries?:ReactNode; onRecall?:()=>void;
   phase:string; setup:SpatialSetup; stations:{id:string;label:string}[]; view:string;
   powerMode:'hold'|'set'; shownPower:number; max:boolean; notice?:string;
   onSetup:(patch:Partial<SpatialSetup>)=>void; onStation:(id:string)=>void;
@@ -41,6 +41,7 @@ export function YardControls(p:YardControlProps){
     {!p.publicYard&&p.phase==='result'&&<div className={styles.actions}><button onClick={p.onRetry}>Next shot <kbd>R</kbd></button><span>Keep the completed line before moving on.</span></div>}
     {p.phase==='result'&&p.result}
     {p.publicYard&&p.phase==='result'&&<button className={styles.fire} onClick={p.onRetry}>Next shot <kbd>R</kbd></button>}
+    {p.discoveries&&<div hidden={live||p.phase==='charging'} className={styles.discoveries}>{p.discoveries}</div>}
     {live?<section className={styles.watching} aria-label="Watch this shot"><strong>{p.view==='survey'?'Surveying the yard':'Following the ball'}</strong><p>One committed shot. Watch its line, or stop when you are ready to move on.</p><div className={styles.actions}><button onClick={p.onStop}>Stop shot</button><button onClick={p.onRetry}>Retry <kbd>R</kbd></button></div></section>:<>
       <div className={styles.stationRow}>
         <label>Station<select aria-label="Launch station" value={p.setup.carriageMode} disabled={!['ready','result'].includes(p.phase)} onChange={e=>p.onStation(e.target.value)}>{p.stations.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}</select></label>

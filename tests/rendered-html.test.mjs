@@ -21,7 +21,7 @@ test("serves the Rail Golf experience and metadata", async () => {
   for (const href of ['/courtyard','/exchange-yard','/counterline']) {
     assert.ok(entrance.includes('href="' + href + '"'), href);
   }
-  for (const path of ['/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
+  for (const path of ['/courtyard/free-play','/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
     const page = await worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),
       {ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},
       {waitUntil(){},passThroughOnException(){}});
@@ -29,7 +29,12 @@ test("serves the Rail Golf experience and metadata", async () => {
     const view=await page.text();
     assert.match(view,/href="\/"/,path);
     assert.doesNotMatch(view,/href="\/lab\//,path);
-    assert.match(view,path.startsWith('/counterline')?/Counterline/:/Exchange Yard/,path);
+    if(path==='/courtyard/free-play'){
+      assert.match(view,/Free Play stations/);
+      assert.match(view,/Lumber Walk/);
+      assert.match(view,/href="\/courtyard"/);
+      assert.doesNotMatch(view,/Kicker Pallet|Winning lines|LOCKED|Linecraft|LAND HERE/);
+    } else assert.match(view,path.startsWith('/counterline')?/Counterline/:/Exchange Yard/,path);
   }
   const lab = await worker.fetch(
     new Request("http://localhost/lab/diverter", {headers:{accept:"text/html"}}),
@@ -57,6 +62,7 @@ test("serves the Rail Golf experience and metadata", async () => {
   assert.equal(courtyard.status, 200);
   const yardHtml = await courtyard.text();
   // The original game still owns all of these checks at its direct address.
+  assert.match(yardHtml,/href="\/courtyard\/free-play"/);
   const html = yardHtml;
   assert.match(html, /Winning lines/);
   assert.match(html, /BUILD .*?(?:[a-f0-9]{10}|unknown)/);

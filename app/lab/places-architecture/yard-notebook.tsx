@@ -6,7 +6,7 @@ import styles from './yard-play.module.css';
 
 const CHANGED = 'yard-notebook-change';
 
-function subscribe(listener: () => void) {
+export function subscribe(listener: () => void) {
   window.addEventListener(CHANGED, listener);
   window.addEventListener('storage', listener);
   return () => {
@@ -15,7 +15,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-function openNotebook(layout: string, intentions: readonly YardIntention[]) {
+export function openNotebook(layout: string, intentions: readonly YardIntention[]) {
   // Accessing the localStorage property itself can throw. Keep a working
   // notebook for this visit even in a browser that denies the getter.
   let temporary: string[] | null = null;

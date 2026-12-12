@@ -64,3 +64,6 @@
   .shell[data-public-yard] .header { padding-top: max(6px, env(safe-area-inset-top)); }
   .shell[data-public-yard] .header h1 { font-size: 17px; }
 }
+.discoveries { border-block:1px solid #30484f; margin:0 0 10px; }
+.discoveries summary { min-height:40px; }
+.shell[data-public-yard] .result {margin-top:0;}
