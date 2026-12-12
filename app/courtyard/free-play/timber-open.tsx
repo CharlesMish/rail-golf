@@ -64,9 +64,12 @@ export function TimberOpen({phase,station,shot,onNext,onRestore}:Props) {
       <Evaluation score={scoreLine(result.ledger??[])}/>
     </section>}
     <aside ref={panel} hidden={phase!=='ready'&&!result} className={styles.panel} aria-label="Free Play notebook and kept lines">
-      <Notebook book={book}/>
+      <Notebook book={book} compact/>
       <details className={styles.keeps} onToggle={e=>{if(!e.currentTarget.open)setConfirm(null);}}>
-        <summary>Kept lines · {entries.length}/4</summary>
+        <summary>Kept lines · {entries.length}/4
+          {warning&&<small role="status">Lines for this visit only</small>}
+        </summary>
+        {warning&&<p role="alert">{warning}</p>}
         <p>Keep any finished shot. Restore shows the recorded trail and sets the exact power. You decide when to fire.</p>
         {entries.map((entry,i)=><div key={entry.id} className={styles.entry}>
           <strong>{entry.line.stationId==='gate'?'Yard Gate':'Lumber Walk'} · {entry.label}</strong>
@@ -82,7 +85,6 @@ export function TimberOpen({phase,station,shot,onNext,onRestore}:Props) {
           </div>
         </div>)}
       </details>
-      {warning&&!result&&<p role="alert">{warning}</p>}
     </aside>
   </>;
 }

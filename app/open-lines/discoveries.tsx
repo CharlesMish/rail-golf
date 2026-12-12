@@ -46,11 +46,15 @@ export function useDiscoveries(layout:string,ideas:Ideas,station:string,record:u
 }
 
 type Book=ReturnType<typeof useDiscoveries>;
-export function Notebook({book}:{book:Book}){
+export function Notebook({book,compact=false}:{book:Book;compact?:boolean}){
+  const warning=book.temporary&&<p className={styles.warning} role="status">Notebook changes last only until you leave this yard. Earlier saves are untouched.</p>;
   return <>
-    {book.temporary&&<p className={styles.warning} role="status">Notebook changes last only until you leave this yard. Earlier saves are untouched.</p>}
+    {!compact&&warning}
     <details className={styles.book}>
-      <summary>Yard notebook · {book.noted.length}/{book.ideas.length}</summary>
+      <summary>Yard notebook · {book.noted.length}/{book.ideas.length}
+        {compact&&book.temporary&&<small role="status">Notes for this visit only</small>}
+      </summary>
+      {compact&&warning}
       <p>Choose any idea or follow your own. Every completed line is yours to keep.</p>
       <ul>{book.ideas.map(i=><li key={i.id}>
         <strong>{book.noted.includes(i.id)?'✓ ':''}{i.label}</strong>

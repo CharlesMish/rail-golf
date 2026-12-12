@@ -1,6 +1,6 @@
 // Scripted visits with the shipped controls. Requires Playwright and Chromium.
 import {createRequire} from 'node:module';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
@@ -164,6 +164,43 @@ async function touch(){
   await p.close();
 }
 
+async function recovery(){
+  const p=await page(360,740,true);
+  const future='{"version":200,"entries":[{"id":"future"}]}';
+  await visit(p,'/');
+  await p.evaluate(([key,book,value])=>{
+    localStorage.setItem(key,value);
+    localStorage.setItem(book,'broken');
+  },[keepKey,notesKey,future]);
+  await visit(p,'/courtyard/free-play');
+  await p.getByText('Notes for this visit only').waitFor();
+  await p.getByText('Lines for this visit only').waitFor();
+  const sound=p.getByRole('switch',{name:'Enable range audio'}).filter({visible:true}).first();
+  for(const [width,height] of [[360,740],[320,568],[844,390],[360,740]]){
+    await p.setViewportSize({width,height});
+    // Real tap hit tests. Both warnings must fit clear of the sound control.
+    await sound.tap({timeout:8000});
+  }
+  assert.equal(await sound.getAttribute('aria-checked'),'true');
+  await capture(p,'recovery');
+  await button(p,/HOLD TO CHARGE/).tap();await phase(p,'result');
+  await button(p,'Keep this line').tap();await button(p,'Kept').waitFor();
+  await p.getByRole('dialog').getByText(/Kept lines could not be read/).waitFor();
+  await button(p,/Next shot/).tap();await phase(p,'ready');
+  await summary(p,'Kept lines').tap();
+  await p.getByText(/Kept lines could not be read/).waitFor();
+  const download=p.waitForEvent('download');
+  await button(p,'Download').tap();
+  const entry=JSON.parse(readFileSync(await (await download).path(),'utf8'));
+  assert.equal(entry.line.stationId,'gate');
+  await button(p,'Restore line 1').tap();await phase(p,'ready');
+  await button(p,/FIRE AT/).waitFor();await sound.tap({timeout:8000});
+  assert.equal(await sound.getAttribute('aria-checked'),'false');
+  assert.equal(await get(p,keepKey),future);assert.equal(await get(p,notesKey),'broken');
+  note('Unknown shelf and corrupt notebook preserved. Touch sound remains reachable. Temporary Keep, download and silent restore succeed.');
+  await p.close();
+}
+
 async function exchange(){
   const p=await page(844,390,true);
   const layout='playgrounds-exchange-yard-v4',key='rail-golf-yard-notebook:'+layout;
@@ -201,7 +238,7 @@ async function exchange(){
   await p.close();
 }
 try{
-  for(const check of [timber,touch,exchange]){
+  for(const check of [timber,touch,exchange,recovery]){
     if(process.env.ONLY&&!process.env.ONLY.split(',').includes(check.name))continue;
     try{await check();}catch(e){
       const p=browser.contexts().at(-1)?.pages().at(-1);

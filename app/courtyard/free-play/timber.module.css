@@ -13,6 +13,7 @@
 .panel { top:106px;right:max(18px,env(safe-area-inset-right));width:200px;max-height:calc(100dvh - 138px);padding:0 14px; }
 .panel:has(details[open]) {width:min(332px,94vw);background:#0f2228;z-index:35;padding-bottom:10px;}
 .panel summary { cursor:pointer; font-size:14px; color:#a5e9e9; padding:10px 0; font-weight:bold; }
+.panel summary small {display:block;font:600 12px/1.3 Arial,sans-serif;color:#ffce9d;}
 .panel summary::marker { color:#fcac72; }
 .keeps {border-top:1px solid #455b5f;}
 .panel p { margin:5px 0 12px; }
@@ -39,6 +40,10 @@
   .panel:has(details[open]) {top:96px;max-height:calc(100dvh - 128px);}
   .result {left:4vw;top:calc(50% + 34px);max-height:calc(100dvh - 240px);}
   .result + .panel:not(:has(details[open])) {top:98px;}
+}
+@media (max-width:700px) and (orientation:portrait) and (max-height:640px) {
+  .panel:not(:has(details[open])) {top:218px;}
+  .panel summary {padding-block:7px;}
 }
 @media (orientation:landscape) and (max-height:520px) {
   .panel {top:56px;right:12px;max-height:calc(100dvh - 66px);width:188px;}
