@@ -75,3 +75,13 @@
   .page[data-public-play=true] .stageBar .melody{font-size:14px}
   .page[data-public-play=true] .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.welcome nav a:nth-last-child(2){margin-left:auto}
+@media (max-width:560px){
+  .welcome nav{gap:6px;flex-wrap:wrap}
+  .welcome nav a{font-size:12px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .welcome>div h1{display:none}
+  .welcome>div{padding-top:44px}
+}

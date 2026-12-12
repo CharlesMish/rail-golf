@@ -1,0 +1,33 @@
+{
+  "origin": "https://e025d4e9-rail-golf.charlesmish.workers.dev",
+  "scope": "Emulated touch, SwiftShader",
+  "browser": "158.0.8127.0",
+  "screens": [
+    "start",
+    "dock",
+    "freight",
+    "survey",
+    "small",
+    "court",
+    "cross",
+    "ridge",
+    "cphone",
+    "ctake",
+    "restored"
+  ],
+  "errors": [],
+  "cancelled": true,
+  "tower": {
+    "station": "Gallery ridge",
+    "elapsed": 5.900000000000083,
+    "reason": "first-ground-contact",
+    "setup": {
+      "railIndex": 1,
+      "yaw": 6,
+      "elevation": 38,
+      "charge": 0.45,
+      "carriageMode": "ridge"
+    }
+  },
+  "restored": true
+}

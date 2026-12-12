@@ -12,4 +12,4 @@ export type PlaygroundAudio = {
   terminal(reason: string): void;
   dispose(): void;
 };
-export function createPlaygroundAudio(options?: {publicYard?: boolean}): PlaygroundAudio;
+export function createPlaygroundAudio(options?: {publicYard?: boolean}): PlaygroundAudio & { context(): AudioContext | null };

@@ -1,0 +1,33 @@
+.study main {
+  font-family:var(--font-sans),Arial,sans-serif;
+  background:#241f1f;
+  color:#f5ede1;
+}
+.study main aside {
+  background:linear-gradient(145deg,#302928,#171d21 82%);
+  border-color:#634639;
+}
+.study main header h1 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  color:#fff3dd;
+  letter-spacing:.02em;
+  font-size:clamp(19px,2vw,31px);
+  text-shadow:0 1px 6px #201409;
+}
+.study main aside button,.study main aside select {
+  background:#292727;
+  border-color:#695a50;
+}
+.study main aside button[aria-pressed=true] {
+  border-color:#eec288;
+  background:#654130;
+}
+.study main aside button[type=button]:not([aria-label]){
+  background:#df6438;
+  color:white;
+  border-color:#ff9466;
+  letter-spacing:.025em;
+}
+.study main aside input[type=range]{accent-color:#f1c68b;}
+.study main aside summary,.study main aside output,.study main aside a {color:#efcda2;}

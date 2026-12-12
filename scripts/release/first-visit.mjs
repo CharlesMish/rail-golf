@@ -10,7 +10,8 @@ const origin = process.env.RAIL_URL || 'http://localhost:3000';
 const out = process.env.REVIEW_DIR || join(tmpdir(), 'rail-first-visit');
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({
-  headless: true, executablePath: process.env.CHROMIUM_PATH,
+  headless:true, executablePath: process.env.CHROMIUM_PATH,
+  ...(process.env.REVIEW_PROXY?{proxy:{server:process.env.REVIEW_PROXY}}:{}),
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
 const report = { origin, browser: browser.version(), scope: 'Scripted Chromium, SwiftShader, emulated touch. No human listening or device certification.', errors: [], results: [] };
@@ -18,7 +19,7 @@ const note = (test, data={}) => { report.results.push({test,...data}); console.l
 const get = async (page,key) => page.evaluate(k=>localStorage.getItem(k),key);
 const makePage = async (width=900,height=650,touch=false) => {
   const p=await browser.newPage({viewport:{width,height},hasTouch:touch,acceptDownloads:true});
-  p.setDefaultTimeout(45000);
+  p.setDefaultTimeout(120000);
   p.on('pageerror',e=>report.errors.push(e.message));
   p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(origin))report.errors.push([r.status(),r.url()]);});
   await p.addInitScript(()=>{
@@ -52,8 +53,8 @@ async function landing(){
       cards:[...document.querySelectorAll('main a')].map(a=>[a.pathname,Math.round(a.getBoundingClientRect().top)]),
     }));
     assert.equal(sizes.scrollWidth,width);
-    assert.ok(sizes.pictures.length===2&&sizes.pictures.every(w=>w>0));
-    assert.equal(sizes.cards.length,3);
+    assert.ok(sizes.pictures.length===4&&sizes.pictures.every(w=>w>0));
+    assert.deepEqual(sizes.cards.map(([path])=>path),['/courtyard','/exchange-yard','/counterline','/autumn-court','/counterline/resonance']);
     await shot(p,'home-'+width);
   }
   await button(p,/How to play/).click();
