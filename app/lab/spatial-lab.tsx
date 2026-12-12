@@ -27,7 +27,7 @@ import yard from './places-architecture/yard-play.module.css';
 
 type Phase='loading'|'ready'|'charging'|'flight'|'result'|'error';
 type Actions={begin():void;release():void;cancel():void;retry():void;stop():void;changeView():void;selectView(mode:'launch'|'survey'|'flight'):void;reset():void;recall():void;keep():void;restoreKept(id:string):void;removeKept(id:string):void;downloadKept(id:string):void;selectStation(id:string):void};
-export default function SpatialLab({config,playPresentation,yardVersion,publicYard=false}:{publicYard?:boolean;config:SpatialConfig;playPresentation?:'yard';yardVersion?:ReactNode}){
+export default function SpatialLab({config,playPresentation,yardVersion,yardInvitation,frameLanding=false,publicYard=false}:{frameLanding?:boolean;yardInvitation?:string;publicYard?:boolean;config:SpatialConfig;playPresentation?:'yard';yardVersion?:ReactNode}){
   const hasShelf=Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
   const aimStep=config.playground ? 0.5 : 0.7;
   const canvas=useRef<HTMLCanvasElement>(null),actions=useRef<Actions|null>(null);
@@ -208,6 +208,17 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
           departureMarkers.update(performance.now());
           const f=session.flight;
           if(f&&projectile){projectile.select(visualModeRef.current);projectile.sync(f.aggregate.body.getLinearVelocity());}
+          // On a long frame several solver steps can finish a return behind
+          // the previous eye. Reframe the final position once in opted-in
+          // follow views. An explicit Survey stays where the player put it.
+          if(frameLanding&&f?.ended&&previous&&view.getSnapshot()==='impact'&&config.flightPresentation?.desired){
+            const p=f.mesh.position,rig=config.flightPresentation;
+            const desired=config.flightPresentation.desired(p,f.aggregate.body.getLinearVelocity(),heading,s);
+            const frame=rig.constrain({...desired,fov:camera.fov},p);
+            camera.position.copyFromFloats(frame.position.x,frame.position.y,frame.position.z);
+            target.copyFromFloats(frame.target.x,frame.target.y,frame.target.z);
+            previous=null;
+          }
           if(f&&view.getSnapshot()==='flight'&&!config.overviewFlight){
             const p=f.mesh.position,v=f.aggregate.body.getLinearVelocity();heading=followHeading(heading,v,dt);
             const horizontal=camera.fovMode===Camera.FOVMODE_HORIZONTAL_FIXED;
@@ -221,23 +232,23 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
       }catch(e){if(disposed)return;setError(e instanceof Error?e.message:String(e));phaseTo('error');}
     };
     void boot();return()=>{disposed=true;cleanup();scene?.dispose();engine?.dispose();};
-  },[view,config,aimStep,playPresentation,publicYard]);
+  },[view,config,aimStep,playPresentation,publicYard,frameLanding]);
   const ready=phase==='ready',canAim=ready||phase==='charging',live=phase==='flight',available=!['loading','error'].includes(phase);
   const shownPower=ready||playPresentation==='yard'&&['loading','error'].includes(phase)?(max?1:powerMode==='set'?setup.charge:power):power;
   const feedback=transferFeedback(discovered,floor);
   const receipt=rangeLineReceipt(last);
   const returnOrigin=()=>{if(phaseRef.current!=='ready'||!last||!config.originControl?.returnTo)return;const next=config.originControl.returnTo(setupRef.current,last.setup);setupRef.current=next;setSetup(next);originClock.current?.reset(performance.now());};
   if(playPresentation==='yard')return <main className={yard.shell} data-public-yard={publicYard||undefined} data-camera-mode={viewMode} data-phase={phase}>
-    <section className={yard.stage} aria-label="Exchange Yard scene">
+    <section className={yard.stage} aria-label={config.title+" scene"}>
       <canvas ref={canvas} className={yard.canvas} aria-label={`${config.title}. Drag to aim; Survey to inspect the space.`}/>
       <header className={yard.header}>
         {publicYard?<><Link className={yard.backLink} href="/" prefetch={false}>← Rail Golf</Link><h1>{config.title}</h1></>:<><div><h1>{config.title}</h1><p>{config.subtitle??config.station(setup).label}</p></div><span>BUILD {BUILD_ID}</span></>}
       </header>
       {caption&&<div className={yard.caption} role="status">{caption}</div>}
-      {phase==='loading'&&<div className={yard.message}>Opening Exchange Yard…</div>}
+      {phase==='loading'&&<div className={yard.message}>Opening {config.title}…</div>}
       {phase==='error'&&<div className={yard.message} role="alert">{error}</div>}
     </section>
-    <YardControls discoveries={publicYard&&config.intentions&&config.playground&&
+    <YardControls title={config.title} invitation={yardInvitation} discoveries={publicYard&&config.intentions&&config.playground&&
       <ExchangeDiscoveries layout={config.playground.layout} station={setup.carriageMode??'forecourt'} record={phase==='result'?last:null}/>}
       publicYard={publicYard} onRecall={last?()=>actions.current?.recall():undefined} phase={phase} setup={setup} stations={publicYard?(config.stationChoices??[]).map(s=>({...s,label:s.label.split(' · ')[0]})):config.stationChoices??[]} view={viewMode} powerMode={powerMode} shownPower={shownPower} max={max} notice={recoveryNotice}
       onSetup={update} onStation={id=>actions.current?.selectStation(id)} onView={mode=>actions.current?.selectView(mode)}
@@ -256,7 +267,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,publicYa
       {!publicYard&&config.intentions&&config.playground&&<YardNotebook layout={config.playground.layout} intentions={config.intentions} record={phase==='result'?last:null}/>}
       {publicYard&&shelfWarning&&<p className={yard.shelfWarning} role="alert">{shelfWarning}</p>}
       <details><summary>Kept lines · {kept.length}/{shelfLimit}</summary><p>Restore returns the recorded station, setup and starting world. Fire remains your choice.</p>{!publicYard&&shelfWarning&&<p role="status">{shelfWarning}</p>}{kept.map((entry,index)=><div key={entry.id} className={yard.entry}><strong>Line {index+1} · {entry.record.station.label}</strong><p>{entry.record.elapsed.toFixed(2)} s · {entry.record.reason.replaceAll('-',' ')}</p><div className={yard.actions}><button disabled={!['ready','result'].includes(phase)} onClick={()=>actions.current?.restoreKept(entry.id)}>Restore line {index+1}</button><button onClick={()=>actions.current?.downloadKept(entry.id)}>Download</button><button onClick={()=>actions.current?.removeKept(entry.id)}>Remove line {index+1}</button></div></div>)}</details>
-      <details><summary>About the yard &amp; controls</summary>{publicYard?<p>Play freely from either end of the railway. Rings mark rebounds. The shot ends when the ball hits the street, settles or leaves the yard.</p>:<><p>{config.brief}</p><p>Glowing rings mark qualified physical redirects. They are feedback, with no scoring or collection requirement.</p></>}<p>Arrows or WASD aim · Q/E move along the launch rail · Space fires · R retries · L recalls · V changes view. Timed hold reaches 80% in two seconds and full power in three.</p><p>Drag the scene to aim. The short muzzle line shows direction; it does not predict the landing.</p>{yardVersion}</details>
+      <details><summary>About the yard &amp; controls</summary>{publicYard?<p>{yardInvitation?config.brief:'Play freely from either end of the railway. Rings mark rebounds. The shot ends when the ball hits the street, settles or leaves the yard.'}</p>:<><p>{config.brief}</p><p>Glowing rings mark qualified physical redirects. They are feedback, with no scoring or collection requirement.</p></>}<p>Arrows or WASD aim · Q/E move along the launch rail · Space fires · R retries · L recalls · V changes view. Timed hold reaches 80% in two seconds and full power in three.</p><p>Drag the scene to aim. The short muzzle line shows direction; it does not predict the landing.</p>{yardVersion}</details>
       <details><summary>{publicYard?'Fine aim & reset':'Precision & physical evidence'}</summary><label>Exact yaw <input className={yard.numberInput} aria-label="Exact yaw" type="number" min={RAIL_RULES.minYaw} max={RAIL_RULES.maxYaw} step={.5} disabled={!canAim} value={Number(setup.yaw.toFixed(1))} onChange={e=>update({yaw:Number(e.target.value)})}/></label><label>Exact elevation <input className={yard.numberInput} aria-label="Exact elevation" type="number" min={RAIL_RULES.minElevation} max={RAIL_RULES.maxElevation} step={.5} disabled={!canAim} value={Number(setup.elevation.toFixed(1))} onChange={e=>update({elevation:Number(e.target.value)})}/></label><div className={yard.actions}>{!publicYard&&<button disabled={!['ready','result'].includes(phase)||!last} onClick={()=>actions.current?.recall()}>Recall last line</button>}<button disabled={!available} onClick={()=>actions.current?.reset()}>Reset yard</button></div><label>Projectile <select aria-label="Projectile visual" value={visualMode} onChange={e=>{const mode=e.target.value as 'round'|'ball';visualModeRef.current=mode;setVisualMode(mode);}}><option value="round">Rail round</option><option value="ball">Ball</option></select></label>{!publicYard&&last&&<details><summary>Physical record</summary><pre>{JSON.stringify({setup:last.setup,station:last.station,environment:last.environment,qualified:last.evidence.filter(e=>e.kind==='redirect'),diagnostics:last.evidence.filter(e=>e.kind!=='redirect'),rawContacts:last.contacts},null,2)}</pre></details>}</details>
       <footer><button aria-pressed={soundEnabled} onClick={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}>{soundEnabled?'Sound on':'Sound off'}</button>{publicYard?<a href="/courtyard/free-play">Timber Free Play →</a>:<><a href="/lab/refinement">Other experiments</a><a href="https://a44866f1-rail-golf.charlesmish.workers.dev/lab/places-architecture">Original preview</a><span>Build {BUILD_ID}</span></>}</footer>
     </YardControls>

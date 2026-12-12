@@ -5,7 +5,7 @@ import {RAIL_RULES} from '@/lib/rail-golf-v02';
 import styles from './yard-play.module.css';
 
 export type YardControlProps={
-  publicYard?:boolean; discoveries?:ReactNode; onRecall?:()=>void;
+  title?:string; invitation?:string; publicYard?:boolean; discoveries?:ReactNode; onRecall?:()=>void;
   phase:string; setup:SpatialSetup; stations:{id:string;label:string}[]; view:string;
   powerMode:'hold'|'set'; shownPower:number; max:boolean; notice?:string;
   onSetup:(patch:Partial<SpatialSetup>)=>void; onStation:(id:string)=>void;
@@ -26,10 +26,10 @@ export function YardControls(p:YardControlProps){
     }
   },[p.publicYard,p.phase]);
   const fire=<button {...p.fireProps} className={styles.fire} disabled={!aim}>{p.max?'Fire · 100%':p.powerMode==='set'?(p.phase==='charging'?'Release to fire':`Fire · ${Math.round(p.setup.charge*1000)/10}%`):p.phase==='charging'?(p.publicYard?`Release to fire · ${Math.round(p.shownPower*100)}%`:'Release to fire'):'Hold to charge'}</button>;
-  return <aside ref={consoleRef} className={styles.console} aria-label="Exchange Yard controls">
+  return <aside ref={consoleRef} className={styles.console} aria-label={(p.title??"Exchange Yard")+" controls"}>
     {p.publicYard&&!live&&p.phase!=='result'&&<>
       <p className={styles.invitation}>
-        {p.view==='survey'?'Choose Launch view to aim, or fire from here.':p.powerMode==='hold'&&!p.max?'Drag to aim. Hold the orange button, then release to fire.':p.onRecall?'Drag to aim. Change one thing and try the shot again.':p.setup.carriageMode==='freight'?'Look back through the arches. Try a soft shot from the dock.':'Try the opening shot, then drag to aim under or over the railway.'}
+        {p.view==='survey'?'Choose Launch view to aim, or fire from here.':p.powerMode==='hold'&&!p.max?'Drag to aim. Hold the orange button, then release to fire.':p.onRecall?'Drag to aim. Change one thing and try the shot again.':p.invitation?p.invitation:p.setup.carriageMode==='freight'?'Look back through the arches. Try a soft shot from the dock.':'Try the opening shot, then drag to aim under or over the railway.'}
       </p>
       {fire}
     </>}
