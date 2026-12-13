@@ -1,0 +1,25 @@
+{
+  "origin": "https://1d7b565f-rail-golf.charlesmish.workers.dev",
+  "chromium": "158.0.8127.0",
+  "worlds": {
+    "exchange": {
+      "notes": 12,
+      "leadSeconds": 13.649999999999865,
+      "bytes": 204646,
+      "wavSeconds": 27.45004535147392
+    },
+    "timber": {
+      "notes": 3,
+      "leadSeconds": 6.041666666666757,
+      "bytes": 87712,
+      "wavSeconds": 15.043083900226758
+    },
+    "autumn": {
+      "notes": 12,
+      "leadSeconds": 13.041666666666567,
+      "bytes": 198371,
+      "wavSeconds": 25.711133786848073
+    }
+  },
+  "errors": []
+}

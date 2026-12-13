@@ -2,7 +2,7 @@
 
 ## A first listen
 
-Open [Timber Resonance](/counterline/resonance/timber) and tap the orange button once. The first line starts at Lumber Walk with set power. Listen for the descent. Change **Voice** and use **Compare voices** to replay one impact or the same short passage. **Collect journey** carries the original performance into Journeys. Try **Yard Gate** for a different reply. **Free Play** takes you back to ordinary play.
+Open [Timber Resonance](https://1d7b565f-rail-golf.charlesmish.workers.dev/counterline/resonance/timber) and tap the orange button once. The first line starts at Lumber Walk with set power. Listen for the descent. Change **Voice** and use **Compare voices** to replay one impact or the same short passage. **Collect journey** carries the original performance into Journeys. Try **Yard Gate** for a different reply. **Free Play** takes you back to ordinary play.
 
 ## Sound and contact evidence
 
