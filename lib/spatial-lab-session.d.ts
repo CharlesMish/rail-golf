@@ -1,7 +1,7 @@
 import type {Scene,TransformNode,StandardMaterial,ShadowGenerator,Mesh,PhysicsAggregate,PhysicsBody} from '@babylonjs/core';
 import type {VectorLike} from './rail-golf-v02';
 export type SpatialSetup={railIndex:number;yaw:number;elevation:number;charge:number;carriageMode?:string;originX?:number;tourDirection?:number;tourRunning?:boolean};
-export type SpatialStation={id:string;label:string;x:number;y?:number;z:number;yaw:number};
+export type SpatialStation={id:string;label:string;x:number;y?:number;z:number;yaw:number;railYaw?:number};
 export type SpatialEnvironment=Record<string,string>;
 export type SpatialEvent={kind:string;label?:string;feature?:string;state?:string|SpatialEnvironment;point?:VectorLike;last?:SpatialRecord;[key:string]:unknown};
 export type SpatialRecord={setup:SpatialSetup;station:SpatialStation;environment:SpatialEnvironment;endEnvironment:SpatialEnvironment;reason:string;elapsed:number;evidence:SpatialEvent[];contacts:{body:string;count:number;first:number;last:number;point:VectorLike}[];position:number[]};
