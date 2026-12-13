@@ -38,7 +38,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
   const display=useArcade(canScore);
   const liveDisplay=useRef<LiveDisplay|null>(null);
   const study=Boolean(yardInstrument),hasShelf=!study&&Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
-  const autumn=config.id==='autumn-court';
+  const autumn=config.id==='autumn-court'||config.id==='autumn-court-v3';
   const docked=publicYard&&config.id!=='tile-court';
   const classicRound=useRef(false);
   const [dart,setDart]=useState(false);
