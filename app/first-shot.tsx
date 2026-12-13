@@ -22,7 +22,7 @@ export function FirstShot() {
         <h3>Counterline</h3>
         <p>Turn on your sound and press Fire. Hear the same shot in another voice or collect it for the studio.</p>
         <h3>Two more ways to play</h3>
-        <p>In Autumn Court, change stations to explore the curved roofs. In Exchange Resonance, collect a line and take it to Journey Studio to play with Counterline phrases.</p>
+        <p>In Autumn Court, change stations to explore the curved roofs. Choose a yard under Resonance to hear the architecture. Collect a take, then arrange it with Counterline phrases in Journeys.</p>
         <form method="dialog"><button className={styles.play}>Choose where to play</button></form>
       </div>
     </dialog>

@@ -1,5 +1,8 @@
 "use client";
 import Link from 'next/link';
+import {lazy,Suspense} from 'react';
+import type {TimberStudy as YardStudy} from '@/lib/yard-music';
+import {TIMBER_MUSIC,createTimberObserver} from '@/lib/timber-resonance';
 
 import play from './courtyard/play.module.css';
 import {OPEN_TIMBER_CARDS, OPEN_TIMBER_SCENE, outsideTimberRange} from '@/lib/open-timber';
@@ -363,16 +366,20 @@ function resultCopy(hole: Hole, outcome: Outcome, point: Vector3, tags: Mechanis
   };
 }
 
-export function MannersGame({ courtyard = false, freePlay = false, diverterLab = false, courtyardDiverter = false, lineLab = false, timberReceiver = false, intentLab = false, linecraftLab = false }: { courtyard?: boolean; freePlay?: boolean; diverterLab?: boolean; courtyardDiverter?: boolean; lineLab?:boolean; timberReceiver?:boolean; intentLab?:boolean; linecraftLab?:boolean }) {
+const TimberMusic=lazy(()=>import('./timber-music').then(module=>({default:module.TimberMusic})));
+
+export function MannersGame({ resonance = false, courtyard = false, freePlay = false, diverterLab = false, courtyardDiverter = false, lineLab = false, timberReceiver = false, intentLab = false, linecraftLab = false }: { resonance?: boolean; courtyard?: boolean; freePlay?: boolean; diverterLab?: boolean; courtyardDiverter?: boolean; lineLab?:boolean; timberReceiver?:boolean; intentLab?:boolean; linecraftLab?:boolean }) {
   lineLab = lineLab || timberReceiver || intentLab || linecraftLab;
   const lineRoute = linecraftLab ? "/lab/linecraft" : timberReceiver ? "/lab/timber-receiver" : "/lab/lines";
   courtyardDiverter = courtyardDiverter || lineLab;
-  courtyard = courtyard || courtyardDiverter;
+  courtyard = courtyard || courtyardDiverter || resonance;
   diverterLab = diverterLab || courtyardDiverter;
   const publicYard = courtyard && !diverterLab;
   const dartVisual = useRef(false);
   const [painted, setPainted] = useState(false);
-  freePlay = publicYard && freePlay;
+  freePlay = publicYard && (freePlay || resonance);
+  resonance = resonance && freePlay;
+  const [study,setStudy]=useState<YardStudy|null>(null);
   // Observe the same confirmed departures as Open Line without selecting any
   // lab geometry, launch control, environment, survey journal or progression.
   const recognize = lineLab || freePlay;
@@ -411,7 +418,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
   const holeUnlocked = (index: number) => index >= 0 && index < HOLES.length &&
     (freePlay || lineLab || !courtyard || isCourtyardChallengeUnlocked(index, recordsRef.current));
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const display=useArcade(freePlay);
+  const display=useArcade(freePlay&&!resonance);
   const liveDisplay=useRef<LiveDisplay|null>(null);
   const [liveLineTotal,setLiveLineTotal] = useState(0);
   const [sessionBest,setSessionBest] = useState<Record<string,number>>({});
@@ -565,9 +572,10 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
 
   useEffect(() => {
     mutedRef.current = muted;
+    study?.audio.setEnabled(!muted);
     const master = audioMasterRef.current;
     if (master) master.gain.setTargetAtTime(muted ? 0 : 1, master.context.currentTime, .01);
-  }, [muted]);
+  }, [muted,study]);
 
   useEffect(() => {
     if (phase !== "result") return;
@@ -658,6 +666,8 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
     let engine: Engine | null = null;
     let scene: Scene | null = null;
     let audioContext: AudioContext | null = null;
+    let music:YardStudy|null=null;
+    let timber:ReturnType<typeof createTimberObserver>|undefined;
 
     const initialize = async () => {
       try {
@@ -679,6 +689,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         addressLabRef.current = labMode;
         setAddressLabMode(labMode);
         setBootMessage(publicYard ? "Loading Timber Courtyard" : "Loading Havok once");
+        const musicModule=resonance?await import('@/lib/yard-music'):null;
         const havok = await HavokPhysics();
         if (disposed) {lifecycle('initialization-abandoned',{stage:'after-havok'});return;}
 
@@ -1013,6 +1024,19 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
             tone(196, 392, .32, .045, "triangle");
             tone(294, 588, .4, .03, "triangle", .1);
           }
+        };
+
+        if(musicModule){
+          // One audio clock. Only the launching or audition gesture may unlock it.
+          music=musicModule.createYardStudy('timber',(unlock?:boolean)=>unlock?ensureAudio():audioContext);
+          setStudy(music);
+        }
+        const pitched=()=>!!music&&music.getSnapshot().voice!=='original';
+        const timberImpact=(strength:number)=>{
+          if(pitched()||mutedRef.current||audioContext?.state!=='running')return;
+          tone(180,65,.2,.13*strength,'triangle');
+          tone(390,170,.13,.04*strength,'sine',.018);
+          noise(.11,.055*strength);
         };
 
         const getAimDirection = () => {
@@ -1540,7 +1564,10 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         };
 
         const disposeFlight = () => {
+          music?.stop();
           if (!flight) return;
+          if(!flight.locked)music?.recorder.cancel();
+          timber=undefined;
           flight.aggregate.dispose();
           flight.trail?.dispose();
           for (const mesh of flight.visual.getChildMeshes()) shadows.removeShadowCaster(mesh);
@@ -1633,8 +1660,10 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
           } else if (tag.startsWith("switch-")) {
             tone(420, 660, .12, .065, "triangle");
           } else if (tag === "boost") {
-            tone(140, 720, 0.3, 0.075, "sine");
-            tone(280, 1100, 0.24, 0.035, "triangle", 0.025);
+            if(!pitched()){
+              tone(140, 720, 0.3, 0.075, "sine");
+              tone(280, 1100, 0.24, 0.035, "triangle", 0.025);
+            }
           } else {
             playBreach();
           }
@@ -1882,6 +1911,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
           if (phaseRef.current !== "ready") return;
           if(lineLab)chargeSourceRef.current=labControlRef.current?.source()??'internal/programmatic';
           setRetryNotice("");
+          music?.stop();
           chargeStartedAt = performance.now();
           chargeRef.current = 0;
           setCharge(0);
@@ -2010,6 +2040,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
               // Bank volumes and tread touches alone never qualify. The tracker
               // needs the full contact episode and a clear post-solver departure.
               const node=other.transformNode;
+              timber?.contact(node.name,event);
               const at=event.point ?? bodyMesh.position;
               const feature=event.point ? redirectFeature(node,at) : undefined;
               flight.redirectTracker.contact(feature,node.name,at);
@@ -2042,11 +2073,15 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
           setSurvey(false);
           surveyRef.current = false;
           playLaunch(setup.charge);
-          startFlightTone();
+          if(!pitched())startFlightTone();
           aggregate.body.applyImpulse(
             direction.scale(chargeToSpeed(setup.charge) * RAIL_RULES.projectileMass),
             bodyMesh.position,
           );
+          if(freePlay){
+            timber=createTimberObserver(music?.recorder,timberImpact);
+            music?.recorder.start({...setup,carriageMode:HOLES[activeHoleIndex()].station!.id},aggregate.body.getLinearVelocity());
+          }
           if(lineLab&&labControlRef.current)labControlRef.current.transition('launch',()=>setGamePhase('flight'),chargeSourceRef.current);
           else setGamePhase("flight");
         };
@@ -2437,6 +2472,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
 
         scene.onBeforePhysicsObservable.add(() => {
           if (!flight || flight.locked || phaseRef.current !== "flight") return;
+          timber?.beforeStep(flight.physicsElapsed,flight.aggregate.body.getLinearVelocity());
           if(recognize){flight.runTracker.beginStep();flight.redirectTracker.beginStep(flight.aggregate.body.getLinearVelocity(),flight.physicsElapsed);flight.sawMillTracker.beginStep(flight.aggregate.body.getLinearVelocity(),flight.physicsElapsed);}
           const hole = HOLES[activeHoleIndex()];
           if (hole.wind.x === 0 && hole.wind.z === 0) return;
@@ -2495,6 +2531,12 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
               break;
             }
             if (event.kind === "first-kiss" && freePlay) {
+              if(music){
+                const outgoing=flight.aggregate.body.getLinearVelocity();
+                timber?.sweep(event,outgoing);
+                music.recorder.step(flight.physicsElapsed,current,outgoing);
+                music.recorder.end('first-ground-contact');
+              }
               lockRuling("miss",point,"first-kiss");
               break;
             }
@@ -2509,6 +2551,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
               const velocity = flight.aggregate.body.getLinearVelocity();
               if (velocity.y < 0 && registerMechanism("boost", point)) {
                 if(recognize) appendLineEvidence(flight.ledger,{kind:'pad-activation',surface:'skip-pad',point:{...event.point}});
+                timber?.sweep(event,velocity);
                 const kick = padImpulse(velocity, hole);
                 flight.aggregate.body.applyImpulse(
                   new Vector3(kick.x, kick.y, kick.z),
@@ -2523,7 +2566,9 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
 
           if(recognize&&!flight.locked){const run=flight.runTracker.step(current,flight.aggregate.body.getLinearVelocity(),flight.physicsElapsed,scoreLine(flight.ledger).awards.some(a=>a.tier!=='FINISH'));if(run)appendLineEvidence(flight.ledger,run);}
           captionClaims();
+          if(!flight.locked)music?.recorder.step(flight.physicsElapsed,current,flight.aggregate.body.getLinearVelocity());
           if (!flight.locked && freePlay && !hole.target && outsideTimberRange(hole,current,flight.physicsElapsed)) {
+            music?.recorder.end(flight.physicsElapsed>13?'time-limit':'out-of-bounds');
             lockRuling('oob',current);
           }
           if (!flight.locked && !lineLab && hole.target) {
@@ -2573,12 +2618,13 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         recordsRef.current = saved;
         setRecords(saved);
         const resumeIndex = chooseResumeHole(saved, HOLES);
-        const startIndex = freePlay ? 0 : sharedStart ? Math.max(0,HOLES.findIndex(h=>h.id===sharedStart!.card)) : linecraftLab ? 3 : intentLab ? 3 : timberReceiver ? 3 : resolveSessionStartHoleIndex(addressLabRef.current, resumeIndex);
+        const startIndex = resonance ? OPEN_TIMBER_CARDS.findIndex(card=>card.station?.id===TIMBER_MUSIC.opening.carriageMode) : freePlay ? 0 : sharedStart ? Math.max(0,HOLES.findIndex(h=>h.id===sharedStart!.card)) : linecraftLab ? 3 : intentLab ? 3 : timberReceiver ? 3 : resolveSessionStartHoleIndex(addressLabRef.current, resumeIndex);
         const startHole = HOLES[startIndex];
         const entryBefore=lineLab?readControlState():null;
         createCourse(startHole);
         publishHoleIndex(startIndex);
-        updateSetup(sharedStart?.setup ?? resolveOpeningAddress(startHole, addressLabRef.current));
+        updateSetup(resonance?TIMBER_MUSIC.opening:sharedStart?.setup ?? resolveOpeningAddress(startHole, addressLabRef.current));
+        if(resonance)exactPower(TIMBER_MUSIC.opening.charge);
         if(entryBefore)mountTrace?.append({action:sharedStart?'restore-share':'session-entry',source:sharedStart?'restore/share':'internal/programmatic',before:entryBefore,after:readControlState(),accepted:true,reason:sharedStart?'shared-setup':'saved-progress-resume'});
         if(sharedStart){clearMax();powerModeRef.current="set";setPowerMode("set");selectedPowerRef.current=sharedStart.setup.charge;setSelectedPower(sharedStart.setup.charge);setRecalledPower(sharedStart.setup.charge);}
         impactFocus.set(startHole.target?.x ?? startHole.survey.targetX, 0.5, startHole.target?.z ?? startHole.survey.targetZ);
@@ -2588,6 +2634,9 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         setLastShot(remembered ?? null); makeGhost(remembered);
         if(lineLab){setLineLedger(remembered?.ledger ?? []);setLiveLineTotal(scoreLine(remembered?.ledger ?? []).total);}
 
+        // Resonance opens at the opposite end of the yard. Avoid an initial
+        // camera flight through the treads before the launcher comes into view.
+        let firstResonanceFrame=resonance;
         engine.runRenderLoop(() => {
           if (!scene || disposed) return;
           const now = performance.now();
@@ -2771,7 +2820,8 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
             return true;
           });
 
-          const cameraEase = 1 - Math.pow(0.001, deltaSeconds);
+          const cameraEase = firstResonanceFrame ? 1 : 1 - Math.pow(0.001, deltaSeconds);
+          firstResonanceFrame=false;
           if(lineLab&&flight&&!flight.locked){
             const aspect=engine!.getRenderWidth()/engine!.getRenderHeight(),horizontal=camera.fovMode===Camera.FOVMODE_HORIZONTAL_FIXED;
             const frame=advanceFlightCamera({position:camera.position,target:cameraTarget,fov:camera.fov},flight.bodyMesh.position,previousCameraBall,{position:desiredCameraPosition,target:desiredCameraTarget},deltaSeconds,aspect,horizontal,horizontal?.92:.69);
@@ -2961,6 +3011,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
       intentActionsRef.current=null;
       linecraftActionsRef.current=null;
       worldRef.current = null;
+      music?.dispose();
       audioMasterRef.current = null;
       audioContext?.close().catch(() => undefined);
       scene?.dispose();
@@ -3088,7 +3139,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
   const buildStamp = <small className="build-identity" title={'Build ' + BUILD_ID}>BUILD {BUILD_ID}</small>;
 
   return (
-    <main className={`rail-golf-shell manners-shell${publicYard?' '+play.courtyard:''}${intentLab?' '+intentShellClassName:''}${linecraftLab?' '+linecraftShellClassName:''}`} data-phase={phase} data-yard-legibility={publicYard||undefined} data-free-play={freePlay||undefined} data-replaying={linecraftReplaying||undefined} data-line-lab={lineLab||undefined}
+    <main className={`rail-golf-shell manners-shell${publicYard?' '+play.courtyard:''}${intentLab?' '+intentShellClassName:''}${linecraftLab?' '+linecraftShellClassName:''}`} data-phase={phase} data-yard-legibility={publicYard||undefined} data-free-play={freePlay||undefined} data-resonance={resonance||undefined} data-replaying={linecraftReplaying||undefined} data-line-lab={lineLab||undefined}
       onPointerDownCapture={lineLab?event=>{inputSourceRef.current='pointer';const target=event.target instanceof Element?event.target.closest('button,summary,input,select,a')??event.target:event.target;gestureGateRef.current.down(target,labControlRef.current?.revision()??0,event.pointerId);}:undefined}
       onPointerCancelCapture={lineLab?event=>gestureGateRef.current.cancel(event.pointerId):undefined}
       onClickCapture={lineLab?event=>{
@@ -3120,7 +3171,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
         {publicYard ? <div className="brand-lockup">
           <Link href="/" className={play.home} aria-label="Rail Golf" prefetch={false}>
             <span className="brand-mark" aria-hidden="true">←</span>
-            <div><p className="eyebrow">Timber Courtyard</p><h1>Rail Golf</h1></div>
+            <div><p className="eyebrow">Timber Courtyard</p><h1>{resonance?'Resonance':'Rail Golf'}</h1></div>
           </Link>
         </div> : <div className="brand-lockup">
           <span className="brand-mark" aria-hidden="true">RG</span>
@@ -3130,7 +3181,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
           </div>
         </div>}
         <div className="course-readout" aria-label="Current trick information">
-          {freePlay?<ScoreMode display={display} disabled={!['ready','result'].includes(phase)}/>:<div>
+          {resonance?null:freePlay?<ScoreMode display={display} disabled={!['ready','result'].includes(phase)}/>:<div>
             <span>CARD</span>
             <strong>{hole.number}</strong>
           </div>}
@@ -3149,7 +3200,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
       {linecraftLab&&<LinecraftControls stage={linecraftSession.stage} lessonIndex={linecraftSession.lessonIndex} lessonCount={LINECRAFT_LESSONS.length} clauses={linecraftMatch.labels} clauseReached={linecraftMatch.reached} disabled={!(phase==='ready'||(phase==='result'&&linecraftSession.stage==='explore'))||linecraftShelfOpen} fired={linecraftSession.attemptIds.length>0} onOpen={()=>linecraftActionsRef.current?.open()} onNext={()=>linecraftActionsRef.current?.next()} onRestart={()=>linecraftActionsRef.current?.restart()} replaying={linecraftReplaying} onStopReplay={()=>linecraftActionsRef.current?.stopReplay()}/>}
       {linecraftLab&&!linecraftShelfOpen&&!linecraftReplaying&&<button type="button" className={linecraftResultShelfClassName} onClick={()=>showLinecraftShelf(true)} disabled={!['ready','result'].includes(phase)}>Shelf · {linecraftKept.length}/4</button>}
       {linecraftLab&&linecraftShelfOpen&&<LinecraftShelf entries={linecraftShelfEntries} ghostId={linecraftGhostId} onGhost={id=>linecraftActionsRef.current?.ghost(id)} onRestore={id=>linecraftActionsRef.current?.restore(id)} onReplay={id=>linecraftActionsRef.current?.replay(id)} onRemove={id=>linecraftActionsRef.current?.remove(id)} onShare={id=>{const entry=linecraftKept.find(item=>item.attemptId===id);if(entry)void copyLineLink(entry.line);}} onExport={exportLinecraft} shareLink={shareLink} scoreVisible={linecraftSession.scoreVisible} onScoreVisible={value=>linecraftActionsRef.current?.score(value)} onClose={()=>showLinecraftShelf(false)} disabled={!['ready','result'].includes(phase)} status={[linecraftNotice,shareNotice,`${surveyStatus.count} attempts · ${surveyStatus.pending} pending`,surveyStatus.warning,linecraftShelfRef.current?.warning(),linecraftDecisionsRef.current?.warning()].filter(Boolean).join(' · ')}/>}
-      {!linecraftLab&&!intentLab&&<nav inert={linecraftShelfOpen||linecraftReplaying||(lineLab&&phase==='result')?true:undefined} className="manners-scorecard" data-modes={publicYard?(freePlay?"stations":"challenges"):undefined} aria-label={freePlay ? "Free Play stations" : diverterLab ? "Experimental lab" : courtyard ? "Timber Courtyard challenges" : "Practice Range lessons"}>
+      {!linecraftLab&&!intentLab&&<nav inert={linecraftShelfOpen||linecraftReplaying||(lineLab&&phase==='result')?true:undefined} className="manners-scorecard" style={freePlay&&!resonance?{gridTemplateColumns:'repeat(4,minmax(0,1fr))'}:undefined} data-modes={publicYard?(freePlay?"stations":"challenges"):undefined} aria-label={freePlay ? "Free Play stations" : diverterLab ? "Experimental lab" : courtyard ? "Timber Courtyard challenges" : "Practice Range lessons"}>
         {HOLES.map((item, index) => {
           const itemRecord = records[item.id];
           const unlocked = holeUnlocked(index);
@@ -3180,12 +3231,14 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
             </button>
           );
         })}
-        {publicYard&&<a className={play.mode} href={freePlay?'/courtyard':'/courtyard/free-play'}>
-          {freePlay?'Challenges':'Free Play'}
+        {publicYard&&<a className={play.mode} href={freePlay&&!resonance?'/courtyard':'/courtyard/free-play'}>
+          {freePlay&&!resonance?'Challenges':'Free Play'}
         </a>}
+        {freePlay&&!resonance&&<a className={play.mode} href="/counterline/resonance/timber">Resonance</a>}
       </nav>}
 
-      {freePlay&&<TimberOpen scoring={display.score} phase={phase} station={hole.station!.id} shot={lastShot}
+      {study&&<Suspense fallback={null}><TimberMusic study={study} phase={phase} next={()=>performUI('retry',[])}/></Suspense>}
+      {freePlay&&!resonance&&<TimberOpen scoring={display.score} phase={phase} station={hole.station!.id} shot={lastShot}
         onNext={()=>performUI('retry',[])} onRestore={line=>restoreKept.current?.(line)}/>}
       <aside inert={linecraftShelfOpen||linecraftReplaying||(lineLab&&phase==='result')?true:undefined} className="hole-brief manners-brief">
         <p className="eyebrow">{timberReceiver ? `Timber Receiver · ${hole.station?.label}` : lineLab ? hole.station?.label : diverterLab ? "Experimental mill bay" : courtyard ? hole.station?.label ?? "Timber Courtyard" : "Practice Range"} · {hole.number} / {String(HOLES.length).padStart(2, "0")}</p>
@@ -3299,7 +3352,7 @@ export function MannersGame({ courtyard = false, freePlay = false, diverterLab =
             {history.map(shot => <button type="button" key={shot.projectileId} aria-pressed={lastShot?.projectileId === shot.projectileId} disabled={phase !== 'ready'} onClick={() => performUI('recallAttempt',[shot.projectileId])}>
               #{shot.projectileId} · {hole.mode==='score-only'&&(shot.stationId==='gate'?'Yard Gate · ':shot.stationId==='lumber'?'Lumber Walk · ':'Saw Bay · ')}{shot.environment && ('FLOOR ' + shot.environment.floor + ' → ' + shot.environmentAfter?.floor + ' · ')}rail {shot.railIndex + 1} · {shot.yaw.toFixed(1)}° / {shot.elevation.toFixed(1)}° · {displayPercent(shot.charge)} — {shot.receipt}
             </button>)}
-            {!history.length && <small>{freePlay?'Recent shots last for this visit. Use Keep for lines you want to save.':'Your last three attempts are saved here, including interrupted shots.'}</small>}
+            {!history.length && <small>{resonance?'Recent shots last for this visit. Collect a musical take to save it.':freePlay?'Recent shots last for this visit. Use Keep for lines you want to save.':'Your last three attempts are saved here, including interrupted shots.'}</small>}
             {publicYard && buildStamp}
           </div>
         </details>

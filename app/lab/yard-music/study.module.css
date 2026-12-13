@@ -24,3 +24,14 @@
 .panel {overflow-wrap:anywhere;}
 .panel :where(input,button) {width:100%;}
 .row select {min-width:0;}
+.panel .links {margin-top:6px;}
+.links>div {display:flex;justify-content:space-around;border-top:1px solid #345158;}
+.links>div a {font:600 12px/38px var(--font-sans,Arial,sans-serif);color:#a9cec9;text-decoration:none;}
+.links>div a:hover,.links .studio:hover {text-decoration:underline;}
+.links>div a[aria-current] {color:#ffbc81;border-block-start:2px solid;margin-top:-1px;}
+.panel .voices {display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-block:8px 12px;}
+.panel .voices button {font-size:12px;min-height:42px;padding:3px 5px;line-height:1.2;white-space:normal;}
+.panel .voices button[aria-pressed=true] {border-color:#ffba81;color:#ffcf9a;background:#41342d;}
+.panel .compare {margin-top:8px;}
+.panel .compare summary {color:#f7cc99;}
+.links .sample {display:block;font-size:12px;text-align:center;color:#f3c995;padding:0 0 10px;}

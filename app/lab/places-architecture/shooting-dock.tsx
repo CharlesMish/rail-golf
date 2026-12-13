@@ -48,10 +48,14 @@ export function ShootingDock(p:YardControlProps){
     if(live||charging){
       sheet.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));
     }
-    if(music.current&&(live||result||ready)){
-      music.current.open=live||result||window.matchMedia('(min-width: 950px) and (min-height: 590px)').matches;
-    }
     sheet.scrollTop=0;
+    const panel=music.current;
+    if(!panel||!(live||result||ready))return;
+    const wide=window.matchMedia('(min-width: 950px) and (min-height: 590px)');
+    const resize=()=>{panel.open=live||result||wide.matches;};
+    resize();
+    wide.addEventListener('change',resize);
+    return ()=>wide.removeEventListener('change',resize);
   },[ready,charging,live,result]);
   useEffect(()=>{
     const close=(e:KeyboardEvent|PointerEvent)=>{
@@ -84,7 +88,7 @@ export function ShootingDock(p:YardControlProps){
     </button>
     {ready&&<div className={styles.invite} role={p.notice?'status':undefined}>
       <p>{direction}</p>
-      {!instrument&&p.discoveries&&<a href="/counterline/resonance"><AudioLines/>Play as music</a>}
+      {!instrument&&(p.musicHref||p.discoveries)&&<a href={p.musicHref??"/counterline/resonance"}><AudioLines/>Play as music</a>}
     </div>}
     <div ref={side} className={styles.side} data-music={instrument||undefined}>
       {instrument&&<details ref={music} className={styles.music}>
@@ -97,8 +101,12 @@ export function ShootingDock(p:YardControlProps){
         <summary><BookOpen/>Other places</summary>
         <a href="/courtyard/free-play">Timber Free Play</a>
         {(!p.discoveries||instrument)&&<a href="/exchange-yard">Exchange Yard</a>}
-        {!p.invitation&&<a href="/autumn-court">Autumn Court</a>}
-        {!instrument&&<a href="/counterline/resonance">Exchange Yard · Resonance</a>}
+        {(!p.invitation||instrument)&&<a href="/autumn-court">Autumn Court</a>}
+        {!instrument&&<>
+          <a href="/counterline/resonance">Exchange Resonance</a>
+          <a href="/counterline/resonance/autumn">Autumn Resonance</a>
+          <a href="/counterline/resonance/timber">Timber Resonance</a>
+        </>}
         <a href="/counterline/journeys">Journey Studio</a>
       </details>
     </div>

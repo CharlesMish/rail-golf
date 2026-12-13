@@ -70,12 +70,18 @@ export default function Home() {
           <div><span className={styles.kind}>Third yard · audition</span><h2>Autumn Court</h2></div>
           <span aria-hidden="true">→</span>
         </a>
-        <a href="/counterline/resonance">
+        <div className={styles.resonance}>
           {/* eslint-disable-next-line @next/next/no-img-element -- local in-game capture */}
           <img src="/start/resonance.webp" alt=""/>
-          <div><span className={styles.kind}>Musical yard · audition</span><h2>Exchange Resonance</h2></div>
-          <span aria-hidden="true">→</span>
-        </a>
+          <div>
+            <h2>Resonance</h2>
+            <div className={styles.routes}>
+              <a href="/counterline/resonance" aria-label="Play Exchange Resonance">Exchange</a>
+              <a href="/counterline/resonance/timber" aria-label="Play Timber Resonance">Timber</a>
+              <a href="/counterline/resonance/autumn" aria-label="Play Autumn Resonance">Autumn</a>
+            </div>
+          </div>
+        </div>
       </nav>
     </div>
   </main>;

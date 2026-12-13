@@ -54,7 +54,7 @@ async function landing(){
     }));
     assert.equal(sizes.scrollWidth,width);
     assert.ok(sizes.pictures.length===4&&sizes.pictures.every(w=>w>0));
-    assert.deepEqual(sizes.cards.map(([path])=>path),['/courtyard','/exchange-yard','/counterline','/autumn-court','/counterline/resonance']);
+    assert.deepEqual(sizes.cards.map(([path])=>path),['/courtyard','/exchange-yard','/counterline','/autumn-court','/counterline/resonance','/counterline/resonance/timber','/counterline/resonance/autumn']);
     await shot(p,'home-'+width);
   }
   await button(p,/How to play/).click();

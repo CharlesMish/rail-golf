@@ -1,17 +1,40 @@
 import type {SpatialSetup,SpatialStation} from './spatial-lab-session';
 import type {VectorLike} from './rail-golf-v02';
 import type {ExchangeSolid} from './places-architecture';
-import type {YardTake} from './yard-music';
+import type {YardTake,YardStrike} from './yard-music';
 type V=Readonly<VectorLike>;
-export type YardRecording=YardTake&Readonly<{
-  id:string;build:string;format:'rail-golf-yard-recording';version:1;
+export type YardWorld='exchange'|'timber'|'autumn';
+type Journey=YardTake&Readonly<{
+  id:string;build:string;format:'rail-golf-yard-recording';
   layout:string;pitchMap:string;radius:number;mass:number;gravity:number;hz:120;
   setup:Readonly<SpatialSetup>;
-  geometry:Readonly<{ground:Readonly<ExchangeSolid>;solids:readonly Readonly<ExchangeSolid>[]}>;
   launch:Readonly<{station:Readonly<SpatialStation>;rail:V;aim:V;muzzle:V;velocity:V}>;
   path:readonly Readonly<{t:number;x:number;y:number;z:number}>[];
-  contacts:readonly Readonly<{time:number;piece:string;point:V;normal:V;incoming:V;outgoing:V}>[];
+  contacts:readonly Readonly<{time:number;piece:string;kind?:'sweep';point:V;normal:V;incoming:V;outgoing:V}>[];
 }>;
+export type ExchangeRecording=Journey&Readonly<{
+  version:1;world?:never;
+  geometry:Readonly<{ground:Readonly<ExchangeSolid>;solids:readonly Readonly<ExchangeSolid>[]}>;
+}>;
+export type PlaceRecording=Journey&Readonly<{
+  version:2;world:'autumn'|'timber';geometry:Readonly<Record<string,unknown>>;
+}>;
+export type YardRecording=ExchangeRecording|PlaceRecording;
+export type PlaceRecorder={
+  start(setup:SpatialSetup,velocity:V):void;
+  contact(piece:string,event:{point:V;normal:V;kind?:'sweep'},time:number,incoming:V):void;
+  step(time:number,position:V,outgoing:V):void;
+  end(reason:string):PlaceRecording|null;
+  cancel():void;
+};
+export type PlaceHooks={
+  launch?():void;
+  strike?(strike:YardStrike):void;
+  end?(take:YardTake|null,recording:PlaceRecording|null,excess:boolean):void;
+};
+export function createPlaceRecorder(world:'timber'|'autumn',hooks?:PlaceHooks):PlaceRecorder;
+export function recordingWorld(r:YardRecording):YardWorld;
+export function inspectYardRecording(recording:unknown):YardRecording;
 export const YARD_SHELF_KEY:string;
 export const YARD_LIMITS:Readonly<{entries:8;bytes:1200000;characters:1800000;contacts:1024}>;
 export type YardShelf={
@@ -22,6 +45,8 @@ export type YardShelf={
   importFile(text:string):Promise<YardRecording>;
 };
 export function isVerifiedYardRecording(recording:unknown):recording is YardRecording;
-export function verifyYardRecording(recording:unknown):Promise<YardRecording>;
-export function exampleYardRecording():Promise<YardRecording>;
+export function verifyYardRecording(recording:unknown,havok?:unknown):Promise<YardRecording>;
+export function exampleYardRecording(world?:'exchange',havok?:unknown):Promise<ExchangeRecording>;
+export function exampleYardRecording(world:'autumn'|'timber',havok?:unknown):Promise<PlaceRecording>;
+export function exampleYardRecording(world:YardWorld,havok?:unknown):Promise<YardRecording>;
 export function createYardShelf():YardShelf;

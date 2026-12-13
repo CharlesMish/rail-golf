@@ -38,8 +38,10 @@
   .transport {padding:10px;gap:3px}
 }
 .marks {display:block;width:calc(100% - 16px);height:18px;margin:0 8px -6px;overflow:visible}
-.film .lead header span {min-width:0;text-overflow:ellipsis;overflow:hidden}
-.lead header span::first-letter {text-transform:uppercase}
+.notes {display:flex;min-width:0}
+.notes span:first-child {min-width:0;text-overflow:ellipsis;overflow:hidden}
+.notes span:first-child::first-letter {text-transform:uppercase}
+.film .notes span:last-child {white-space:pre}
 .lead header strong {flex-shrink:0}
 @container (max-width:355px){
   .lead header {padding:8px 8px 0;font-size:12px}
