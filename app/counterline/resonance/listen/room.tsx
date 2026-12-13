@@ -1,4 +1,5 @@
 'use client';
+import Link from "next/link";
 import {useEffect,useRef,useState} from 'react';
 import {comparisonExcerpt,createYardAudio,YARD_VOICES,type Excerpt} from '@/lib/yard-music-audio';
 import css from './room.module.css';
@@ -33,7 +34,7 @@ export function ListeningRoom({strikes}:{strikes:Strike[]}){
   const notes=shown.map(s=>strikes.find(o=>o.hz===s.hz)?.note).join('  ');
   return <main className={css.room}>
     <div className={css.page}>
-      <nav><a href="/">← Rail Golf</a><a href="/counterline/resonance">Play Exchange</a><a href="/counterline/journeys">Journeys →</a></nav>
+      <nav><Link prefetch={false} href="/">← Rail Golf</Link><a href="/counterline/resonance">Play Exchange</a><a href="/counterline/journeys">Journeys →</a></nav>
       <header><span>Counterline · Exchange Yard</span><h1>One line, four voices</h1>
         <p>Choose a passage, then tap a voice. Each plays the same recorded impacts at the same speed and pitch. Switch whenever you like.</p>
       </header>
