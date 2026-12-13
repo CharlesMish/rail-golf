@@ -5,7 +5,7 @@ import {RAIL_RULES} from '@/lib/rail-golf-v02';
 import styles from './yard-play.module.css';
 
 export type YardControlProps={
-  title?:string; invitation?:string; sound?:boolean; onSound?:()=>void; publicYard?:boolean; discoveries?:ReactNode; instrument?:ReactNode; onRecall?:()=>void;
+  title?:string; musicHref?:string; invitation?:string; sound?:boolean; onSound?:()=>void; publicYard?:boolean; discoveries?:ReactNode; instrument?:ReactNode; onRecall?:()=>void;
   phase:string; setup:SpatialSetup; stations:{id:string;label:string}[]; view:string;
   powerMode:'hold'|'set'; shownPower:number; max:boolean; notice?:string;
   onSetup:(patch:Partial<SpatialSetup>)=>void; onStation:(id:string)=>void;

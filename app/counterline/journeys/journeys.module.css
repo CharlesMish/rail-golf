@@ -20,14 +20,16 @@
   color:var(--warm);font-size:.77rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0
 }
 .frame h1{font:500 clamp(44px,5vw,70px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:.08em 0 0}
-.frame .shoot{color:var(--tide);font-weight:600}
-.frame :is(.shelf,.mix,.transport) :is(button,select){
+.frame .shoot{color:var(--tide);font-weight:600;display:flex;column-gap:22px;flex-wrap:wrap}
+.shoot p{flex-basis:100%}
+.frame .shoot a{padding-block:7px}
+.frame :is(.shelf,.mix,.transport) :is(button,select,input:not([type="range"])){
   cursor:pointer;box-sizing:border-box;
   border-radius:7px;border:1px solid var(--line);background:var(--well);color:var(--ink);
   min-height:42px;padding:7px 11px;
   font:500 .91rem/1.35 system-ui,sans-serif;letter-spacing:normal;text-transform:none
 }
-.frame :is(.shelf,.mix,.transport) :is(button,select):hover:enabled{border-color:var(--tide)}
+.frame :is(.shelf,.mix,.transport) :is(button,select,input:not([type="range"])):hover:enabled{border-color:var(--tide)}
 .frame .transport button.play{background:var(--tide);border-color:var(--tide);color:#0d252b;font-weight:750;padding-inline:22px}
 .frame .transport button.play:hover:enabled{background:#b4f3e9}
 .frame :is(button,select,input):disabled{opacity:.64;cursor:default}
@@ -36,7 +38,18 @@
   border-block:1px solid var(--line);padding:14px 0;align-items:end;
 }
 .shelf label{display:grid;gap:5px;min-width:0;flex:1 1 320px;color:var(--muted)}
-.frame select{width:100%;min-width:0;text-overflow:ellipsis}
+.shelf label.search{flex:0 1 220px}
+.frame :is(select,input[type="search"],.save input){width:100%;min-width:0;text-overflow:ellipsis}
+.frame :is(.shelf,.save) input:not([type="range"]){background:#091e25;cursor:text}
+.frame :is(.shelf,.save) input::placeholder{color:#97b4b7}
+.meter{display:flex;justify-content:space-between;flex-basis:100%;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:.8rem}
+.meter span:first-child{font-variant-numeric:tabular-nums}
+.mix .notice{color:var(--tide)}
+.save{min-width:0;margin:0;grid-column:1/-1;padding:0;border:0}
+.save legend{padding:0;margin-bottom:7px;color:var(--warm);font-weight:650;font-size:.92rem}
+.save div{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0}
+.frame .save button{flex:1 1 auto;padding-inline:9px;font-size:.86rem}
+.frame .save button:first-child{background:#164449;color:#a6f1e8;border-color:#39817e}
 .performance{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(346px,30%);gap:clamp(24px,3vw,44px);margin-top:24px;
 }
@@ -51,6 +64,8 @@
 .part+.part{padding-top:8px}
 .part legend{padding:0 0 4px;color:var(--tide)}
 .part:first-child legend{color:var(--warm)}
+.mix .original{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:6px;font-size:.83rem}
+.frame .mix .original button{min-height:34px;padding:4px 8px;font-size:.83rem;color:var(--tide)}
 .notes{margin-top:9px;color:var(--warm);font:500 .88em/1.65 ui-monospace,monospace;word-spacing:.15em}
 .pair{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin:8px 0}
 .offset{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:.9rem}
@@ -67,8 +82,14 @@
   .frame > header{margin:12px 0}
   .mix{grid-template-columns:1fr}
   .shelf{gap:8px}
-  .shelf label{flex-basis:100%}
-  .frame .shelf button{font-size:.82rem;padding:6px 8px;flex:1 0 auto}
+  .shelf label,.shelf label.search{flex-basis:100%}
+  .frame :is(.shelf,.mix) :is(input,select){font-size:1rem}
+  .frame .shoot{gap:0 20px;font-size:.92rem}
+  .frame .shoot p{font-size:.7rem}
+  .shoot span{display:none}
+  .frame > header{gap:14px 24px}
+  .meter{font-size:.77rem}
+  .frame .shelf button{font-size:.82rem;padding:6px 8px;flex:1 0 45%}
   .frame .transport button{flex:1;white-space:nowrap}
   .transport span{margin-left:0;flex-basis:100%}
   .status{margin:6px 0 16px}

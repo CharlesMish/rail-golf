@@ -14,10 +14,18 @@ type FilmProps={
   playing:boolean;
 };
 
+function contactName(piece:string){
+  // Serial numbers distinguish repeated Timber components in the ledger.
+  // They are rendering IDs, unlike Autumn's numbered stone landings.
+  const label=piece.startsWith('courtyard-')?piece.slice(10).replace(/-\d+$/,''):piece;
+  return label.replace(/-+/g,' ').replace(/^(step|bank) ([a-c])\b/,s=>s.slice(0,-1)+s.slice(-1).toUpperCase());
+}
+
 function Print({source,name,offset,connect,index}:{
   source:JourneySource;name:string;offset:number;index:number;connect:(screen:Screen)=>()=>void;
 }){
   const image=useRef<HTMLCanvasElement>(null),counter=useRef<HTMLSpanElement>(null);
+  const surface=useRef<HTMLSpanElement>(null);
   const entry=useRef(offset);
   useEffect(()=>{entry.current=offset;},[offset]);
   const notes='strikes' in source?source.strikes.length:source.performance?.impacts.length;
@@ -36,8 +44,12 @@ function Print({source,name,offset,connect,index}:{
       last=time;
       const count=view.draw(time,entry.current);
       const hit='strikes' in source?source.strikes[count-1]:null;
-      const caption=hit?hit.piece.replace(/-+/g,' ')+' · '+hit.note+' · ':'';
-      const value=caption+count+' / '+notes;
+      const caption=hit?contactName(hit.piece):'';
+      const value=(hit?' · '+hit.note+' · ':'')+count+' / '+notes;
+      if(surface.current&&surface.current.textContent!==caption){
+        surface.current.textContent=caption;
+        surface.current.title=caption;
+      }
       if(label.textContent!==value)label.textContent=value;
     };
     const resize=()=>{view.resize();draw(last);};
@@ -51,7 +63,9 @@ function Print({source,name,offset,connect,index}:{
   return <section className={index?css.reply:css.lead}>
     <header>
       <strong title={name}>{name}</strong>
-      <span aria-label="Recorded notes" ref={counter}/>
+      <span aria-label="Recorded notes" className={css.notes}>
+        <span ref={surface}/><span ref={counter}/>
+      </span>
     </header>
     <canvas aria-label={name+' recorded path'} ref={image}/>
     {index>0&&<div className={css.cue}>+{offset.toFixed(1)} s</div>}
@@ -59,6 +73,7 @@ function Print({source,name,offset,connect,index}:{
 }
 
 export default function JourneyFilm({take,companions,clock,playing}:FilmProps){
+  const name=take.version===1?'Exchange Yard':take.world==='timber'?'Timber Courtyard':'Autumn Court';
   const screens=useRef(new Set<Screen>());
   const connect=useCallback((screen:Screen)=>{
     const group=screens.current;
@@ -94,7 +109,7 @@ export default function JourneyFilm({take,companions,clock,playing}:FilmProps){
   },[playing,clock,duration,take,companions]);
 
   return <div className={css.film}>
-    <Print source={take} name="Exchange Yard" offset={0} connect={connect} index={0}/>
+    <Print source={take} name={name} offset={0} connect={connect} index={0}/>
     {companions.length>0&&<div className={css.strip}>
       {companions.map(({phrase,offset},i)=>
         <Print key={i} source={phrase.line} name={phrase.name.split(' · opening capture')[0]} offset={offset} connect={connect} index={i+1}/>

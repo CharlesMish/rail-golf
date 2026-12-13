@@ -38,7 +38,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
   const display=useArcade(canScore);
   const liveDisplay=useRef<LiveDisplay|null>(null);
   const study=Boolean(yardInstrument),hasShelf=!study&&Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
-  const autumn=config.id==='autumn-court';
+  const autumn=['autumn-court','autumn-court-v3','autumn-music-v1'].includes(config.id);
   const docked=publicYard&&config.id!=='tile-court';
   const classicRound=useRef(false);
   const [dart,setDart]=useState(false);
@@ -285,6 +285,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
       {phase==='error'&&<div className={yard.message} role="alert">{error}</div>}
     </section>
     <Controls title={config.title} invitation={yardInvitation} sound={soundEnabled} onSound={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}
+      musicHref={config.id==='autumn-court-v3'?'/counterline/resonance/autumn':undefined}
       instrument={yardInstrument} discoveries={!study&&publicYard&&config.intentions&&config.playground&&
       <ExchangeDiscoveries score={score} layout={config.playground.layout} station={setup.carriageMode??'forecourt'} record={phase==='result'?last:null}/>}
       publicYard={publicYard} onRecall={last?()=>actions.current?.recall():undefined} phase={phase} setup={setup} stations={publicYard?(config.stationChoices??[]).map(s=>({...s,label:s.label.split(' · ')[0]})):config.stationChoices??[]} view={viewMode} powerMode={powerMode} shownPower={shownPower} max={max} notice={recoveryNotice}

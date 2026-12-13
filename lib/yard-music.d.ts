@@ -2,13 +2,21 @@ import type {SpatialConfig,SpatialSetup} from './spatial-lab-session';
 import type {YardCompanion} from './yard-music-audio';
 export type YardStrike=Readonly<{piece:string;time:number;point:{x:number;y:number;z:number};normalSpeed:number;note:string;midi:number;hz:number}>;
 export type YardTake=Readonly<{elapsed:number;strikes:readonly YardStrike[];setup:SpatialSetup;reason:string}>;
-export type YardMusicState={strikes:readonly YardStrike[];capture:YardTake|null;recording:import('./yard-recording').YardRecording|null;voice:string;live:boolean;playing:boolean;notice:string;enabled:boolean;skipped:number};
-export type YardStudy={
-  config:SpatialConfig;
+export type YardMusicState={strikes:readonly YardStrike[];capture:YardTake|null;recording:import('./yard-recording').YardRecording|null;voice:string;captureVoice:string;live:boolean;playing:boolean;notice:string;enabled:boolean;skipped:number};
+type StudyControls={
+  readonly audio:import('./playgrounds-audio').PlaygroundAudio&{stop():void};
+  dispose():void;
+  compare(id:string,excerpt:'opening'|'cluster'|'whole'):void;
   getSnapshot():YardMusicState;
   subscribe(callback:()=>void):()=>void;
   select(voice:string):void;
   play(companion:YardCompanion|null,delay:number):void;
   stop():void;
 };
-export function createYardStudy():YardStudy;
+export type TimberStudy=StudyControls&{readonly config:null;readonly recorder:import('./yard-recording').PlaceRecorder};
+export type SpatialStudy=StudyControls&{readonly config:SpatialConfig;readonly recorder:null};
+export type YardStudy=TimberStudy|SpatialStudy;
+type AudioClock=(unlock?:boolean)=>AudioContext|null|undefined;
+export function createYardStudy(world:'timber',context?:AudioClock):TimberStudy;
+export function createYardStudy(world?:'exchange'|'autumn',context?:AudioClock):SpatialStudy;
+export function createYardStudy(world:import('./yard-recording').YardWorld,context?:AudioClock):YardStudy;

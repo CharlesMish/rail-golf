@@ -1,0 +1,149 @@
+{
+  "chromium": "158.0.8127.0",
+  "sampleRate": 44100,
+  "channels": 1,
+  "build": "fd3a4424cb",
+  "excerpts": {
+    "opening": {
+      "notes": [
+        [
+          "G3",
+          0,
+          12.3516845703125
+        ]
+      ],
+      "voices": {
+        "Concert Marimba": {
+          "duration": 15.712114258337081,
+          "sources": 13,
+          "peak": 0.05666714906692505,
+          "early": {
+            "rms": 0.029808854463832395,
+            "differenceFromConcertRms": 0
+          },
+          "late": {
+            "rms": 0.023330386111236463,
+            "differenceFromConcertRms": 0
+          }
+        },
+        "Hard Rosewood": {
+          "duration": 13.231520987690576,
+          "sources": 13,
+          "peak": 0.07762382924556732,
+          "early": {
+            "rms": 0.03519036890734969,
+            "differenceFromConcertRms": 0.009412021484812344
+          },
+          "late": {
+            "rms": 0.021999247806284077,
+            "differenceFromConcertRms": 0.0038666808954787263
+          }
+        },
+        "Muted Bronze": {
+          "duration": 4.354291563963886,
+          "sources": 13,
+          "peak": 0.04975661635398865,
+          "early": {
+            "rms": 0.022488738685059018,
+            "differenceFromConcertRms": 0.019279714905722965
+          },
+          "late": {
+            "rms": 0.002588995674461115,
+            "differenceFromConcertRms": 0.023826889298322024
+          }
+        },
+        "Damped Marimba": {
+          "duration": 4.113389202763724,
+          "sources": 13,
+          "peak": 0.05568769574165344,
+          "early": {
+            "rms": 0.02980885496920316,
+            "differenceFromConcertRms": 3.7079610412585216e-8
+          },
+          "late": {
+            "rms": 0.006414306057076443,
+            "differenceFromConcertRms": 0.017602921936184124
+          }
+        }
+      }
+    },
+    "cluster": {
+      "notes": [
+        [
+          "E5",
+          0,
+          10.424483565044508
+        ],
+        [
+          "C4",
+          0.9666666666667147,
+          9.69362635303814
+        ],
+        [
+          "A4",
+          1.8666666666667595,
+          11.771022408315098
+        ],
+        [
+          "D4",
+          2.6666666666667993,
+          5.874330124457763
+        ]
+      ],
+      "voices": {
+        "Concert Marimba": {
+          "duration": 16.471964732485645,
+          "sources": 38,
+          "peak": 0.061778999865055084,
+          "early": {
+            "rms": 0.020953304527064256,
+            "differenceFromConcertRms": 0
+          },
+          "late": {
+            "rms": 0.015477017911277289,
+            "differenceFromConcertRms": 0
+          }
+        },
+        "Hard Rosewood": {
+          "duration": 14.409179106881162,
+          "sources": 39,
+          "peak": 0.06943628191947937,
+          "early": {
+            "rms": 0.022271566682256515,
+            "differenceFromConcertRms": 0.0042759101101518815
+          },
+          "late": {
+            "rms": 0.013686859582798461,
+            "differenceFromConcertRms": 0.0021665525712887945
+          }
+        },
+        "Muted Bronze": {
+          "duration": 6.540353847490739,
+          "sources": 46,
+          "peak": 0.03746051713824272,
+          "early": {
+            "rms": 0.015020508922950196,
+            "differenceFromConcertRms": 0.007655853147079131
+          },
+          "late": {
+            "rms": 0.0012308420435468454,
+            "differenceFromConcertRms": 0.015527953167970855
+          }
+        },
+        "Damped Marimba": {
+          "duration": 6.489747169461148,
+          "sources": 38,
+          "peak": 0.04120189696550369,
+          "early": {
+            "rms": 0.020953303639925244,
+            "differenceFromConcertRms": 3.7079610412585216e-8
+          },
+          "late": {
+            "rms": 0.0036477545033268013,
+            "differenceFromConcertRms": 0.012276212671669076
+          }
+        }
+      }
+    }
+  }
+}

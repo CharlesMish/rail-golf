@@ -1,13 +1,13 @@
 'use client';
 import SpatialLab from '../lab/spatial-lab';
-import {AUTUMN_COURT} from '@/lib/autumn-court';
+import {AUTUMN_V3} from '@/lib/autumn-v3';
 import styles from '../lab/tile-court/court.module.css';
 
 export default function AutumnCourt(){
   return <div className={styles.study}>
-    <SpatialLab config={AUTUMN_COURT} playPresentation="yard" publicYard frameLanding
-      yardInvitation="Thread the gate or choose Inner crossing for a clear shot at the tower."
-      yardVersion={<p>Third world audition · The garden ends at the outer walls and the edge of the approach. The woods and water beyond are scenery. The original court keeps its own lines.</p>}
+    <SpatialLab config={AUTUMN_V3} playPresentation="yard" publicYard frameLanding
+      yardInvitation="Thread the gate or choose Inner crossing to sweep from tower to gallery."
+      yardVersion={<p>The woods and water beyond the garden are scenery. <a href="/autumn-court/original">Open the earlier court and its saved lines →</a></p>}
     />
   </div>;
 }

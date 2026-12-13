@@ -108,7 +108,8 @@ try{
     await btn('Remove').waitFor();
   }
   {
-    const record=JSON.parse(file);
+    const portable=JSON.parse(file);
+    const record=portable.take??portable;
     report.capture={bytes:file.length,notes:record.strikes.length,centres:record.path.length,contacts:record.contacts.length};
     console.log('collected',report.capture);
     assert.equal(report.capture.notes,12);assert.equal(report.capture.centres,1639);
@@ -129,7 +130,9 @@ try{
     await label('Journey file').setInputFiles({name:'journey.json',mimeType:'application/json',buffer:file});
     await btn('Remove').waitFor();
     assert.equal(await label('Journey').inputValue(),record.id);
-    assert.deepEqual(JSON.parse(await saved('Download journey')),record);
+    const downloaded=JSON.parse(await saved('Download journey'));
+    assert.deepEqual(downloaded.take??downloaded,record);
+    if(portable.voice)assert.equal(downloaded.voice,portable.voice);
   }
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify(report));
