@@ -97,3 +97,9 @@
   .offset input{height:44px}
 }
 .screen{scroll-margin-block-start:16px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.frame .pick button,.frame .transport button:nth-child(2){color:var(--tide);border-color:#447778}
+@media(max-width:420px){
+  .transport{gap:6px}
+  .frame .transport button,.frame .transport button.play{font-size:.84rem;padding-inline:7px}
+}

@@ -143,3 +143,34 @@
 @media (max-width:700px), (orientation:landscape) and (max-height:520px) {
   .courtyard .home {gap:5px;padding-right:6px;}
 }
+
+/* Keep the two power modes in sight even with Shot tools closed. */
+.power select,.music{
+  min-height:40px;border:1px solid #528486;background:#0b2329;color:#a1f0e4;
+  font:600 13px/1.25 var(--font-sans),sans-serif;padding:6px 9px;cursor:pointer;
+}
+.music{
+  display:inline-flex;align-items:center;vertical-align:middle;margin:5px 0 0 6px;
+  text-decoration:none;pointer-events:auto;color:#efdcff;background:#141827ef;border-color:#887b9d;border-radius:4px;
+}
+.power select:focus-visible,.music:focus-visible{outline:2px solid var(--cyan)}
+.courtyard .adjust{
+  min-width:96px;flex:1;display:flex;align-items:center;gap:6px;
+  font:600 12px/1 var(--font-mono),monospace;color:#ffc088;font-variant-numeric:tabular-nums;
+}
+.adjust input{flex:1;min-width:0;width:0;min-height:36px;accent-color:#ff9d60;cursor:pointer;margin:0}
+.courtyard .mode{text-align:center}
+@media(max-width:700px),(max-height:520px){
+  .power select{font-size:12px;padding-inline:5px;max-width:104px}
+  .courtyard .adjust{order:5;flex-basis:100%;min-height:28px}
+  .adjust input{min-height:28px}
+  .courtyard :global(.primary-options .max-power){padding-inline:5px;font-size:10px}
+  .courtyard :global(.primary-options kbd){display:none}
+  .courtyard :global(.primary-options .mobile-utility-panel label){padding-inline:5px;gap:3px}
+  .music{font-size:12px;padding-inline:7px;margin-left:4px}
+}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
+.actions .music,.courtyard .actions :global(.manners-survey){margin:0;min-height:38px}
+@media(max-width:700px),(max-height:520px){
+  .actions .music,.courtyard .actions :global(.manners-survey){padding-inline:7px;font-size:11px}
+}

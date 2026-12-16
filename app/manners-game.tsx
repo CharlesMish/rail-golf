@@ -5,6 +5,7 @@ import type {TimberStudy as YardStudy} from '@/lib/yard-music';
 import {TIMBER_MUSIC,createTimberObserver} from '@/lib/timber-resonance';
 
 import play from './courtyard/play.module.css';
+import {YardPower} from './yard-power';
 import {OPEN_TIMBER_CARDS, OPEN_TIMBER_SCENE, outsideTimberRange} from '@/lib/open-timber';
 import {createLineArt,showLineArt} from '@/lib/line-art';
 import {ScoreMode,LiveScore,useArcade,type LiveDisplay} from './open-lines/arcade';
@@ -3136,6 +3137,21 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
         </Label>
       </div>
   );
+  const powerControls=<>
+    <label className={publicYard?play.power:undefined}>
+      {!publicYard&&"Power control "}
+      <YardPower mode={powerMode} disabled={phase!=='ready'} change={mode=>{
+        clearMax();powerModeRef.current=mode;setPowerMode(mode);
+      }}/>
+    </label>
+    {powerMode==='set'&&<label className={publicYard?play.adjust:undefined}>
+      {!publicYard&&'Power '}{displayPercent(selectedPower)}
+      <input type="range" min="0" max="100" step="0.5" aria-label="Set launch power" value={selectedPower*100}
+        disabled={phase!=='ready'} onChange={event=>{
+          clearMax();const value=Number(event.target.value)/100;selectedPowerRef.current=value;setSelectedPower(value);
+        }}/>
+    </label>}
+  </>;
   const buildStamp = <small className="build-identity" title={'Build ' + BUILD_ID}>BUILD {BUILD_ID}</small>;
 
   return (
@@ -3200,7 +3216,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
       {linecraftLab&&<LinecraftControls stage={linecraftSession.stage} lessonIndex={linecraftSession.lessonIndex} lessonCount={LINECRAFT_LESSONS.length} clauses={linecraftMatch.labels} clauseReached={linecraftMatch.reached} disabled={!(phase==='ready'||(phase==='result'&&linecraftSession.stage==='explore'))||linecraftShelfOpen} fired={linecraftSession.attemptIds.length>0} onOpen={()=>linecraftActionsRef.current?.open()} onNext={()=>linecraftActionsRef.current?.next()} onRestart={()=>linecraftActionsRef.current?.restart()} replaying={linecraftReplaying} onStopReplay={()=>linecraftActionsRef.current?.stopReplay()}/>}
       {linecraftLab&&!linecraftShelfOpen&&!linecraftReplaying&&<button type="button" className={linecraftResultShelfClassName} onClick={()=>showLinecraftShelf(true)} disabled={!['ready','result'].includes(phase)}>Shelf · {linecraftKept.length}/4</button>}
       {linecraftLab&&linecraftShelfOpen&&<LinecraftShelf entries={linecraftShelfEntries} ghostId={linecraftGhostId} onGhost={id=>linecraftActionsRef.current?.ghost(id)} onRestore={id=>linecraftActionsRef.current?.restore(id)} onReplay={id=>linecraftActionsRef.current?.replay(id)} onRemove={id=>linecraftActionsRef.current?.remove(id)} onShare={id=>{const entry=linecraftKept.find(item=>item.attemptId===id);if(entry)void copyLineLink(entry.line);}} onExport={exportLinecraft} shareLink={shareLink} scoreVisible={linecraftSession.scoreVisible} onScoreVisible={value=>linecraftActionsRef.current?.score(value)} onClose={()=>showLinecraftShelf(false)} disabled={!['ready','result'].includes(phase)} status={[linecraftNotice,shareNotice,`${surveyStatus.count} attempts · ${surveyStatus.pending} pending`,surveyStatus.warning,linecraftShelfRef.current?.warning(),linecraftDecisionsRef.current?.warning()].filter(Boolean).join(' · ')}/>}
-      {!linecraftLab&&!intentLab&&<nav inert={linecraftShelfOpen||linecraftReplaying||(lineLab&&phase==='result')?true:undefined} className="manners-scorecard" style={freePlay&&!resonance?{gridTemplateColumns:'repeat(4,minmax(0,1fr))'}:undefined} data-modes={publicYard?(freePlay?"stations":"challenges"):undefined} aria-label={freePlay ? "Free Play stations" : diverterLab ? "Experimental lab" : courtyard ? "Timber Courtyard challenges" : "Practice Range lessons"}>
+      {!linecraftLab&&!intentLab&&<nav inert={linecraftShelfOpen||linecraftReplaying||(lineLab&&phase==='result')?true:undefined} className="manners-scorecard" data-modes={publicYard?(freePlay?"stations":"challenges"):undefined} aria-label={freePlay ? "Free Play stations" : diverterLab ? "Experimental lab" : courtyard ? "Timber Courtyard challenges" : "Practice Range lessons"}>
         {HOLES.map((item, index) => {
           const itemRecord = records[item.id];
           const unlocked = holeUnlocked(index);
@@ -3234,7 +3250,6 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
         {publicYard&&<a className={play.mode} href={freePlay&&!resonance?'/courtyard':'/courtyard/free-play'}>
           {freePlay&&!resonance?'Challenges':'Free Play'}
         </a>}
-        {freePlay&&!resonance&&<a className={play.mode} href="/counterline/resonance/timber">Resonance</a>}
       </nav>}
 
       {study&&<Suspense fallback={null}><TimberMusic study={study} phase={phase} next={()=>performUI('retry',[])}/></Suspense>}
@@ -3245,6 +3260,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
         <strong ref={visibleCardRef} data-active-card={lineLab?hole.id:undefined} data-active-station={lineLab?hole.station?.id:undefined}>{linecraftLab?'':intentLab?'Intent Lab · '+intentCondition.toUpperCase():hole.name}</strong>
         <span>{linecraftLab?'':intentLab?(intentCondition==='sentence'?'Follow the sentence. No seat or score required.':intentCondition==='keep'?'Make a line. Keep it if you want to return to it.':'Open Line scoring · frozen NON-CANONICAL control.'):lineLab?(hole.target?`Explore a line. Land on ${hole.target.label}, or discover another claim. Scores are provisional.`:hole.instruction):hole.instruction}</span>
         {lineLab && !linecraftLab && intentScored && !hole.target && <strong className="line-session-best">SESSION BEST LINE · {sessionBest[hole.id]??0}</strong>}
+        <div className={publicYard?play.actions:undefined} style={publicYard?undefined:{display:"contents"}}>
         <Button
           type="button"
           variant="outline"
@@ -3256,7 +3272,9 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
           <Map /> {survey ? (publicYard ? "Back to aim" : "Address view") : linecraftLab || publicYard ? "Survey yard" : "Survey hole"}
         </Button>
 
-        {canAim && !freePlay && <a className="courtyard-link" href={courtyard ? "/practice" : "/courtyard"}>{courtyard ? "← Practice range" : "Explore the timber yard →"}</a>}
+        {canAim && publicYard && !resonance && <a className={play.music} href="/counterline/resonance/timber">♫ Play as music</a>}
+        </div>
+        {canAim && !publicYard && !freePlay && <a className="courtyard-link" href={courtyard ? "/practice" : "/courtyard"}>{courtyard ? "← Practice range" : "Explore the timber yard →"}</a>}
         {canAim && !courtyard && !diverterLab && <><a className="courtyard-link" href="/lab/diverter">Diverter Floor lab →</a><a className="courtyard-link" href="/lab/courtyard-diverter">Mill Diverter lab →</a><a className="courtyard-link" href="/lab/lines">Line receipt lab →</a></>}
       </aside>
 
@@ -3300,6 +3318,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
 
       <section className="aim-console manners-console" data-tools-open={toolsOpen||undefined} data-linecraft-stage={linecraftLab?linecraftSession.stage:undefined} data-fired={linecraftLab&&linecraftSession.attemptIds.length>0||undefined} inert={linecraftShelfOpen||linecraftReplaying||(lineLab&&['flight','theatre','result'].includes(phase))?true:undefined} aria-label="Rail shot controls">
         <div className="primary-options">
+          {publicYard&&powerControls}
           <button type="button" className="max-power" aria-pressed={maxPower} disabled={phase!=='ready'&&phase!=='result'} onClick={()=>performUI('toggleMax',[])} title="Toggle maximum power (X)">MAX · 100% <kbd>X</kbd></button>
           {freePlay && lastShot && phase==='ready' &&
             <button type="button" className="max-power" aria-label="Recall last line" title="Restore aim and exact power (L)" onClick={()=>performUI('restoreLine',[])}>Recall · {displayPercent(lastShot.charge)}</button>}
@@ -3326,12 +3345,8 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
               <option value="round">Rail round</option>
               <option value="dart">Classic dart · sphere contact</option>
             </select></label>}
-            <label>Power control <select value={powerMode} disabled={phase !== 'ready'} onChange={event => {
-              clearMax(); const mode = event.target.value as 'hold' | 'set'; powerModeRef.current = mode; setPowerMode(mode);
-            }}><option value="hold">Timed hold</option><option value="set">Set power</option></select></label>
-            {powerMode === 'set' && <label>Power {displayPercent(selectedPower)}<input type="range" min="0" max="100" step="0.5" aria-label="Set launch power" value={selectedPower * 100} disabled={phase !== 'ready'} onChange={event => {
-              clearMax(); const value = Number(event.target.value) / 100; selectedPowerRef.current = value; setSelectedPower(value);
-            }} /></label>}
+            {!publicYard&&powerControls}
+            {publicYard&&!freePlay&&<a className="courtyard-link" href="/practice">Classic practice range</a>}
             <label><input type="checkbox" checked={compare} disabled={phase !== 'ready'} onChange={event => {
               compareRef.current = event.target.checked; setCompare(event.target.checked); performUI('compareAttempts',[]);
             }} /> Compare three trails · selected amber, others cyan (Previous Line on)</label>
@@ -3455,9 +3470,9 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
 
         <p className="control-hint">
           <span className="desktop-control-hint">
-            {publicYard ? (maxPower ? "Drag to aim · tap orange or press Space for full power" : powerMode === "hold" ? "Drag to aim · hold orange or Space to charge · release to fire" : "Drag to aim · tap orange or press Space to fire at the selected power") : "Drag the course to aim · hold only the orange control for power · the short muzzle spine is direction, never a landing prediction"}
+            {publicYard ? (maxPower ? "Drag to aim · tap orange or press Space for full power" : powerMode === "hold" ? "Drag to aim · hold orange or Space to charge · release to fire" : "Tap orange or Space to fire · choose Timed hold to wind up") : "Drag the course to aim · hold only the orange control for power · the short muzzle spine is direction, never a landing prediction"}
           </span>
-          <span className="mobile-control-hint">Drag to aim · {maxPower ? "tap orange for MAX" : powerMode === "hold" ? (publicYard ? "hold orange, release to fire" : "hold orange to charge") : "release orange to fire"}</span>
+          <span className="mobile-control-hint">Drag to aim · {maxPower ? "tap orange for MAX" : powerMode === "hold" ? (publicYard ? "hold orange, release to fire" : "hold orange to charge") : publicYard?"Timed hold to wind up":"release orange to fire"}</span>
         </p>
       </section>
 

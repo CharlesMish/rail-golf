@@ -1,7 +1,8 @@
 import type {ChamberPhrase} from './chamber-model';
 import type {YardRecording} from './yard-recording';
 
-export type JourneySlot={phrase:ChamberPhrase|null;voice:string;offset:number;lower:boolean};
+import type {ReplySettings,YardReply} from './journey-audio';
+export type JourneySlot=YardReply|(ReplySettings&{phrase:ChamberPhrase|null;yard?:never});
 export type JourneyMix={take:YardRecording;voice:string;captureVoice?:string;slots:readonly JourneySlot[]};
 export type JourneyEntry=Readonly<{
   id:string;title:string;voice:string|null;take:YardRecording;mix:JourneyMix|null;saved:boolean;legacy:boolean;

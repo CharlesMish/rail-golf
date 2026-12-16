@@ -285,6 +285,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
       {phase==='error'&&<div className={yard.message} role="alert">{error}</div>}
     </section>
     <Controls title={config.title} invitation={yardInvitation} sound={soundEnabled} onSound={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}
+      yardHref={config.id==='autumn-music-v1'?'/autumn-court':'/exchange-yard'}
       musicHref={config.id==='autumn-court-v3'?'/counterline/resonance/autumn':undefined}
       instrument={yardInstrument} discoveries={!study&&publicYard&&config.intentions&&config.playground&&
       <ExchangeDiscoveries score={score} layout={config.playground.layout} station={setup.carriageMode??'forecourt'} record={phase==='result'?last:null}/>}
