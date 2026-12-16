@@ -1,7 +1,8 @@
 'use client';
 
 import {useCallback,useEffect,useRef} from 'react';
-import type {ChamberPhrase} from '@/lib/chamber-model';
+import type {JourneyReply} from '@/lib/journey-audio';
+import {filmParts,heardNote} from './film-parts';
 import type {YardRecording} from '@/lib/yard-recording';
 import {createJourneyView,type JourneySource} from '@/lib/journey-film-view';
 import css from './journey-film.module.css';
@@ -9,7 +10,7 @@ import css from './journey-film.module.css';
 type Screen={draw:(seconds:number)=>void};
 type FilmProps={
   take:YardRecording;
-  companions:readonly {phrase:Pick<ChamberPhrase,'line'|'name'>;offset:number}[];
+  companions:readonly JourneyReply[];
   clock:()=>number|null;
   playing:boolean;
 };
@@ -21,7 +22,8 @@ function contactName(piece:string){
   return label.replace(/-+/g,' ').replace(/^(step|bank) ([a-c])\b/,s=>s.slice(0,-1)+s.slice(-1).toUpperCase());
 }
 
-function Print({source,name,offset,connect,index}:{
+function Print({source,name,offset,connect,index,lower=false}:{
+  lower?:boolean;
   source:JourneySource;name:string;offset:number;index:number;connect:(screen:Screen)=>()=>void;
 }){
   const image=useRef<HTMLCanvasElement>(null),counter=useRef<HTMLSpanElement>(null);
@@ -45,7 +47,7 @@ function Print({source,name,offset,connect,index}:{
       const count=view.draw(time,entry.current);
       const hit='strikes' in source?source.strikes[count-1]:null;
       const caption=hit?contactName(hit.piece):'';
-      const value=(hit?' · '+hit.note+' · ':'')+count+' / '+notes;
+      const value=(hit?' · '+heardNote(hit.note,lower)+' · ':'')+count+' / '+notes;
       if(surface.current&&surface.current.textContent!==caption){
         surface.current.textContent=caption;
         surface.current.title=caption;
@@ -58,7 +60,7 @@ function Print({source,name,offset,connect,index}:{
     const observer=new ResizeObserver(resize);
     observer.observe(canvas);
     return ()=>{observer.disconnect();disconnect();};
-  },[source,connect,notes]);
+  },[source,connect,notes,lower]);
 
   return <section className={index?css.reply:css.lead}>
     <header>
@@ -73,7 +75,7 @@ function Print({source,name,offset,connect,index}:{
 }
 
 export default function JourneyFilm({take,companions,clock,playing}:FilmProps){
-  const name=take.version===1?'Exchange Yard':take.world==='timber'?'Timber Courtyard':'Autumn Court';
+  const [lead,...replies]=filmParts({take,companions});
   const screens=useRef(new Set<Screen>());
   const connect=useCallback((screen:Screen)=>{
     const group=screens.current;
@@ -81,10 +83,9 @@ export default function JourneyFilm({take,companions,clock,playing}:FilmProps){
     return ()=>{group.delete(screen);};
   },[]);
   const time=useRef<HTMLSpanElement>(null),head=useRef<HTMLInputElement>(null);
-  const duration=Math.max(take.elapsed,...companions.map(p=>p.offset+Number(p.phrase.line.terminal.elapsed)));
+  const duration=Math.max(lead.end,...replies.map(p=>p.end));
   const needle=useRef<SVGLineElement>(null);
-  const rows=[take.strikes.map(s=>s.time),...companions.map(p=>
-    p.phrase.line.performance?.impacts.map(s=>p.offset+s.time)??[])];
+  const rows=[lead.times,...replies.map(p=>p.times)];
   useEffect(()=>{
     const range=head.current!,label=time.current!;
     let last=NaN;
@@ -109,10 +110,10 @@ export default function JourneyFilm({take,companions,clock,playing}:FilmProps){
   },[playing,clock,duration,take,companions]);
 
   return <div className={css.film}>
-    <Print source={take} name={name} offset={0} connect={connect} index={0}/>
+    <Print source={take} name={lead.name} offset={0} connect={connect} index={0}/>
     {companions.length>0&&<div className={css.strip}>
-      {companions.map(({phrase,offset},i)=>
-        <Print key={i} source={phrase.line} name={phrase.name.split(' · opening capture')[0]} offset={offset} connect={connect} index={i+1}/>
+      {replies.map(({source,name,station,offset,lower},i)=>
+        <Print key={i} source={source} lower={lower} name={[name,station].filter(Boolean).join(' · ')} offset={offset} connect={connect} index={i+1}/>
       )}
     </div>}
     <label className={css.transport}>

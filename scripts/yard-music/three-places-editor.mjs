@@ -86,6 +86,12 @@ try{
       assert.equal(await field(p,'Journey').inputValue(),take.id);
       assert.equal(await field(p,'Lead voice').inputValue(),recordedVoice);
       assert.deepEqual(JSON.parse(await file(p,'Download journey')),wrapped);
+      // Personal takes now open solo. Add the same second phrase explicitly
+      // to keep exercising the historical three-panel arrangement.
+      assert.equal(await field(p,'Reply 1 phrase').inputValue(),'');
+      assert.equal(await field(p,'Reply 2 phrase').inputValue(),'');
+      const bow=field(p,'Reply 2 phrase').locator('optgroup[label="Bow and answer"] option').first();
+      await field(p,'Reply 2 phrase').selectOption(await bow.getAttribute('value'));
     }
     await field(p,'Arrangement name').fill('Three places · '+world);
     await field(p,'Lead voice').selectOption('heartwood-rosewood-dry-v1');

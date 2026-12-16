@@ -196,3 +196,28 @@ test('a ninth journey leaves all eight existing entries intact',()=>{
     assert.equal(shelf.entries().length,8);
   }finally{h.dispose();}
 });
+
+test('Timber tolerates a single adjacent aim double only with identical measured physics',async()=>{
+  const take=await exampleYardRecording('timber',havok);
+  const adjacent=structuredClone(take);
+  function next(n){
+    const a=new Float64Array([n]);
+    new BigUint64Array(a.buffer)[0]++;
+    return a[0];
+  }
+  adjacent.launch.aim.z=next(take.launch.aim.z);
+  assert.deepEqual(await verifyYardRecording(adjacent,havok),adjacent);
+  for(const mutate of [
+    r=>r.launch.aim.z=next(r.launch.aim.z),
+    r=>r.launch.aim.y=next(r.launch.aim.y),
+    r=>r.launch.velocity.z=next(r.launch.velocity.z),
+    r=>r.path[1].z=next(r.path[1].z),
+    r=>r.launch.muzzle.z=next(r.launch.muzzle.z)
+  ]){
+    const r=structuredClone(adjacent);mutate(r);
+    await assert.rejects(verifyYardRecording(r,havok));
+  }
+  const exchange=clone();
+  exchange.launch.aim.z=next(exchange.launch.aim.z);
+  await assert.rejects(verifyYardRecording(exchange,havok));
+});

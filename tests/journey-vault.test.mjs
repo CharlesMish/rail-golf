@@ -328,3 +328,55 @@ test('the entry ceiling never drops the oldest saved performance',async()=>{
   await assert.rejects(filled.collect(take,voice),/full/);
   assert.ok((await snapshot(env))===full);
 });
+
+test('three measured flights round-trip, stay separate from v1, and reject a forged nested take',async()=>{
+  const env=host(),v=await vault(env);
+  const timber=await exampleYardRecording('timber',havok);
+  const autumn=await exampleYardRecording('autumn',havok);
+  const answer=(yard,offset)=>({yard,phrase:null,title:'Answer',voice,offset,lower:false,captureVoice:first.voice});
+  const trio={take:timber,voice,slots:[answer(autumn,1.4),answer(timber,6)]};
+  const score=source=>journeyPlan({...source,companions:source.slots});
+  await v.collect(timber,voice);
+  const before=await snapshot(env);
+  const plan=score(trio);
+  assert.equal(plan.attacks,2*timber.strikes.length+autumn.strikes.length);
+  assert.equal(plan.instances[1].end,autumn.elapsed+1.4);
+  assert.equal(plan.events.find(e=>e.partId==='reply-1').impact.time,timber.strikes[0].time+6);
+  assert.equal(plan.duration,Math.max(plan.physicalDuration,...plan.events.map(e=>e.impact.time+e.lifetime)));
+  const stale=await vault(env);
+  const entry=await v.save('Courts',trio);
+  assert.equal(await snapshot(env),before);
+  assert.ok(v.bytes()>Buffer.byteLength(before));
+  assert.equal((await stale.save('Lost race',trio)).saved,false);
+  assert.match(stale.warning(),/another tab/);
+  const text=v.file(entry.id);
+  assert.equal(JSON.parse(text).version,2);
+  const reopened=await vault(env);
+  const again=await reopened.open(entry.id);
+  assert.deepEqual(again.mix,copy(trio));
+  assert.ok(again.mix.slots.every(s=>isVerifiedYardRecording(s.yard)));
+  const fresh=await vault(host());
+  const imported=await fresh.importFile(text);
+  assert.equal(fresh.file(imported.id),text);
+  assert.equal(score(imported.mix).sourceNodes,plan.sourceNodes);
+  assert.throws(()=>score(copy(trio)),/Verify/);
+  assert.throws(()=>score({...trio,slots:[answer(take,1),answer(autumn,10)]}),/ringing/);
+  for(const change of [
+    x=>x.version=1,
+    x=>x.slots[1].yard.path[10].x+=.001,
+    x=>x.slots[0].yard.contacts[0].incoming.z++,
+    x=>x.slots[0].yard.geometry.sha256='fake',
+    x=>x.slots[0].phrase=first.phrase,
+    x=>x.slots[0].captureVoice='invented',
+    x=>x.slots[1].voice='original-v1',
+    x=>x.slots[0].offset=-1
+  ]){
+    const bad=JSON.parse(text);change(bad);
+    await assert.rejects(fresh.importFile(JSON.stringify(bad)));
+    assert.equal(fresh.entries().length,1);
+  }
+  const mixed={...trio,slots:[first,answer(timber,3)]};
+  assert.deepEqual((await fresh.importFile(arrangementFile('Mixed',mixed))).mix,copy(mixed));
+  await reopened.remove(timber.id);
+  assert.deepEqual((await (await vault(env)).open(entry.id)).mix,copy(trio));
+});

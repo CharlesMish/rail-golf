@@ -242,3 +242,6 @@
   .shell[data-phase=ready] .side:not(:has(details[open])){max-height:calc(100dvh - 235px)}
   .shell[data-phase=ready] .side:has(details[open]){left:var(--edge);right:auto;max-height:calc(100dvh - 66px);width:min(300px,44vw)}
 }
+.invite a{min-height:40px;color:#f2e5ff;background:#211832f5;border-color:#9e8cbd;}
+.invite a:hover,.invite a:focus-visible{background:#423151;color:white}
+.commit select[aria-label="Power control"]{color:var(--ice);border-color:#528486;background:#0b2329}

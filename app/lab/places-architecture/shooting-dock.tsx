@@ -5,6 +5,7 @@ import {AudioLines,BookOpen,ChevronDown,ChevronUp,ChevronLeft,ChevronRight,Map,R
 import {RAIL_RULES} from '@/lib/rail-golf-v02';
 import type {YardControlProps} from './yard-controls';
 import styles from './shooting-dock.module.css';
+import {YardPower} from '../../yard-power';
 
 // Canvas and all input authority stay in SpatialLab. These controls send
 // the same setup patches as the prior sidebar, including the half-degree step.
@@ -88,6 +89,7 @@ export function ShootingDock(p:YardControlProps){
     </button>
     {ready&&<div className={styles.invite} role={p.notice?'status':undefined}>
       <p>{direction}</p>
+      {instrument&&<a href={p.yardHref}>← Back to yard</a>}
       {!instrument&&(p.musicHref||p.discoveries)&&<a href={p.musicHref??"/counterline/resonance"}><AudioLines/>Play as music</a>}
     </div>}
     <div ref={side} className={styles.side} data-music={instrument||undefined}>
@@ -139,9 +141,7 @@ export function ShootingDock(p:YardControlProps){
             </div>
           </fieldset>
           <div className={styles.commit}>
-            <select aria-label="Power control" value={p.powerMode} disabled={!ready} onChange={e=>p.onPowerMode(e.target.value as 'hold'|'set')}>
-              <option value="set">Set power</option><option value="hold">Timed hold</option>
-            </select>
+            <YardPower mode={p.powerMode} disabled={!ready} change={p.onPowerMode}/>
             <button disabled={!ready} aria-pressed={p.max} onClick={p.onMax}>MAX <kbd>X</kbd></button>
             <button {...p.fireProps} className={styles.fire} disabled={!ready&&!charging}>
               {charging?'Release to fire':p.max?'Fire · 100%':timed?'Hold to charge':'Fire · '+Math.round(1000*p.setup.charge)/10+'%'}

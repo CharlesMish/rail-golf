@@ -5,7 +5,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {exampleYardRecording,recordingWorld,type YardRecording} from '@/lib/yard-recording';
 import {arrangementFile,journeyFile,openJourneyVault,VAULT_LIMITS,type JourneyEntry,type JourneyMix,type JourneySlot,type JourneyVault} from '@/lib/journey-vault';
 import {YARD_VOICES} from '@/lib/yard-music-audio';
-import {journeyPlan,renderJourney,journeyPlayer,type JourneyInput} from '@/lib/journey-audio';
+import {journeyPlan,renderJourney,journeyPlayer,type JourneyInput,type JourneyReply} from '@/lib/journey-audio';
 import {chamberBufferToWav} from '@/lib/chamber-audio';
 import {loadCollection} from '@/lib/phrase-collection';
 import {validateAcoustic} from '@/lib/acoustic-foundry';
@@ -33,7 +33,7 @@ const entryLabel=(entry:JourneyEntry)=>[
 function matches(entry:JourneyEntry,words:string[]){
   const text=[entryLabel(entry),entry.take.launch.station.label,YARD_VOICES[entry.mix?.captureVoice??''],
     entry.mix?'arrangement':'journey',YARD_VOICES[entry.voice??''],
-    ...entry.mix?.slots.map(s=>s.phrase&&[nameOf(s.phrase),YARD_VOICES[s.voice]].join(' '))??[],
+    ...entry.mix?.slots.map(s=>s.yard?[s.title,description(s.yard),YARD_VOICES[s.voice],...s.yard.strikes.map(n=>n.note)].join(' '):s.phrase&&[nameOf(s.phrase),YARD_VOICES[s.voice]].join(' '))??[],
     ...entry.take.strikes.map(s=>s.note),...entry.take.strikes.map(s=>s.piece)
   ].join(' ').toLowerCase();
   return words.every(word=>text.includes(word));
@@ -75,33 +75,56 @@ async function loadPhrases(signal:AbortSignal):Promise<Available>{
   }catch{return {local,samples:[],warning:warning+' Bow and answer is unavailable. Your own replies still work.'};}
 }
 
-function Answer({number,slot,groups,disabled,range,change}:{
+type PickReply=(index:number,source:File|string)=>void;
+function Answer({number,slot,groups,disabled,range,change,entries,choose,embedded}:{
+  entries:readonly JourneyEntry[];choose:PickReply;embedded:readonly JourneySlot[];
   number:number;slot:JourneySlot;groups:{label:string;items:Choice[]}[];disabled:boolean;range:number;change:(slot:JourneySlot)=>void;
 }){
   const label='Reply '+number;
+  const upload=useRef<HTMLInputElement>(null);
   const source=slot.phrase;
+  const saved=entries.filter(e=>!e.mix);
+  const changeYard=(s:JourneySlot)=>{
+    if(s.yard)change({...s,offset:slot.offset});
+  };
   const options=groups.flatMap(g=>g.items);
   // Resolve by object reference, never by the recording ID alone. A portable
   // arrangement may carry a reply unrelated to a local phrase of the same ID.
-  const selected=options.find(item=>item.phrase===source)?.key??'';
+  const selected=slot.yard?'current':options.find(item=>item.phrase===source)?.key??'';
   return <fieldset disabled={disabled} className={css.part}>
     <legend>{label}</legend>
+    <input ref={upload} hidden type="file" aria-label={label+' journey file'} accept=".json,application/json" onChange={e=>{
+      const file=e.target.files?.[0];e.target.value='';if(file)choose(number-1,file);
+    }}/>
+    <div className={css.pick}>
     <select aria-label={label+' phrase'} value={selected} onChange={e=>{
+      const key=e.target.value;
+      if(key.startsWith('yard/'))return choose(number-1,key.slice(5));
+      if(key.startsWith('embedded/'))return changeYard(embedded[Number(key.slice(9))]);
       const phrase=options.find(item=>item.key===e.target.value)?.phrase??null;
-      change({...slot,phrase,voice:phrase&&!hasDynamics(phrase)?'original-v1':slot.voice});
+      change({offset:slot.offset,lower:slot.lower,phrase,voice:phrase&&!hasDynamics(phrase)?'original-v1':slot.voice});
     }}>
       <option value="">Silent</option>
+      {slot.yard&&<option value="current">{[slot.title,description(slot.yard)].filter(Boolean).join(' · ')}</option>}
+      {embedded.some(s=>s.yard)&&<optgroup label="Journeys in this arrangement">
+        {embedded.map((s,i)=>s.yard&&<option key={i} value={'embedded/'+i}>{[s.title,description(s.yard)].filter(Boolean).join(' · ')}</option>)}
+      </optgroup>}
+      {saved.length>0&&<optgroup label="Your journeys">
+        {saved.map(e=><option key={e.id} value={'yard/'+e.id}>{entryLabel(e)}</option>)}
+      </optgroup>}
       {groups.map(group=>group.items.length>0&&<optgroup key={group.label} label={group.label}>
         {group.items.map(({key,phrase})=><option key={key} value={key}>
           {nameOf(phrase)} · {phrase.line.performance?.impacts.length} notes
         </option>)}
       </optgroup>)}
     </select>
-    {source&&<>
+    <button type="button" aria-label={'Import journey into '+label} onClick={()=>upload.current?.click()}>Import</button>
+    </div>
+    {(source||slot.yard)&&<>
       <div className={css.pair}>
         <select value={slot.voice} aria-label={label+' voice'} onChange={e=>change({...slot,voice:e.target.value})}>
-          <option value="original-v1">Recorded voice</option>
-          {voices.map(([id,label])=><option key={id} value={id} disabled={!hasDynamics(source)}>{label}</option>)}
+          {source&&<option value="original-v1">Recorded voice</option>}
+          {voices.map(([id,label])=><option key={id} value={id} disabled={!!source&&!hasDynamics(source)}>{label}</option>)}
         </select>
         <select value={slot.lower?'low':'same'} aria-label={label+' register'} onChange={e=>change({...slot,lower:e.target.value==='low'})}>
           <option value="same">As played</option>
@@ -118,7 +141,7 @@ function Answer({number,slot,groups,disabled,range,change}:{
 }
 
 function asInput({take,voice,slots}:JourneyMix):JourneyInput{
-  return {take,voice,companions:slots.flatMap(slot=>slot.phrase?[{...slot,phrase:slot.phrase}]:[])};
+  return {take,voice,companions:slots.filter((s):s is JourneyReply=>!!s.phrase||!!s.yard)};
 }
 
 function startingMix(take:YardRecording,voice:string,library:Available):JourneyMix{
@@ -131,7 +154,8 @@ function startingMix(take:YardRecording,voice:string,library:Available):JourneyM
   catch{return {take,voice,slots:slots.map(s=>({...s,phrase:null}))};}
 }
 
-function Performance({draft,library,pending,edit,save,setLocked,feedback}:{
+function Performance({draft,library,pending,edit,save,setLocked,feedback,entries,chooseReply}:{
+  entries:readonly JourneyEntry[];chooseReply:PickReply;
   draft:Draft;library:Available;pending:boolean;edit:(patch:Partial<Pick<Draft,'name'|'mix'>>)=>void;
   save:(portable:boolean)=>void;setLocked:(busy:boolean)=>void;feedback:string;
 }){
@@ -142,7 +166,7 @@ function Performance({draft,library,pending,edit,save,setLocked,feedback}:{
   const screen=useRef<HTMLElement|null>(null);
   const player=useRef<ReturnType<typeof journeyPlayer>|null>(null);
   const request=useRef<AbortController|null>(null);
-  const busy=['opening','playing','rendering','exporting'].includes(status);
+  const busy=['opening','playing','rendering','exporting','filming'].includes(status);
   const clock=useCallback(()=>player.current?.elapsed()??null,[]);
   const mix=useMemo(()=>asInput(draft.mix),[draft.mix]);
   const summary=useMemo(()=>{
@@ -171,12 +195,13 @@ function Performance({draft,library,pending,edit,save,setLocked,feedback}:{
     setLocked(false);setStatus('idle');setNotice(message);
   }
   const exported=useRef<{mix:JourneyInput;buffer:AudioBuffer}|null>(null);
-  async function play(wav=false){
+  async function play(kind:'listen'|'wav'|'film'='listen'){
+    const listen=kind==='listen';
     if(!summary.plan||request.current)return;
     const next=request.current=new AbortController();
-    setLocked(true);setStatus(wav?'exporting':'opening');setNotice('');
+    setLocked(true);setStatus(listen?'opening':kind==='film'?'filming':'exporting');setNotice(kind==='film'?'Preparing sound and Film…':'');
     try{
-      if(!wav){
+      if(listen){
         screen.current?.scrollIntoView({block:'start'});
         const audio=player.current=journeyPlayer(({status,detail})=>{
           if(request.current!==next)return;
@@ -188,13 +213,23 @@ function Performance({draft,library,pending,edit,save,setLocked,feedback}:{
         if(!ok)throw Error('Sound could not start. Check audio access and try again.');
       }
       if(exported.current?.mix!==mix){
-        if(!wav)setStatus('rendering');
+        if(listen)setStatus('rendering');
         const {buffer}=await renderJourney(mix,{signal:next.signal});
         if(next.signal.aborted)return;
         exported.current={mix,buffer};
       }
       const buffer=exported.current.buffer;
-      if(wav){
+      if(kind==='film'){
+        const {exportFilm}=await import('./export-film');
+        if(next.signal.aborted)return;
+        const {blob,ext}=await exportFilm(mix,buffer,draft.name,next.signal,percent=>{
+          if(!next.signal.aborted)setNotice('Making Film · '+percent+'% · Keep this tab open.');
+        });
+        if(next.signal.aborted)return;
+        const file=draft.name.trim().replace(/[^a-zA-Z0-9_-]+/g,'-')||'journey';
+        download(file+'.'+ext,blob);
+        stop('Film prepared · 720p '+ext.toUpperCase()+' with stereo sound.');
+      }else if(kind==='wav'){
         const bytes=chamberBufferToWav(buffer);
         download('journey.wav',new Blob([new Uint8Array(bytes)],{type:'audio/wav'}));
         stop('Stereo WAV prepared with full tails.');
@@ -210,10 +245,11 @@ function Performance({draft,library,pending,edit,save,setLocked,feedback}:{
         <button type="button" className={css.play} onClick={()=>busy?stop():void play()} disabled={pending||(!busy&&!summary.plan)}>
           {busy?status==='playing'?'Stop':'Cancel':'Play journey'}
         </button>
-        <button type="button" disabled={pending||!summary.plan||busy} onClick={()=>void play(true)}>Export WAV</button>
+        <button type="button" disabled={pending||!summary.plan||busy} onClick={()=>void play('film')}>Export Film</button>
+        <button type="button" disabled={pending||!summary.plan||busy} onClick={()=>void play('wav')}>Export WAV</button>
         {summary.plan&&<span>{summary.plan.attacks} notes · {summary.plan.duration.toFixed(1)} s with tails</span>}
       </div>
-      <p className={css.status} role="status">{summary.error||(busy?status==='playing'?'Playing · sound and Film share one clock.':'Rendering the full performance…':notice||'The yard leads. Move each reply to find a different conversation.')}</p>
+      <p className={css.status} role="status">{summary.error||(busy?status==='filming'?notice:status==='playing'?'Playing · sound and Film share one clock.':'Rendering the full performance…':notice||'Choose a journey or a Counterline phrase for each reply. Export Film saves video with sound.')}</p>
       <JourneyFilm take={take} companions={mix.companions} clock={clock} playing={status==='playing'}/>
     </section>
     <section className={css.mix} aria-label="Arrangement">
@@ -229,7 +265,7 @@ function Performance({draft,library,pending,edit,save,setLocked,feedback}:{
         </p>}
         <div className={css.notes}>{take.strikes.map(s=>s.note).join('  ')}</div>
       </fieldset>
-      {slots.map((slot,i)=><Answer key={i} slot={slot} groups={groups} number={i+1} disabled={pending||busy}
+      {slots.map((slot,i)=><Answer key={i} slot={slot} groups={groups} number={i+1} entries={entries} choose={(i,f)=>{setNotice('');chooseReply(i,f);}} embedded={draft.embedded} disabled={pending||busy}
         range={Math.min(60,Math.max(10,Math.ceil(take.elapsed)+2,Math.ceil(slot.offset)))}
         change={s=>{
           setNotice('');
@@ -298,7 +334,7 @@ export default function Journeys(){
       const id=entry?.id??example!.id;
       const voice=voices.find(([v])=>v===requested)?.[0]??voices.find(([v])=>v===entry?.voice)?.[0]??lead;
       const mix=entry?.mix??{
-        ...startingMix(take,voice,phrases),
+        ...startingMix(take,voice,entry?{...phrases,samples:[]}:phrases),
         ...(entry?.voice?{captureVoice:entry.voice}:{})
       };
       const name=entry?.title||example?.label||[place(take),station(take)].join(' · ');
@@ -343,6 +379,28 @@ export default function Journeys(){
     if(blocked||!vault||!library)return;
     if(draft?.dirty&&!window.confirm('Leave your unsaved arrangement and open another?'))return;
     void open(source,vault,library);
+  }
+  async function chooseReply(index:number,source:string|File){
+    if(blocked||!vault||!draft)return;
+    setPending(true);setError('');setMessage('');
+    try{
+      let entry:JourneyEntry;
+      if(typeof source==='string')entry=await vault.open(source);
+      else{
+        if(source.size>VAULT_LIMITS.file)throw Error('Choose a journey up to 4 MB.');
+        const text=await source.text();
+        if(JSON.parse(text)?.format==='rail-golf-journey-arrangement')
+          throw Error('Open a full arrangement with Import file above. Here, choose a single journey.');
+        entry=await vault.importFile(text);
+      }
+      const voice=voices.find(([id])=>id===entry.voice)?.[0]??lead;
+      const slot:JourneySlot={yard:entry.take,phrase:null,voice,offset:draft.mix.slots[index].offset,lower:false,
+        title:entry.title,...(entry.voice?{captureVoice:entry.voice}:{})};
+      const slots=draft.mix.slots.map((old,i)=>i===index?slot:old);
+      setDraft({...draft,dirty:true,mix:{...draft.mix,slots}});
+      setMessage('Reply '+(index+1)+' · '+description(entry.take)+(entry.saved?'':' · Temporary. Download your arrangement.'));
+    }catch(e){setError(errorText(e));}
+    finally{setPending(false);}
   }
   async function save(portable:boolean){
     if(blocked||!draft||!vault)return;
@@ -411,7 +469,7 @@ export default function Journeys(){
         <Link href="/" prefetch={false} onNavigate={event=>{
           if(warnOnLeave&&!window.confirm('Leave Journeys? Temporary items and unsaved changes will be lost.'))event.preventDefault();
         }}>← Rail Golf</Link>
-        <a href="/counterline">Discover</a><a href="/counterline/studio">Studio</a>
+        <a href="/counterline">Discover</a><a href="/counterline/studio#phrase-library">Import phrases</a><a href="/counterline/studio">Studio</a>
       </nav>
       <header>
         <div><p>Counterline · Performance Film</p><h1>Journeys</h1></div>
@@ -450,7 +508,7 @@ export default function Journeys(){
         </>}
         <div className={css.meter}>
           <span>{used} / {VAULT_LIMITS.entries} saved{temporary?' · '+entries.filter(e=>!e.saved).length+' temporary':''} · {(size/1e6).toFixed(2)} / {VAULT_LIMITS.bytes/1e6} MB</span>
-          <span>Journey files hold the lead alone. Import a journey or a full arrangement.</span>
+          <span>Import file opens a lead or an arrangement. Use Import beside a reply to keep your lead.</span>
         </div>
       </section>
       {warning&&<p role="alert" className={css.warning}>{warning}</p>}
@@ -460,7 +518,7 @@ export default function Journeys(){
         }}>Download unverified recording</button>
       </section>}
       {pending&&<p className={css.pending} role="status">Checking the recorded flight…</p>}
-      {draft&&library&&<Performance key={draft.id} draft={draft} library={library} pending={pending} feedback={error||message}
+      {draft&&library&&<Performance key={draft.id} draft={draft} entries={entries} chooseReply={chooseReply} library={library} pending={pending} feedback={error||message}
         edit={patch=>{setMessage('');setError('');setDraft({...draft,...patch,dirty:true});}} save={save} setLocked={setLocked}/>}
     </div>
   </main>;
