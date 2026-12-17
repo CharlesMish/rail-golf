@@ -1,0 +1,54 @@
+.film {
+  min-width:0;
+  color:#fff1d8;
+  border:1px solid #345058;
+  background:#0d2229;
+  border-radius:14px;
+  overflow:hidden;
+  align-self:start;
+  font-variant-numeric:tabular-nums;
+  container-type:inline-size;
+}
+.strip {display:grid;grid-template-columns:repeat(auto-fit,minmax(40%,1fr));border-top:1px solid #345058}
+.lead,.reply {position:relative;min-width:0}
+.reply+.reply {border-left:1px solid #345058}
+.lead header,.reply header,.transport {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 15px 0;
+  font-size:14px;
+}
+.lead strong,.reply strong {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead strong {color:#8de3d9;letter-spacing:.02em}
+.reply strong {color:#ffb16d}
+.film header span,.cue,.transport {color:#adc3c6;font-size:12px;white-space:nowrap}
+.film canvas {display:block;width:100%;height:auto;aspect-ratio:2.12}
+.reply canvas {aspect-ratio:2;max-height:260px}
+.cue {position:absolute;right:12px;bottom:8px}
+.transport {flex-wrap:wrap;padding:10px 15px 6px;border-top:1px solid #345058}
+.transport input[type=range] {display:block;cursor:ew-resize;width:100%;margin:0;accent-color:#8de3d9;min-height:28px}
+.transport input[type=range]:disabled {cursor:default}
+@container (max-width:490px){
+  .lead canvas {aspect-ratio:1.54}
+  .reply header {padding:8px 8px 0;flex-wrap:wrap;gap:4px;font-size:12px}
+  .reply canvas {aspect-ratio:1.4}
+  .reply .cue {font-size:11px;bottom:4px;right:6px}
+  .transport {padding:10px;gap:3px}
+}
+.marks {display:block;width:calc(100% - 16px);height:18px;margin:0 8px -6px;overflow:visible}
+.notes {display:flex;min-width:0}
+.notes span:first-child {min-width:0;text-overflow:ellipsis;overflow:hidden}
+.notes span:first-child::first-letter {text-transform:uppercase}
+.film .notes span:last-child {white-space:pre}
+.lead header strong {flex-shrink:0}
+@container (max-width:355px){
+  .lead header {padding:8px 8px 0;font-size:12px}
+  .lead header span {font-size:11px}
+}
+/* Keep the transport, three films and scrubber together on short laptop screens. */
+@media (min-width:1001px){
+  .lead canvas{max-height:clamp(225px,calc(65dvh - 183px),520px)}
+  .reply canvas{max-height:clamp(125px,calc(35dvh - 99px),260px)}
+}

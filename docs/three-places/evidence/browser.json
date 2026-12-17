@@ -1,0 +1,59 @@
+{
+  "origin": "https://1d7b565f-rail-golf.charlesmish.workers.dev",
+  "sha": "4138f6d0d23b96010c329a6d4d4c3c18e025589c",
+  "chromium": "158.0.8127.0",
+  "errors": [],
+  "shots": [
+    {
+      "world": "exchange",
+      "width": 740,
+      "height": 552,
+      "route": "/counterline/resonance",
+      "build": "4138f6d0d2",
+      "version": 1,
+      "voice": "heartwood-marimba-dry-v1",
+      "contacts": 25,
+      "notes": 12,
+      "samples": 1639,
+      "terminal": "first-ground-contact",
+      "elapsed": 13.649999999999865,
+      "liveAudioContexts": 1,
+      "reportedUnavailable": 0,
+      "closed": true
+    },
+    {
+      "world": "timber",
+      "width": 844,
+      "height": 520,
+      "route": "/counterline/resonance/timber",
+      "build": "4138f6d0d2",
+      "version": 2,
+      "voice": "heartwood-rosewood-dry-v1",
+      "contacts": 7,
+      "notes": 3,
+      "samples": 726,
+      "terminal": "first-ground-contact",
+      "elapsed": 6.041666666666757,
+      "liveAudioContexts": 1,
+      "reportedUnavailable": 0,
+      "closed": true
+    },
+    {
+      "world": "autumn",
+      "width": 390,
+      "height": 844,
+      "route": "/counterline/resonance/autumn",
+      "build": "4138f6d0d2",
+      "version": 2,
+      "voice": "heartwood-muted-bronze-dry-v1",
+      "contacts": 34,
+      "notes": 12,
+      "samples": 1566,
+      "terminal": "first-ground-contact",
+      "elapsed": 13.041666666666567,
+      "liveAudioContexts": 1,
+      "reportedUnavailable": 0,
+      "closed": true
+    }
+  ]
+}

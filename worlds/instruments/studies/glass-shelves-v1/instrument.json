@@ -1,0 +1,99 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "glass-shelves-v1",
+    "name": "Glass Shelves",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -4
+    },
+    "objects": [
+      {
+        "id": "high",
+        "kind": "plate",
+        "x": 0,
+        "z": 26,
+        "yaw": 0,
+        "lift": 12,
+        "tilt": 20,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      },
+      {
+        "id": "mid",
+        "kind": "plate",
+        "x": 0,
+        "z": 40,
+        "yaw": 0,
+        "lift": 6,
+        "tilt": 20,
+        "voice": {
+          "material": "metal",
+          "degree": 2
+        }
+      },
+      {
+        "id": "low",
+        "kind": "plate",
+        "x": 0,
+        "z": 54,
+        "yaw": 0,
+        "lift": 2,
+        "tilt": 20,
+        "voice": {
+          "material": "metal",
+          "degree": 0
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 6,
+        "elevation": 40,
+        "charge": 0.45
+      },
+      "fixed": [
+        "high",
+        "low",
+        "mid"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": null
+  },
+  "invitation": "Three metal plates hang down the middle, each farther and lower than the one before it. Most flights meet only one of them.",
+  "sourceBuild": "922b371675461f2a048432953431dfd54ee48e5b",
+  "opening": {
+    "railIndex": 1,
+    "originX": -4,
+    "yaw": 6,
+    "elevation": 40,
+    "charge": 0.45
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 5,
+      "z": 34
+    },
+    "radius": 96,
+    "yaw": 12,
+    "elevation": 36
+  }
+}

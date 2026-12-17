@@ -1,0 +1,37 @@
+{
+  "origin": "https://e025d4e9-rail-golf.charlesmish.workers.dev",
+  "chromium": "158.0.8127.0",
+  "errors": [],
+  "example": {
+    "offline": 1,
+    "sources": 194,
+    "real": [
+      "closed"
+    ],
+    "buffers": [
+      29.922539682539682
+    ]
+  },
+  "wav": {
+    "rate": 44100,
+    "duration": 29.922539682539682,
+    "peak": 3078,
+    "bytes": 5278380
+  },
+  "capture": {
+    "bytes": 165224,
+    "notes": 12,
+    "centres": 1639,
+    "contacts": 25
+  },
+  "reply": {
+    "offline": 1,
+    "sources": 204,
+    "real": [
+      "closed"
+    ],
+    "buffers": [
+      29.922539682539682
+    ]
+  }
+}

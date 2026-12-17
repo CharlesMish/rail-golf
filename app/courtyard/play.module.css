@@ -1,0 +1,176 @@
+.home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  pointer-events: auto;
+  min-height: 42px;
+}
+.home:hover { color: var(--cyan); }
+.home:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.home :global(.brand-mark) { font: 22px/1 Arial, sans-serif; }
+.errorLink { padding: 12px; color: var(--cyan); text-decoration: underline; }
+.warning { color: #ffce96; }
+.courtyard :global(.manners-scorecard) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.courtyard:global(.rail-golf-shell) { min-height: 0; }
+@media (max-width:700px), (orientation: landscape) and (max-height: 520px) {
+  .home { gap: 7px; }
+  .home :global(.brand-mark) { width: 32px; height: 32px; }
+  .home :global(h1) { font-size: 17px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-scorecard) { width: min(48vw, 390px); }
+  .courtyard :global(.manners-scorecard button) { padding-left: 8px; }
+  .courtyard :global(.manners-scorecard b),
+  .courtyard :global(.manners-scorecard i) { display: none; }
+}
+.courtyard :global(.shot-tools-body .build-identity) {
+  position: static;
+  background: none;
+  padding: 0;
+  font-size: 10px;
+}
+.courtyard :global(.primary-options .mobile-utility-panel) {
+  position: static;
+  margin-left: auto;
+}
+.courtyard :global(.manners-console .control-hint) { font-size: 10px; }
+@media (max-width: 700px), (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-console) { width: calc(100vw - 20px); }
+  .courtyard :global(.manners-fire) { letter-spacing: .05em; }
+  .courtyard :global(.delivery-book[open]) {
+    z-index: 10;
+    max-height: 54dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 370px), (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-fire svg) { display: none; }
+  .courtyard :global(.manners-control-grid) {
+    grid-template-columns: 86px minmax(0, 1fr) 84px;
+    gap: 4px;
+  }
+  .courtyard :global(.rail-controls) { grid-template-columns: 39px 1fr 39px; }
+  .courtyard :global(.rail-controls > span) { font-size: 0; }
+}
+/* Keep the launcher clear of the console on short, wide touch screens. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .courtyard :global(.manners-console) {
+    right: max(9px, env(safe-area-inset-right));
+    bottom: max(5px, env(safe-area-inset-bottom));
+    transform: none;
+    width: clamp(306px, 41vw, 390px);
+    padding: 7px 9px;
+  }
+  .courtyard :global(.manners-console .control-hint) {
+    display: block;
+    margin-top: 3px;
+  }
+  .courtyard :global(.desktop-control-hint) { display: none; }
+  .courtyard :global(.mobile-control-hint) { display: inline; }
+  .courtyard :global(.manners-control-grid) { margin-top: 8px; }
+  .courtyard :global(.manners-fire) { font-size: 10px !important; padding: 0 4px !important; }
+  .courtyard :global(.downrange-metrics) { gap: 4px; margin-bottom: 5px; }
+  .courtyard :global(.downrange-metrics .metric-block) { flex-direction: column; gap: 0; }
+  .courtyard :global(.downrange-metrics .metric-block strong) { font-size: 12px; }
+  .courtyard :global(.shot-tools-body) { max-height: min(240px, calc(100dvh - 225px)); }
+}
+
+/* A direct destination, separate from the three locked/unlocked card states. */
+.courtyard :global(.manners-scorecard[data-modes="challenges"]) {
+  grid-template-columns: repeat(3,minmax(0,1fr)) minmax(82px,.88fr);
+}
+.mode {
+  display:flex; align-items:center; justify-content:center; font:700 12px/1.2 var(--font-mono);
+  text-transform:uppercase; color:#ffbd86; background:#ba662322;
+  border-left:1px solid #f3a05e66; letter-spacing:.035em; text-decoration:none;
+}
+.mode:hover,.mode:focus-visible { background:#ffd2a1; color:#152627; }
+.courtyard :global(.manners-scorecard[data-modes="stations"] button) {padding-left:10px;}
+.courtyard :global(.manners-scorecard[data-modes="stations"] b) {display:none;}
+.courtyard :global(.manners-scorecard[data-modes="stations"] span) { text-transform:uppercase; }
+@media (max-width:1160px), (max-height:520px) {
+  .courtyard :global(.manners-scorecard[data-modes] button) {padding:6px 4px 6px 7px; grid-template-columns:1fr;}
+  .courtyard :global(.manners-scorecard[data-modes] b),.courtyard :global(.manners-scorecard[data-modes] i) {display:none;}
+  .courtyard :global(.manners-scorecard[data-modes] span) {font-size:10px;letter-spacing:.025em;}
+  .mode {font-size:11px;}
+}
+@media (max-width:370px) {
+  .courtyard :global(.manners-scorecard[data-modes] span) {font-size:9px;}
+  .mode {font-size:10px;}
+}
+
+@media (max-width: 410px), (max-height:520px) {
+  .courtyard[data-free-play] :global(.primary-options .max-power) {padding-inline:6px;font-size:10px;}
+  .courtyard[data-free-play] :global(.primary-options kbd) {display:none;}
+}
+.courtyard[data-free-play] :global(.retry-notice) { bottom: min(46dvh, 266px); }
+@media (orientation:landscape) and (max-height:520px) {
+  .courtyard[data-free-play] :global(.retry-notice) {top:auto;bottom:8px;left:24%;}
+}
+/* Keep an unobstructed view during scoring. The station name stays above. */
+.courtyard[data-free-play]:has([aria-label="Live line score"]) :global(.manners-brief) {visibility:hidden;}
+@media(max-height:520px) and (orientation:landscape) {
+  .courtyard[data-free-play] :global(.course-readout) {max-width:calc(26vw - 16px);}
+}
+
+/* Light sky, sawdust and shadow can all pass behind the same instructions.
+   Keep the text readable without adding a full-width veil over the shot. */
+.courtyard .home {
+  padding-right:10px;
+  gap:8px;
+  background:#07191ee8;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
+}
+.courtyard .home:focus-visible {box-shadow:inset 0 0 0 2px var(--cyan);}
+.courtyard :global(.manners-brief) {
+  max-width:328px;
+  text-shadow:0 1px 2px #030e14;
+}
+.courtyard :global(.manners-brief)::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  inset:-3px -8px -4px 0;
+  background:linear-gradient(90deg,#061920eb,#061920bd);
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
+}
+.courtyard :global(.manners-brief) > span {color:#e0ece8;}
+@media (max-width:700px), (orientation:landscape) and (max-height:520px) {
+  .courtyard .home {gap:5px;padding-right:6px;}
+}
+
+/* Keep the two power modes in sight even with Shot tools closed. */
+.power select,.music{
+  min-height:40px;border:1px solid #528486;background:#0b2329;color:#a1f0e4;
+  font:600 13px/1.25 var(--font-sans),sans-serif;padding:6px 9px;cursor:pointer;
+}
+.music{
+  display:inline-flex;align-items:center;vertical-align:middle;margin:5px 0 0 6px;
+  text-decoration:none;pointer-events:auto;color:#efdcff;background:#141827ef;border-color:#887b9d;border-radius:4px;
+}
+.power select:focus-visible,.music:focus-visible{outline:2px solid var(--cyan)}
+.courtyard .adjust{
+  min-width:96px;flex:1;display:flex;align-items:center;gap:6px;
+  font:600 12px/1 var(--font-mono),monospace;color:#ffc088;font-variant-numeric:tabular-nums;
+}
+.adjust input{flex:1;min-width:0;width:0;min-height:36px;accent-color:#ff9d60;cursor:pointer;margin:0}
+.courtyard .mode{text-align:center}
+@media(max-width:700px),(max-height:520px){
+  .power select{font-size:12px;padding-inline:5px;max-width:104px}
+  .courtyard .adjust{order:5;flex-basis:100%;min-height:28px}
+  .adjust input{min-height:28px}
+  .courtyard :global(.primary-options .max-power){padding-inline:5px;font-size:10px}
+  .courtyard :global(.primary-options kbd){display:none}
+  .courtyard :global(.primary-options .mobile-utility-panel label){padding-inline:5px;gap:3px}
+  .music{font-size:12px;padding-inline:7px;margin-left:4px}
+}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
+.actions .music,.courtyard .actions :global(.manners-survey){margin:0;min-height:38px}
+@media(max-width:700px),(max-height:520px){
+  .actions .music,.courtyard .actions :global(.manners-survey){padding-inline:7px;font-size:11px}
+}

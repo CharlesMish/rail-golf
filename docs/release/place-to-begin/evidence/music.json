@@ -1,0 +1,47 @@
+{
+  "origin": "https://25ec7775-rail-golf.charlesmish.workers.dev",
+  "browser": "158.0.8127.0",
+  "scope": "Scripted Chromium, SwiftShader, emulated touch. No human listening or device certification.",
+  "errors": [],
+  "results": [
+    {
+      "test": "Featured shot, pin, companion, Marimba audition and Stop kept the original capture",
+      "instrument": "descending-resonance",
+      "impacts": 3
+    },
+    {
+      "test": "Studio places the exact phrase, changes voice, plays and stops Film, restores full backup in a fresh browser and returns silently",
+      "workspaceBytes": 101658
+    },
+    {
+      "test": "Direct studio, Bow and answer, Stop, closed contexts, stereo PCM16 WAV and silent reload",
+      "rate": 44100,
+      "frames": 686138,
+      "bytes": 2744596,
+      "duration": 15.558663697513984,
+      "tracks": [
+        {
+          "partId": "bow",
+          "started": 21,
+          "cleaned": 19,
+          "finished": 2,
+          "active": 0
+        },
+        {
+          "partId": "hall",
+          "started": 0,
+          "cleaned": 0,
+          "finished": 0,
+          "active": 0
+        },
+        {
+          "partId": "floor",
+          "started": 0,
+          "cleaned": 0,
+          "finished": 0,
+          "active": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "authority": "Validation tests using deliberately altered input copies. No rendered or encoded media.",
+  "cases": [
+    {
+      "label": "cropped-tail",
+      "rejected": true,
+      "reason": "AssertionError [ERR_ASSERTION]: No tail crop or live startup buffer belongs in this file."
+    },
+    {
+      "label": "live-buffer-written-into-file",
+      "rejected": true,
+      "reason": "AssertionError [ERR_ASSERTION]: No tail crop or live startup buffer belongs in this file."
+    },
+    {
+      "label": "different-physical-plan",
+      "rejected": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Physical plans must agree: 22.474999999999998 differs from 21.474999999999998"
+    },
+    {
+      "label": "missing-captured-time",
+      "rejected": true,
+      "reason": "Error: The line needs its actual timestamped path."
+    },
+    {
+      "label": "invalid-pre-roll",
+      "rejected": true,
+      "reason": "AssertionError [ERR_ASSERTION]: Pre-roll is part of the physical clock, not negative media time."
+    }
+  ]
+}

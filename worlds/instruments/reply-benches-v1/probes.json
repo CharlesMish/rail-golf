@@ -1,0 +1,162 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "west-single-wall",
+      "family": "A short timber punctuation",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 15,
+        "charge": 0.55
+      }
+    },
+    {
+      "id": "west-single-metal",
+      "family": "A low metal knock stops before the wall",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 5,
+        "charge": 0.3
+      }
+    },
+    {
+      "id": "west-two-outward",
+      "family": "A low metal top reaches the timber wall",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 15,
+        "charge": 0.2
+      }
+    },
+    {
+      "id": "west-two-return",
+      "family": "A timber strike returns to the metal top",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 20,
+        "charge": 0.4
+      }
+    },
+    {
+      "id": "west-three",
+      "family": "The metal surface returns after the timber answer",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 20,
+        "charge": 0.2
+      }
+    },
+    {
+      "id": "west-three-faster",
+      "family": "The same returning surface in a quicker figure",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 10,
+        "charge": 0.3
+      }
+    },
+    {
+      "id": "east-single-wall",
+      "family": "A separate timber register",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 7,
+        "yaw": 0,
+        "elevation": 15,
+        "charge": 0.55
+      }
+    },
+    {
+      "id": "east-two-outward",
+      "family": "The other bay answers in different pitches",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 7,
+        "yaw": 0,
+        "elevation": 15,
+        "charge": 0.2
+      }
+    },
+    {
+      "id": "east-two-return",
+      "family": "The other bay returns from timber to metal",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 7,
+        "yaw": 0,
+        "elevation": 20,
+        "charge": 0.4
+      }
+    },
+    {
+      "id": "east-three",
+      "family": "The eastern metal returns around a timber answer",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 7,
+        "yaw": 0,
+        "elevation": 20,
+        "charge": 0.2
+      }
+    },
+    {
+      "id": "negative-middle-gap",
+      "family": "The empty central lane is silent",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 18,
+        "charge": 0.55
+      }
+    },
+    {
+      "id": "negative-overhead",
+      "family": "A high shot clears both walls",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 60,
+        "charge": 0.8
+      }
+    },
+    {
+      "id": "negative-shortfall",
+      "family": "A shortfall stops before any voice",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": -7,
+        "yaw": 0,
+        "elevation": 5,
+        "charge": 0.1
+      }
+    }
+  ]
+}

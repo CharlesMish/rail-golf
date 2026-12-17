@@ -1,0 +1,81 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "clap-wicket-v1",
+    "name": "Clap Wicket",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -4
+    },
+    "objects": [
+      {
+        "id": "floor",
+        "kind": "ramp",
+        "x": 0,
+        "z": 18,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 1
+        }
+      },
+      {
+        "id": "back",
+        "kind": "bank",
+        "x": 0,
+        "z": 28,
+        "yaw": 0,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 16,
+        "charge": 0.56
+      },
+      "fixed": [
+        "back",
+        "floor"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": null
+  },
+  "invitation": "A timber ramp sits in front of a metal bank. The distance between them is short. A direct strike can be enough. A return, when it happens, is quick.",
+  "sourceBuild": "922b371675461f2a048432953431dfd54ee48e5b",
+  "opening": {
+    "railIndex": 1,
+    "originX": -4,
+    "yaw": 0,
+    "elevation": 16,
+    "charge": 0.56
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 4,
+      "z": 20
+    },
+    "radius": 72,
+    "yaw": 32,
+    "elevation": 28
+  }
+}

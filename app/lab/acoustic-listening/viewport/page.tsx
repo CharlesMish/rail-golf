@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';
+const views=[{name:'Desktop · 1280 × 620',width:1280,height:620},{name:'Portrait · 390 × 844',width:390,height:844},{name:'Landscape · 844 × 390',width:844,height:390}];
+export default function Page(){const [view,setView]=useState(views[0]);return <main style={{height:'100dvh',overflow:'auto',background:'#263c3d',color:'#fff',padding:12,font:'14px system-ui'}}><nav style={{display:'flex',gap:12,marginBottom:12,alignItems:'center'}}><strong>CSS viewport check · not device emulation</strong>{views.map(v=><button key={v.name} onClick={()=>setView(v)} style={{padding:10}}>{v.name}</button>)}<a href="/lab/acoustic-listening" style={{color:'#fff'}}>Audition</a></nav><iframe title="Listening Studio viewport check" src="/lab/acoustic-listening?qa=1" width={view.width} height={view.height} style={{display:'block',border:'1px solid #b8c4b8',background:'#f0eee7',maxWidth:'none'}}/></main>;}

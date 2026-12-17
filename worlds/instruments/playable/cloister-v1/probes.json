@@ -1,0 +1,126 @@
+{
+  "format": "rail-golf-instrument-probes",
+  "version": 1,
+  "cases": [
+    {
+      "id": "opening-return",
+      "family": "A high arc into the far court: floor, wall, floor again.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 48,
+        "charge": 0.37
+      }
+    },
+    {
+      "id": "far-drive",
+      "family": "A low drive strikes the far wall first and its floor answers.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -4,
+        "elevation": 16,
+        "charge": 0.63
+      }
+    },
+    {
+      "id": "west-drive",
+      "family": "Aim left and low: the west wall, then its floor.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": -19.5,
+        "elevation": 10,
+        "charge": 0.56
+      }
+    },
+    {
+      "id": "west-return",
+      "family": "A softer arc to the left lands on the west floor, which sends the ball back into its wall and down again.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": -14.5,
+        "elevation": 54,
+        "charge": 0.25
+      }
+    },
+    {
+      "id": "east-return",
+      "family": "The same return in the east court, from the other side of the tee.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 8,
+        "yaw": 14.5,
+        "elevation": 54,
+        "charge": 0.25
+      }
+    },
+    {
+      "id": "west-migration",
+      "family": "A west-court return that leaves its court and finishes on the far floor.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": -14.5,
+        "elevation": 20.5,
+        "charge": 0.29
+      }
+    },
+    {
+      "id": "eave-crossing",
+      "family": "A high shot to the west corner eave drops across the yard onto the east floor.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": -16.5,
+        "elevation": 64.5,
+        "charge": 0.5
+      }
+    },
+    {
+      "id": "court-to-eave",
+      "family": "A low drive into the west court whose floor throws the ball up to the opposite eave.",
+      "kind": "family",
+      "setup": {
+        "railIndex": 1,
+        "originX": -8,
+        "yaw": -20,
+        "elevation": 10,
+        "charge": 0.74
+      }
+    },
+    {
+      "id": "over-the-wall",
+      "family": "Too much power over the far wall: silence.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 40,
+        "charge": 0.7
+      }
+    },
+    {
+      "id": "short",
+      "family": "A short lob lands in the open yard before any floor: silence.",
+      "kind": "negative",
+      "setup": {
+        "railIndex": 1,
+        "originX": 0,
+        "yaw": 0,
+        "elevation": 70,
+        "charge": 0.22
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.book,.score { color:#d7e9e9; font: 14px/1.4 Arial,sans-serif; }
+.book summary,.score summary { cursor:pointer; font-weight:600; padding:10px 0; color:#a3e8e6; }
+.book summary::marker,.score summary::marker { color:#eea36e; }
+.book ul { padding:0; list-style:none; margin:0 0 12px; }
+.book li { border-bottom:1px solid #375056; padding:10px 0; }
+.book li strong { color:#ffbc80; display:block; margin-bottom:3px; }
+.ideas { font-size:14px; line-height:1.4; margin:6px 0; color:#dbe5e5; }
+.ideas strong { color:#8de5e0; display:block; }
+.ideas p { margin:6px 0; }
+.ideas b { color:#ffc28a; }
+.score div { display:flex; justify-content:space-between; gap:10px; padding-block:2px; font-size:12px; }
+.score .total { color:#ffbd88; font-size:14px; margin-bottom:5px; }
+.score p { color:#b9cecf; margin:6px 0; font-size:13px; }
+.warning { color:#ffd094; font-size:13px; }

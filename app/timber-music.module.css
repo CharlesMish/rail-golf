@@ -1,0 +1,33 @@
+.sheet,.again {position:absolute;z-index:27;font:14px/1.35 var(--font-sans),Arial,sans-serif;pointer-events:auto;}
+.sheet {top:clamp(110px,18vh,155px);right:2vw;max-width:calc(100vw - 24px);max-height:calc(100dvh - clamp(110px,18vh,155px) - 178px);overflow:auto;overscroll-behavior:contain;color:#cdf5ef;background:#071e24f2;border:1px solid #426368;box-shadow:0 8px 22px #05151844;border-radius:6px;padding:0 12px;scrollbar-width:thin;}
+.sheet[open]{width:275px;}
+.sheet>summary{cursor:pointer;padding:12px 0;color:#ffc792;font-weight:bold;}
+.sheet button,.sheet select{min-height:38px;background:#153339;border:1px solid #547476;color:#e2f4f2;font:600 13px/1.3 var(--font-sans),Arial,sans-serif;border-radius:4px;cursor:pointer;}
+.sheet :is(button,select):hover {border-color:#ffd297;}
+.sheet button:disabled{opacity:.6;}
+.sheet a{color:#a2ece5;}
+.again{bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-weight:750;background:#ff9f56;color:#112324;border:1px solid #ffca9c;min-height:48px;padding:0 22px;cursor:pointer;border-radius:5px;}
+.again kbd{margin-left:10px;}
+@media(max-width:1059px),(max-height:664px){
+  .sheet{right:12px;top:104px;max-height:calc(100dvh - 225px);}
+  .sheet[open]{max-height:calc(100dvh - 155px);top:64px;}
+  .sheet[data-phase=flight]:not([open]){display:none;}
+}
+@media(max-height:520px){
+  .sheet{top:78px;}
+  .sheet[open]{top:8px;max-height:calc(100dvh - 24px);}
+  .again{left:16px;transform:none;bottom:12px;}
+}
+
+@media(max-width:600px) and (min-height:521px) {
+  .sheet:not([open]){top:max(10px,env(safe-area-inset-top));font-size:12px;}
+  .sheet:not([open])>summary{padding:8px 0;}
+}
+.sheet>summary{position:sticky;top:0;background:#071e24;z-index:1;}
+.sheet[data-phase=result]{max-height:calc(100dvh - clamp(110px,18vh,155px) - 168px);}
+@media(max-height:664px),(max-width:1059px){
+  .sheet[data-phase=result]{max-height:calc(100dvh - 165px);}
+}
+@media(max-height:520px){
+  .sheet[data-phase=result]{max-height:calc(100dvh - 24px);}
+}

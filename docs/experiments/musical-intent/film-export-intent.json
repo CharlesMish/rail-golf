@@ -1,0 +1,96 @@
+{
+  "format": "rail-golf-film-export-feasibility",
+  "version": 1,
+  "sourceSha": "05410362a5a04ab387925a9f9b6afe04463d01d9",
+  "authority": "Deterministic requests to the existing captured-path sampler, with an offline audio receipt. No WebGL pixels, new physics, or encoded audiovisual result.",
+  "composition": {
+    "id": "after-the-rain-v1",
+    "name": "After the rain",
+    "sha256": "afd0ddabd35f7dc532604d674b9febbb3aac64a5992c7d2214506eff43ccc1ea",
+    "parts": 4,
+    "instances": 6
+  },
+  "audio": {
+    "receiptSha256": "2d2e427a5cae4ecf23c97d665526380fb32a1c1a205b8db09f4a422f0dcd3737",
+    "renderer": "Actual OfflineAudioContext and the shared resonance engine",
+    "sampleRate": 44100,
+    "frames": 1124918,
+    "duration": 25.508344671201815,
+    "physicalDuration": 23.108333333333476,
+    "tail": 2.4,
+    "preRoll": 3.7333333333333227,
+    "attacks": 18,
+    "overlappingAttacks": 6,
+    "clippedSamples": 0
+  },
+  "clock": {
+    "fps": 30,
+    "frameCount": 766,
+    "firstPhysicalTime": 0,
+    "firstMusicalTime": -3.7333333333333227,
+    "lastPhysicalTime": 25.5,
+    "videoDuration": 25.533333333333335,
+    "finalStillExtension": 0.024988662131519845,
+    "audioFrameZero": "Physical composition time zero; musical time is physical time minus preRoll.",
+    "frameRule": "Frame n requests n / 30 seconds directly; no accumulated render delta or live 100 ms unlock buffer."
+  },
+  "sourcePaths": [
+    {
+      "id": "phrase-74eb4880fdc82de1",
+      "instrument": "Exchange",
+      "physicalSha256": "8be1f751fc90b5f52330fb7bd2de77f58dc34944ea350e4e97913925790472ea",
+      "samples": 149,
+      "maxSampleGap": 0.025000000000000133,
+      "physicalDuration": 3.691666666666656
+    },
+    {
+      "id": "phrase-9fcafc8c6683a14b",
+      "instrument": "Reply Benches",
+      "physicalSha256": "d5df0f66be7a37397aa8a849012553905b80f241034184f86730493f57718635",
+      "samples": 141,
+      "maxSampleGap": 0.025000000000000133,
+      "physicalDuration": 3.4833333333333236
+    },
+    {
+      "id": "phrase-7811f490c20126f0",
+      "instrument": "Reply Benches",
+      "physicalSha256": "9007994436cd7a89e428a59f1527449b456776df802fe09c107714240d138e15",
+      "samples": 141,
+      "maxSampleGap": 0.025000000000000133,
+      "physicalDuration": 3.4833333333333236
+    },
+    {
+      "id": "phrase-ffe89135da94bba6",
+      "instrument": "Rain Court",
+      "physicalSha256": "6c4e1f09146bced1b9c02eefb64702bdf34278f38f8ca0a0f538ec0519e2d674",
+      "samples": 286,
+      "maxSampleGap": 0.025000000000001243,
+      "physicalDuration": 7.108333333333476
+    }
+  ],
+  "sampling": {
+    "repeatedPasses": 3,
+    "sampleSha256": "666672584bc58c04dc1056948b219c8b0d835d7c168f466753770a722093ba6a",
+    "pathQueries": 3064,
+    "totalCpuMs": 19.00232300000002,
+    "immutableSources": true,
+    "limitation": "CPU bookkeeping only. No rendered frame timing, image quality, draw-call, GPU or phone evidence."
+  },
+  "encoder": {
+    "available": true,
+    "version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "candidates": [
+      "libx264",
+      "libvpx-vp9",
+      "aac",
+      "libopus"
+    ]
+  },
+  "result": {
+    "renderedFrames": 0,
+    "encodedFrames": 0,
+    "decodedAudioSamples": null,
+    "avSynchronizationVerified": false,
+    "limitation": "The research browser cannot initialize WebGL. Encoder availability and clock arithmetic do not establish an audiovisual export."
+  }
+}

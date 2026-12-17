@@ -1,0 +1,45 @@
+{
+  "origin": "https://1d7b565f-rail-golf.charlesmish.workers.dev",
+  "browser": "158.0.8127.0",
+  "scope": "Scripted Chromium, SwiftShader, emulated touch. No human listening or device certification.",
+  "errors": [],
+  "results": [
+    {
+      "test": "Landing, keyboard-accessible help, six viewport widths",
+      "canvases": 0,
+      "contexts": 0,
+      "localKeys": 0,
+      "sceneRequests": 0
+    },
+    {
+      "test": "Direct studio, Bow and answer, Stop, closed contexts, stereo PCM16 WAV and silent reload",
+      "rate": 44100,
+      "frames": 686138,
+      "bytes": 2744596,
+      "duration": 15.558663697513984,
+      "tracks": [
+        {
+          "partId": "bow",
+          "started": 21,
+          "cleaned": 19,
+          "finished": 2,
+          "active": 0
+        },
+        {
+          "partId": "hall",
+          "started": 0,
+          "cleaned": 0,
+          "finished": 0,
+          "active": 0
+        },
+        {
+          "partId": "floor",
+          "started": 0,
+          "cleaned": 0,
+          "finished": 0,
+          "active": 0
+        }
+      ]
+    }
+  ]
+}

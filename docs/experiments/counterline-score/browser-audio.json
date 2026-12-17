@@ -1,0 +1,12 @@
+{
+  "evidence": "Actual cloud Chrome UI, OfflineAudioContext, shared resonance engine, downloaded PCM16 headers and live scheduler receipt",
+  "listeningVerified": false,
+  "renderedFilmVerified": false,
+  "renders": [
+    {"case":"owner arrangement, eastern reply dragged later then 1.25x","sampleRate":44100,"channels":2,"frames":1036718,"duration":23.508344671201815,"physicalDuration":21.108333333333476,"preRoll":3.7333333333333227,"tail":2.4,"attacks":25,"overlap":8,"nodes":117,"peak":0.20009079575538635,"rmsLeft":0.005922645019956176,"rmsRight":0.005494823584178099,"clippedSamples":0,"renderMs":184.80000000074506,"wavSHA256":"09d2fd2127cf1288a30f08b95442958f9749f141dd796567b054468e4ef7ad28"},
+    {"case":"owner arrangement restored, foundation clip 0.80x","sampleRate":44100,"channels":2,"frames":1115087,"duration":25.285419501133788,"physicalDuration":22.885416666666845,"preRoll":4.666666666666653,"tail":2.4,"attacks":25,"overlap":8,"nodes":117,"peak":0.20009079575538635,"rmsLeft":0.005691521502280965,"rmsRight":0.005288214743300606,"clippedSamples":0,"renderMs":225.80000000074506,"wavSHA256":"69ec3cccffb2d3226f00bda5f6d9557b7e136c0b72b81755627a773a586f44fa"}
+  ],
+  "live": {"case":"owner arrangement, foundation 0.80x","status":"finished","audioOrigin":0.2219047619047619,"startupBuffer":0.1,"elapsed":25.285416666666844,"scheduledAttacks":25,"maximumScheduledTargetError":0,"lateEvents":0,"pending":0,"finishedNodes":117,"activeNodes":0,"context":"uncreated","parts":[{"id":"motif","started":46,"finished":46,"active":0},{"id":"west-answer","started":16,"finished":16,"active":0},{"id":"east-answer","started":47,"finished":47,"active":0},{"id":"foundation","started":8,"finished":8,"active":0}]},
+  "exportIntegrity":{"format":"rail-golf-counterline-score","sourceCount":5,"sourcesDeepEqualOwner":true,"tuningsDeepEqualOwner":true,"partsDeepEqualOwner":true},
+  "limits":"Scheduling is not device-output latency; HTML/CSS viewport tests are not physical-phone tests; WebGL unsupported; no rendered or encoded video frames."
+}

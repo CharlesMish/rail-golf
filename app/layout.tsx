@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Rail Golf",
   description:
-    "A physics trick-shot timber yard. Discover roof rebounds, walk the lumber cascade, and collect your own winning lines.",
+    "Play trick shots in Timber Courtyard, explore the roofs of Exchange Yard, or turn each bounce into music in Counterline.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

@@ -13,15 +13,35 @@ test("serves the Rail Golf experience and metadata", async () => {
   );
 
   assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /<title>Rail Golf<\/title>/i);
-  assert.match(html, /physics trick-shot timber yard/i);
-  assert.doesNotMatch(html, /Starter Project|codex-preview/i);
-  assert.doesNotMatch(html, /ADDRESS LAB/);
-  assert.match(html, /Across the Yard/);
-  assert.match(html, /Winning lines/);
-  assert.match(html, /BUILD .*?(?:[a-f0-9]{10}|unknown)/);
-  assert.doesNotMatch(html, /Diverter Floor|SHOOT SWITCH/);
+  const entrance = await response.text();
+  assert.match(entrance, /<title>Rail Golf<\/title>/i);
+  assert.match(entrance, /Play trick shots in Timber Courtyard/);
+  assert.doesNotMatch(entrance, /Starter Project|codex-preview|ADDRESS LAB|Diverter Floor|SHOOT SWITCH/);
+  assert.doesNotMatch(entrance, /<canvas|\.wasm|manners-game-|webAudio|\/lab\/|Loading Havok/i);
+  for (const href of ['/courtyard','/exchange-yard','/counterline','/autumn-court','/counterline/resonance','/counterline/resonance/timber','/counterline/resonance/autumn']) {
+    assert.ok(entrance.includes('href="' + href + '"'), href);
+  }
+  for (const path of ['/autumn-court','/counterline/resonance','/counterline/resonance/timber','/counterline/resonance/autumn','/autumn-court/original','/counterline/resonance/listen','/counterline/journeys','/courtyard/free-play','/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
+    const page = await worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),
+      {ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},
+      {waitUntil(){},passThroughOnException(){}});
+    assert.equal(page.status,200,path);
+    const view=await page.text();
+    assert.match(view,/href="\/"/,path);
+    assert.doesNotMatch(view,/href="\/lab\//,path);
+    if(path==='/courtyard/free-play'){
+      assert.match(view,/Free Play stations/);
+      assert.match(view,/Lumber Walk/);
+      assert.match(view,/href="\/courtyard"/);
+      assert.doesNotMatch(view,/Kicker Pallet|Winning lines|LOCKED|Linecraft|LAND HERE/);
+    } else if(path.startsWith('/autumn-court'))assert.match(view,/Autumn Court/);
+    else if(path==='/counterline/resonance')assert.match(view,/Exchange Yard · Resonance/);
+    else if(path==='/counterline/resonance/autumn')assert.match(view,/Autumn Court · Resonance/);
+    else if(path==='/counterline/resonance/timber')assert.match(view,/Free Play stations/);
+    else if(path==='/counterline/resonance/listen')assert.match(view,/One line, four voices/);
+    else if(path==='/counterline/journeys')assert.match(view,/Journeys/);
+    else assert.match(view,path.startsWith('/counterline')?/Counterline/:/Exchange Yard/,path);
+  }
   const lab = await worker.fetch(
     new Request("http://localhost/lab/diverter", {headers:{accept:"text/html"}}),
     {ASSETS:{fetch:async()=>new Response("Not found",{status:404})}},
@@ -47,6 +67,12 @@ test("serves the Rail Golf experience and metadata", async () => {
   );
   assert.equal(courtyard.status, 200);
   const yardHtml = await courtyard.text();
+  // The original game still owns all of these checks at its direct address.
+  assert.match(yardHtml,/href="\/courtyard\/free-play"/);
+  const html = yardHtml;
+  assert.match(html, /Winning lines/);
+  assert.match(html, /BUILD .*?(?:[a-f0-9]{10}|unknown)/);
+  assert.doesNotMatch(html, /Diverter Floor|SHOOT SWITCH|ADDRESS LAB/);
   assert.match(yardHtml, /Across the Yard/);
   assert.match(yardHtml, /Switchback Gallery, LOCKED/);
   assert.match(yardHtml, /Timber Courtyard/);

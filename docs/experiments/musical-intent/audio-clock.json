@@ -1,0 +1,246 @@
+{
+  "active": false,
+  "context": "uncreated",
+  "elapsed": 25.508333333333475,
+  "pending": 0,
+  "duration": 25.508333333333475,
+  "attacks": 18,
+  "overlap": 6,
+  "sources": [
+    {
+      "partId": "motif",
+      "started": 46,
+      "cleaned": 0,
+      "finished": 46,
+      "active": 0
+    },
+    {
+      "partId": "west-answer",
+      "started": 16,
+      "cleaned": 0,
+      "finished": 16,
+      "active": 0
+    },
+    {
+      "partId": "east-answer",
+      "started": 16,
+      "cleaned": 0,
+      "finished": 16,
+      "active": 0
+    },
+    {
+      "partId": "foundation",
+      "started": 8,
+      "cleaned": 0,
+      "finished": 8,
+      "active": 0
+    }
+  ],
+  "audit": {
+    "status": "finished",
+    "detail": "Recorded composition finished, including its acoustic tails.",
+    "audioOrigin": 0.2306122448979592,
+    "delay": 0.1,
+    "scheduled": [
+      {
+        "partId": "foundation",
+        "sourceId": "phrase-ffe89135da94bba6",
+        "instanceId": "opening-and-close:0",
+        "impactIndex": 0,
+        "time": 3.7333333333333227,
+        "target": 3.963945578231282,
+        "scheduled": 3.963945578231282,
+        "observedAt": 3.8922448979591837,
+        "nodes": 4
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:0",
+        "impactIndex": 0,
+        "time": 3.7333333333333227,
+        "target": 3.963945578231282,
+        "scheduled": 3.963945578231282,
+        "observedAt": 3.8922448979591837,
+        "nodes": 5
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:0",
+        "impactIndex": 1,
+        "time": 4.2916666666666545,
+        "target": 4.522278911564614,
+        "scheduled": 4.522278911564614,
+        "observedAt": 4.4524263038548755,
+        "nodes": 4
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:0",
+        "impactIndex": 2,
+        "time": 4.691666666666653,
+        "target": 4.922278911564613,
+        "scheduled": 4.922278911564613,
+        "observedAt": 4.8500680272108845,
+        "nodes": 5
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:0",
+        "impactIndex": 3,
+        "time": 4.999999999999986,
+        "target": 5.230612244897945,
+        "scheduled": 5.230612244897945,
+        "observedAt": 5.1519274376417235,
+        "nodes": 4
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:0",
+        "impactIndex": 4,
+        "time": 5.54166666666665,
+        "target": 5.77227891156461,
+        "scheduled": 5.77227891156461,
+        "observedAt": 5.712108843537415,
+        "nodes": 5
+      },
+      {
+        "partId": "west-answer",
+        "sourceId": "phrase-9fcafc8c6683a14b",
+        "instanceId": "first-answer:0",
+        "impactIndex": 0,
+        "time": 7.733333333333323,
+        "target": 7.963945578231282,
+        "scheduled": 7.963945578231282,
+        "observedAt": 7.891882086167801,
+        "nodes": 5
+      },
+      {
+        "partId": "west-answer",
+        "sourceId": "phrase-9fcafc8c6683a14b",
+        "instanceId": "first-answer:0",
+        "impactIndex": 1,
+        "time": 8.324999999999987,
+        "target": 8.555612244897945,
+        "scheduled": 8.555612244897945,
+        "observedAt": 8.492698412698413,
+        "nodes": 6
+      },
+      {
+        "partId": "west-answer",
+        "sourceId": "phrase-9fcafc8c6683a14b",
+        "instanceId": "first-answer:0",
+        "impactIndex": 2,
+        "time": 8.983333333333318,
+        "target": 9.213945578231277,
+        "scheduled": 9.213945578231277,
+        "observedAt": 9.151564625850341,
+        "nodes": 5
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:1",
+        "impactIndex": 0,
+        "time": 11.733333333333324,
+        "target": 11.963945578231282,
+        "scheduled": 11.963945578231282,
+        "observedAt": 11.891519274376417,
+        "nodes": 5
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:1",
+        "impactIndex": 1,
+        "time": 12.291666666666655,
+        "target": 12.522278911564614,
+        "scheduled": 12.522278911564614,
+        "observedAt": 12.45170068027211,
+        "nodes": 4
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:1",
+        "impactIndex": 2,
+        "time": 12.691666666666654,
+        "target": 12.922278911564613,
+        "scheduled": 12.922278911564613,
+        "observedAt": 12.860952380952382,
+        "nodes": 5
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:1",
+        "impactIndex": 3,
+        "time": 12.999999999999986,
+        "target": 13.230612244897944,
+        "scheduled": 13.230612244897944,
+        "observedAt": 13.151201814058957,
+        "nodes": 4
+      },
+      {
+        "partId": "motif",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "returning-motif:1",
+        "impactIndex": 4,
+        "time": 13.54166666666665,
+        "target": 13.772278911564609,
+        "scheduled": 13.772278911564609,
+        "observedAt": 13.711383219954648,
+        "nodes": 5
+      },
+      {
+        "partId": "east-answer",
+        "sourceId": "phrase-7811f490c20126f0",
+        "instanceId": "higher-answer:0",
+        "impactIndex": 0,
+        "time": 15.733333333333324,
+        "target": 15.963945578231282,
+        "scheduled": 15.963945578231282,
+        "observedAt": 15.891156462585034,
+        "nodes": 5
+      },
+      {
+        "partId": "east-answer",
+        "sourceId": "phrase-7811f490c20126f0",
+        "instanceId": "higher-answer:0",
+        "impactIndex": 1,
+        "time": 16.32499999999999,
+        "target": 16.555612244897947,
+        "scheduled": 16.555612244897947,
+        "observedAt": 16.491972789115646,
+        "nodes": 6
+      },
+      {
+        "partId": "east-answer",
+        "sourceId": "phrase-7811f490c20126f0",
+        "instanceId": "higher-answer:0",
+        "impactIndex": 2,
+        "time": 16.98333333333332,
+        "target": 17.21394557823128,
+        "scheduled": 17.21394557823128,
+        "observedAt": 17.150839002267574,
+        "nodes": 5
+      },
+      {
+        "partId": "foundation",
+        "sourceId": "phrase-ffe89135da94bba6",
+        "instanceId": "opening-and-close:1",
+        "impactIndex": 0,
+        "time": 19.733333333333324,
+        "target": 19.963945578231282,
+        "scheduled": 19.963945578231282,
+        "observedAt": 19.902403628117913,
+        "nodes": 4
+      }
+    ],
+    "late": []
+  }
+}

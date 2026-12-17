@@ -1,0 +1,60 @@
+{
+  "description": "Pinned browser downloads independently verified in Node Havok and imported into a fresh test database.",
+  "combinedStorageBytes": 383353,
+  "result": [
+    {
+      "world": "timber",
+      "id": "timber-v2:lumber:1:0:30:0.46",
+      "layout": "timber-free-v1",
+      "voice": "heartwood-rosewood-dry-v1",
+      "build": "4138f6d0d2",
+      "hz": 120,
+      "elapsed": 6.041666666666757,
+      "reason": "first-ground-contact",
+      "centres": 726,
+      "contacts": 7,
+      "notes": 3,
+      "soloSources": 27,
+      "soloGraphNodes": 69,
+      "soloScheduledDuration": 15.04307721477068,
+      "fileBytes": 58974,
+      "fileSHA256": "40d7525c263de4aa1ffa6b9825d9a1bfdbcd841b6693d32e77d42ded2dc4e246"
+    },
+    {
+      "world": "autumn",
+      "id": "autumn-v2:ridge:2:-3:24:0.46",
+      "layout": "playgrounds-tile-court-v3",
+      "voice": "heartwood-muted-bronze-dry-v1",
+      "build": "4138f6d0d2",
+      "hz": 120,
+      "elapsed": 13.041666666666567,
+      "reason": "first-ground-contact",
+      "centres": 1566,
+      "contacts": 34,
+      "notes": 12,
+      "soloSources": 146,
+      "soloGraphNodes": 316,
+      "soloScheduledDuration": 16.32597847638291,
+      "fileBytes": 159010,
+      "fileSHA256": "9bac76e16471c1f191189ba523530719736c9ae3020d6c9e0443321be3da41c9"
+    },
+    {
+      "world": "exchange",
+      "id": "exchange-v1:forecourt:0:-24:16:0.69",
+      "layout": "playgrounds-exchange-yard-v4",
+      "voice": "heartwood-marimba-dry-v1",
+      "build": "4138f6d0d2",
+      "hz": 120,
+      "elapsed": 13.649999999999865,
+      "reason": "first-ground-contact",
+      "centres": 1639,
+      "contacts": 25,
+      "notes": 12,
+      "soloSources": 135,
+      "soloGraphNodes": 330,
+      "soloScheduledDuration": 29.92252251483294,
+      "fileBytes": 165325,
+      "fileSHA256": "57451f384252ef44214143fe59aa854283fd732fd63a0047bf62c7c06392a153"
+    }
+  ]
+}

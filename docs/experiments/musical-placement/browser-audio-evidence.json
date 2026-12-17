@@ -1,0 +1,645 @@
+{
+  "sextetWav": {
+    "renderer": "Actual OfflineAudioContext and the shared resonance engine",
+    "sampleRate": 44100,
+    "channels": [
+      {
+        "peak": 0.15379802882671356,
+        "rms": 0.0059795074942982415,
+        "clippedSamples": 0
+      },
+      {
+        "peak": 0.12140072137117386,
+        "rms": 0.005081511167118208,
+        "clippedSamples": 0
+      }
+    ],
+    "floatPeak": 0.15379802882671356,
+    "duration": 27.008344671201815,
+    "frames": 1191068,
+    "clippedSamples": 0,
+    "attacks": 28,
+    "overlappingAttacks": 7,
+    "sourceNodes": 134,
+    "physicalDuration": 24.608333333333324,
+    "tail": 2.4,
+    "renderMs": 345.3999999985099,
+    "preRoll": 3.7333333333333227,
+    "rates": [
+      {
+        "clipId": "returning-motif",
+        "rate": 1
+      },
+      {
+        "clipId": "hairpin-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "arc-crossing",
+        "rate": 1
+      },
+      {
+        "clipId": "terraces-opening",
+        "rate": 1
+      },
+      {
+        "clipId": "descending-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "rain-foundation",
+        "rate": 1
+      }
+    ],
+    "interpretation": "Recorded physical captures with reversible surface tuning and uniform performance rate; original pitches and natural resonator decays are preserved unless explicitly tuned or transposed."
+  },
+  "quartetWav": {
+    "renderer": "Actual OfflineAudioContext and the shared resonance engine",
+    "sampleRate": 44100,
+    "channels": [
+      {
+        "peak": 0.20009079575538635,
+        "rms": 0.006197446798466684,
+        "clippedSamples": 0
+      },
+      {
+        "peak": 0.1894131302833557,
+        "rms": 0.005748459221260115,
+        "clippedSamples": 0
+      }
+    ],
+    "floatPeak": 0.20009079575538635,
+    "duration": 21.508344671201815,
+    "frames": 948518,
+    "clippedSamples": 0,
+    "attacks": 25,
+    "overlappingAttacks": 8,
+    "sourceNodes": 117,
+    "physicalDuration": 19.108333333333476,
+    "tail": 2.4,
+    "renderMs": 184.69999999925494,
+    "preRoll": 3.7333333333333227,
+    "rates": [
+      {
+        "clipId": "returning-motif",
+        "rate": 1
+      },
+      {
+        "clipId": "first-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "higher-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "opening-and-close",
+        "rate": 1
+      },
+      {
+        "clipId": "clip-c8fb5f90-3ad3-4c1d-83ff-d902cb7426ba",
+        "rate": 1
+      }
+    ],
+    "interpretation": "Recorded physical captures with reversible surface tuning and uniform performance rate; original pitches and natural resonator decays are preserved unless explicitly tuned or transposed."
+  },
+  "sextetComplete": {
+    "active": false,
+    "context": "uncreated",
+    "elapsed": 27.008333333333322,
+    "pending": 0,
+    "duration": 27.008333333333322,
+    "attacks": 28,
+    "overlap": 7,
+    "sources": [
+      {
+        "partId": "motif",
+        "started": 46,
+        "cleaned": 0,
+        "finished": 46,
+        "active": 0
+      },
+      {
+        "partId": "gesture",
+        "started": 25,
+        "cleaned": 0,
+        "finished": 25,
+        "active": 0
+      },
+      {
+        "partId": "arch",
+        "started": 24,
+        "cleaned": 0,
+        "finished": 24,
+        "active": 0
+      },
+      {
+        "partId": "chord",
+        "started": 19,
+        "cleaned": 0,
+        "finished": 19,
+        "active": 0
+      },
+      {
+        "partId": "low-answer",
+        "started": 12,
+        "cleaned": 0,
+        "finished": 12,
+        "active": 0
+      },
+      {
+        "partId": "foundation",
+        "started": 8,
+        "cleaned": 0,
+        "finished": 8,
+        "active": 0
+      }
+    ],
+    "audit": {
+      "status": "finished",
+      "detail": "Recorded composition finished, including its acoustic tails.",
+      "audioOrigin": 0.390249433106576,
+      "delay": 0.1,
+      "scheduled": [
+        {
+          "partId": "foundation",
+          "sourceId": "phrase-ffe89135da94bba6",
+          "instanceId": "rain-foundation:0",
+          "impactIndex": 0,
+          "time": 3.7333333333333227,
+          "target": 4.123582766439899,
+          "scheduled": 4.123582766439899,
+          "observedAt": 4.051882086167801,
+          "nodes": 4
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 0,
+          "time": 3.7333333333333227,
+          "target": 4.123582766439899,
+          "scheduled": 4.123582766439899,
+          "observedAt": 4.051882086167801,
+          "nodes": 5
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 1,
+          "time": 4.2916666666666545,
+          "target": 4.681916099773231,
+          "scheduled": 4.681916099773231,
+          "observedAt": 4.612063492063492,
+          "nodes": 4
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 2,
+          "time": 4.691666666666653,
+          "target": 5.081916099773229,
+          "scheduled": 5.081916099773229,
+          "observedAt": 5.012607709750567,
+          "nodes": 5
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 3,
+          "time": 4.999999999999986,
+          "target": 5.390249433106562,
+          "scheduled": 5.390249433106562,
+          "observedAt": 5.31156462585034,
+          "nodes": 4
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 4,
+          "time": 5.54166666666665,
+          "target": 5.931916099773226,
+          "scheduled": 5.931916099773226,
+          "observedAt": 5.8717460317460315,
+          "nodes": 5
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 0,
+          "time": 6.399999999999989,
+          "target": 6.790249433106565,
+          "scheduled": 6.790249433106565,
+          "observedAt": 6.710566893424036,
+          "nodes": 5
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 1,
+          "time": 6.424999999999989,
+          "target": 6.815249433106565,
+          "scheduled": 6.815249433106565,
+          "observedAt": 6.751201814058957,
+          "nodes": 5
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 2,
+          "time": 6.758333333333321,
+          "target": 7.1485827664398975,
+          "scheduled": 7.1485827664398975,
+          "observedAt": 7.070476190476191,
+          "nodes": 5
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 3,
+          "time": 8.566666666666649,
+          "target": 8.956916099773224,
+          "scheduled": 8.956916099773224,
+          "observedAt": 8.890340136054421,
+          "nodes": 5
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 0,
+          "time": 9.066666666666656,
+          "target": 9.456916099773231,
+          "scheduled": 9.456916099773231,
+          "observedAt": 9.392471655328798,
+          "nodes": 5
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 1,
+          "time": 9.624999999999988,
+          "target": 10.015249433106563,
+          "scheduled": 10.015249433106563,
+          "observedAt": 9.95265306122449,
+          "nodes": 4
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 4,
+          "time": 9.933333333333326,
+          "target": 10.323582766439902,
+          "scheduled": 10.323582766439902,
+          "observedAt": 10.251609977324263,
+          "nodes": 5
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 2,
+          "time": 10.024999999999986,
+          "target": 10.415249433106561,
+          "scheduled": 10.415249433106561,
+          "observedAt": 10.350294784580498,
+          "nodes": 5
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 3,
+          "time": 10.333333333333318,
+          "target": 10.723582766439893,
+          "scheduled": 10.723582766439893,
+          "observedAt": 10.652154195011338,
+          "nodes": 4
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 4,
+          "time": 10.874999999999982,
+          "target": 11.265249433106558,
+          "scheduled": 11.265249433106558,
+          "observedAt": 11.19201814058957,
+          "nodes": 5
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 0,
+          "time": 11.733333333333324,
+          "target": 12.123582766439899,
+          "scheduled": 12.123582766439899,
+          "observedAt": 12.051156462585034,
+          "nodes": 4
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 1,
+          "time": 12.68333333333332,
+          "target": 13.073582766439895,
+          "scheduled": 13.073582766439895,
+          "observedAt": 13.0118820861678,
+          "nodes": 5
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 2,
+          "time": 13.574999999999983,
+          "target": 13.965249433106559,
+          "scheduled": 13.965249433106559,
+          "observedAt": 13.891337868480726,
+          "nodes": 4
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 3,
+          "time": 14.783333333333314,
+          "target": 15.173582766439889,
+          "scheduled": 15.173582766439889,
+          "observedAt": 15.110385487528344,
+          "nodes": 5
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 4,
+          "time": 15.274999999999979,
+          "target": 15.665249433106554,
+          "scheduled": 15.665249433106554,
+          "observedAt": 15.592199546485261,
+          "nodes": 6
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 0,
+          "time": 17.066666666666656,
+          "target": 17.45691609977323,
+          "scheduled": 17.45691609977323,
+          "observedAt": 17.39174603174603,
+          "nodes": 4
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 1,
+          "time": 18.133333333333322,
+          "target": 18.523582766439898,
+          "scheduled": 18.523582766439898,
+          "observedAt": 18.451156462585033,
+          "nodes": 5
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 2,
+          "time": 18.133333333333322,
+          "target": 18.523582766439898,
+          "scheduled": 18.523582766439898,
+          "observedAt": 18.451156462585033,
+          "nodes": 5
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 3,
+          "time": 18.466666666666654,
+          "target": 18.85691609977323,
+          "scheduled": 18.85691609977323,
+          "observedAt": 18.790748299319727,
+          "nodes": 5
+        },
+        {
+          "partId": "foundation",
+          "sourceId": "phrase-ffe89135da94bba6",
+          "instanceId": "rain-foundation:1",
+          "impactIndex": 0,
+          "time": 19.733333333333324,
+          "target": 20.1235827664399,
+          "scheduled": 20.1235827664399,
+          "observedAt": 20.050430839002267,
+          "nodes": 4
+        },
+        {
+          "partId": "low-answer",
+          "sourceId": "phrase-829a66aead120543",
+          "instanceId": "descending-answer:0",
+          "impactIndex": 0,
+          "time": 19.733333333333324,
+          "target": 20.1235827664399,
+          "scheduled": 20.1235827664399,
+          "observedAt": 20.050430839002267,
+          "nodes": 6
+        },
+        {
+          "partId": "low-answer",
+          "sourceId": "phrase-829a66aead120543",
+          "instanceId": "descending-answer:1",
+          "impactIndex": 0,
+          "time": 23.733333333333327,
+          "target": 24.123582766439903,
+          "scheduled": 24.123582766439903,
+          "observedAt": 24.050068027210884,
+          "nodes": 6
+        }
+      ],
+      "late": []
+    }
+  },
+  "sextetRateWav": {
+    "renderer": "Actual OfflineAudioContext and the shared resonance engine",
+    "sampleRate": 44100,
+    "channels": [
+      {
+        "peak": 0.15379802882671356,
+        "rms": 0.006152456626155033,
+        "clippedSamples": 0
+      },
+      {
+        "peak": 0.12140072137117386,
+        "rms": 0.005301815220555055,
+        "clippedSamples": 0
+      }
+    ],
+    "floatPeak": 0.15379802882671356,
+    "duration": 27.008344671201815,
+    "frames": 1191068,
+    "clippedSamples": 0,
+    "attacks": 28,
+    "overlappingAttacks": 7,
+    "sourceNodes": 134,
+    "physicalDuration": 24.608333333333324,
+    "tail": 2.4,
+    "renderMs": 273.59999999962747,
+    "preRoll": 3.7333333333333227,
+    "rates": [
+      {
+        "clipId": "returning-motif",
+        "rate": 1.25
+      },
+      {
+        "clipId": "hairpin-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "arc-crossing",
+        "rate": 1
+      },
+      {
+        "clipId": "terraces-opening",
+        "rate": 1
+      },
+      {
+        "clipId": "descending-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "rain-foundation",
+        "rate": 1
+      }
+    ],
+    "interpretation": "Recorded physical captures with reversible surface tuning and uniform performance rate; original pitches and natural resonator decays are preserved unless explicitly tuned or transposed."
+  },
+  "sextetOriginalRateWav": {
+    "renderer": "Actual OfflineAudioContext and the shared resonance engine",
+    "sampleRate": 44100,
+    "channels": [
+      {
+        "peak": 0.15379802882671356,
+        "rms": 0.005979507492529309,
+        "clippedSamples": 0
+      },
+      {
+        "peak": 0.12140072137117386,
+        "rms": 0.005081511143816273,
+        "clippedSamples": 0
+      }
+    ],
+    "floatPeak": 0.15379802882671356,
+    "duration": 27.008344671201815,
+    "frames": 1191068,
+    "clippedSamples": 0,
+    "attacks": 28,
+    "overlappingAttacks": 7,
+    "sourceNodes": 134,
+    "physicalDuration": 24.608333333333324,
+    "tail": 2.4,
+    "renderMs": 306.7000000011176,
+    "preRoll": 3.7333333333333227,
+    "rates": [
+      {
+        "clipId": "returning-motif",
+        "rate": 1
+      },
+      {
+        "clipId": "hairpin-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "arc-crossing",
+        "rate": 1
+      },
+      {
+        "clipId": "terraces-opening",
+        "rate": 1
+      },
+      {
+        "clipId": "descending-answer",
+        "rate": 1
+      },
+      {
+        "clipId": "rain-foundation",
+        "rate": 1
+      }
+    ],
+    "interpretation": "Recorded physical captures with reversible surface tuning and uniform performance rate; original pitches and natural resonator decays are preserved unless explicitly tuned or transposed."
+  },
+  "sextetStopped": {
+    "active": false,
+    "context": "uncreated",
+    "elapsed": 0.02190476190476187,
+    "pending": 28,
+    "duration": 27.008333333333322,
+    "attacks": 28,
+    "overlap": 7,
+    "sources": [
+      {
+        "partId": "motif",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "gesture",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "arch",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "chord",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "low-answer",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "foundation",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      }
+    ],
+    "audit": {
+      "status": "stopped",
+      "detail": "",
+      "audioOrigin": 0.3409070294784581,
+      "delay": 0.1,
+      "scheduled": [],
+      "late": []
+    }
+  }
+}

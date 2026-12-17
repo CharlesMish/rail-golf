@@ -1,0 +1,81 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "reply-benches-wall-control-v1",
+    "name": "Reply Benches — Walls Only",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -7
+    },
+    "objects": [
+      {
+        "id": "west-wall",
+        "kind": "bank",
+        "x": -7,
+        "z": 26,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "east-wall",
+        "kind": "bank",
+        "x": 7,
+        "z": 26,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 3
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 20,
+        "charge": 0.4
+      },
+      "fixed": [
+        "west-wall",
+        "east-wall"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "Control study: the two timber back walls without their low metal receiving surfaces.",
+  "sourceBuild": "1605088c9d13642a78e2d2fd6851e74391ae188c",
+  "opening": {
+    "railIndex": 1,
+    "originX": -7,
+    "yaw": 0,
+    "elevation": 20,
+    "charge": 0.4
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 2,
+      "z": 20
+    },
+    "radius": 50,
+    "yaw": 35,
+    "elevation": 30
+  }
+}

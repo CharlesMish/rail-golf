@@ -1,0 +1,19 @@
+.film{container-type:inline-size;margin:0;min-width:0;border:1px solid #35484b;border-radius:12px;overflow:hidden;background:#0b1418;color:#e6ece9}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;font-weight:650;font-size:14px}
+.heading small{font-size:11px;font-weight:400;color:#b2c1bf;margin-left:8px}
+.heading button{border:1px solid #577073;border-radius:6px;background:#14282d;color:#e6ece9;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.heading button:focus-visible{outline:2px solid #8ce3de;outline-offset:2px}
+.stage{position:relative;width:100%;aspect-ratio:1.6;background:#0b1115;min-height:240px}
+.stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto}
+.stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.panels{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;pointer-events:none}
+.panel{position:relative;overflow:hidden;border:1px solid #6d868b44;min-width:0}
+.caption{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;padding:7px 8px 12px;background:linear-gradient(#0c151be6,transparent);font-size:12px;text-shadow:0 1px 3px #000}
+.caption strong{color:#f0f3e8;font-size:12px}.caption span{color:#c4d8d6;font-size:11px}
+.status{position:absolute;bottom:0;left:0;right:0;padding:9px 8px 6px;background:linear-gradient(transparent,#0c151be6);font-size:11px;line-height:1.3;white-space:normal;color:#dde8dc;text-shadow:0 1px 3px #000}
+.error{position:absolute;inset:25% 8%;display:grid;place-content:center;margin:0;padding:16px;background:#14242cf2;border:1px solid #73918e;border-radius:8px;line-height:1.5;font-size:13px;overflow:auto}
+.film figcaption{padding:10px 12px;color:#adc0c0;font-size:11px;line-height:1.5}
+@media(max-width:560px){.heading{flex-wrap:wrap}.heading small{display:block;margin:3px 0 0}.stage{aspect-ratio:1.1}.caption{padding:5px 5px 12px;display:block}.caption strong,.caption span{display:block;font-size:10px}.status{padding:9px 5px 5px;font-size:9px}.error{inset:18% 5%;font-size:12px}}
+
+.sextet{aspect-ratio:1.8}
+@container(max-width:560px){.sextet{aspect-ratio:.72}.sextet .caption{padding:5px 5px 12px;display:block}.sextet .caption strong,.sextet .caption span{display:block;font-size:10px}.sextet .status{padding:9px 5px 5px;font-size:9px}}

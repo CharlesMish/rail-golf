@@ -1,0 +1,11 @@
+{
+  "origin": "https://2d04a9e2-rail-golf.charlesmish.workers.dev",
+  "browser": "158.0.8127.0",
+  "scope": "Scripted WebGL, software rendering, emulated touch. No listening or physical device claim.",
+  "checks": [
+    {
+      "check": "Unknown shelf and corrupt notebook preserved. Touch sound remains reachable. Temporary Keep, download and silent restore succeed."
+    }
+  ],
+  "errors": []
+}

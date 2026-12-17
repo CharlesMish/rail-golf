@@ -1,0 +1,95 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "open-span-v1",
+    "name": "Open Span",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -4
+    },
+    "objects": [
+      {
+        "id": "step-1",
+        "kind": "ramp",
+        "x": 0,
+        "z": 18,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "step-2",
+        "kind": "plate",
+        "x": 0,
+        "z": 30,
+        "yaw": 0,
+        "lift": 3,
+        "tilt": -10,
+        "voice": {
+          "material": "metal",
+          "degree": 2
+        }
+      },
+      {
+        "id": "step-3",
+        "kind": "bank",
+        "x": 0,
+        "z": 44,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 4
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 8,
+        "charge": 0.35
+      },
+      "fixed": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "A timber ramp, a metal plate, and a timber bank stand in one line. Some flights stay on the ramp. Some reach the plate. Some pass the plate and arrive at the bank later.",
+  "sourceBuild": "922b371675461f2a048432953431dfd54ee48e5b",
+  "opening": {
+    "railIndex": 1,
+    "originX": -4,
+    "yaw": 0,
+    "elevation": 8,
+    "charge": 0.35
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 5,
+      "z": 18
+    },
+    "radius": 64,
+    "yaw": 0,
+    "elevation": 22
+  }
+}

@@ -1,0 +1,1 @@
+{"source":"15e8e541ef9b2d83e4b4ad47dd3390aad7480d2e","environment":"Node CPU only; no rendering or physical-phone inference","node":"v24.22.3","platform":"linux","arch":"x64","sources":5,"instances":7,"prepareMs":38.05832700000002,"previews":1000,"medianMs":0.008563000000009424,"p95Ms":0.03407099999998309,"maxMs":0.6983850000000018}

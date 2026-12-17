@@ -1,0 +1,600 @@
+{
+  "build": "d5da533f28",
+  "liveCompleted": {
+    "active": false,
+    "context": "uncreated",
+    "elapsed": 52.187206301363446,
+    "pending": 0,
+    "duration": 52.187206301363446,
+    "attacks": 28,
+    "overlap": 7,
+    "sources": [
+      {
+        "partId": "motif",
+        "started": 100,
+        "cleaned": 0,
+        "finished": 100,
+        "active": 0
+      },
+      {
+        "partId": "gesture",
+        "started": 15,
+        "cleaned": 0,
+        "finished": 15,
+        "active": 0
+      },
+      {
+        "partId": "arch",
+        "started": 24,
+        "cleaned": 0,
+        "finished": 24,
+        "active": 0
+      },
+      {
+        "partId": "chord",
+        "started": 19,
+        "cleaned": 0,
+        "finished": 19,
+        "active": 0
+      },
+      {
+        "partId": "low-answer",
+        "started": 26,
+        "cleaned": 0,
+        "finished": 26,
+        "active": 0
+      },
+      {
+        "partId": "foundation",
+        "started": 38,
+        "cleaned": 0,
+        "finished": 38,
+        "active": 0
+      }
+    ],
+    "audit": {
+      "status": "finished",
+      "detail": "Recorded composition finished, including its acoustic tails.",
+      "audioOrigin": 0.1928798185941043,
+      "delay": 0.1,
+      "scheduled": [
+        {
+          "partId": "foundation",
+          "sourceId": "phrase-ffe89135da94bba6",
+          "instanceId": "rain-foundation:0",
+          "impactIndex": 0,
+          "time": 3.7333333333333227,
+          "target": 3.926213151927427,
+          "scheduled": 3.926213151927427,
+          "observedAt": 3.851609977324263,
+          "nodes": 19
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 0,
+          "time": 3.7333333333333227,
+          "target": 3.926213151927427,
+          "scheduled": 3.926213151927427,
+          "observedAt": 3.851609977324263,
+          "nodes": 11
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 1,
+          "time": 4.2916666666666545,
+          "target": 4.484546485260759,
+          "scheduled": 4.484546485260759,
+          "observedAt": 4.4117913832199545,
+          "nodes": 11
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 2,
+          "time": 4.691666666666653,
+          "target": 4.884546485260757,
+          "scheduled": 4.884546485260757,
+          "observedAt": 4.812335600907029,
+          "nodes": 9
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 3,
+          "time": 4.999999999999986,
+          "target": 5.19287981859409,
+          "scheduled": 5.19287981859409,
+          "observedAt": 5.131609977324263,
+          "nodes": 11
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:0",
+          "impactIndex": 4,
+          "time": 5.54166666666665,
+          "target": 5.734546485260754,
+          "scheduled": 5.734546485260754,
+          "observedAt": 5.671473922902495,
+          "nodes": 8
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 0,
+          "time": 6.399999999999989,
+          "target": 6.592879818594093,
+          "scheduled": 6.592879818594093,
+          "observedAt": 6.530612244897959,
+          "nodes": 3
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 1,
+          "time": 6.424999999999989,
+          "target": 6.617879818594093,
+          "scheduled": 6.617879818594093,
+          "observedAt": 6.550929705215419,
+          "nodes": 3
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 2,
+          "time": 6.758333333333321,
+          "target": 6.951213151927425,
+          "scheduled": 6.951213151927425,
+          "observedAt": 6.890521541950114,
+          "nodes": 3
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 3,
+          "time": 8.566666666666649,
+          "target": 8.759546485260753,
+          "scheduled": 8.759546485260753,
+          "observedAt": 8.690068027210884,
+          "nodes": 3
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 0,
+          "time": 9.066666666666656,
+          "target": 9.25954648526076,
+          "scheduled": 9.25954648526076,
+          "observedAt": 9.192199546485261,
+          "nodes": 11
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 1,
+          "time": 9.624999999999988,
+          "target": 9.817879818594092,
+          "scheduled": 9.817879818594092,
+          "observedAt": 9.752380952380953,
+          "nodes": 11
+        },
+        {
+          "partId": "gesture",
+          "sourceId": "phrase-c2ceeec44f1bc5d5",
+          "instanceId": "hairpin-answer:0",
+          "impactIndex": 4,
+          "time": 9.933333333333326,
+          "target": 10.12621315192743,
+          "scheduled": 10.12621315192743,
+          "observedAt": 10.051337868480726,
+          "nodes": 3
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 2,
+          "time": 10.024999999999986,
+          "target": 10.21787981859409,
+          "scheduled": 10.21787981859409,
+          "observedAt": 10.150022675736961,
+          "nodes": 9
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 3,
+          "time": 10.333333333333318,
+          "target": 10.526213151927422,
+          "scheduled": 10.526213151927422,
+          "observedAt": 10.451882086167801,
+          "nodes": 11
+        },
+        {
+          "partId": "motif",
+          "sourceId": "phrase-74eb4880fdc82de1",
+          "instanceId": "returning-motif:1",
+          "impactIndex": 4,
+          "time": 10.874999999999982,
+          "target": 11.067879818594086,
+          "scheduled": 11.067879818594086,
+          "observedAt": 10.991746031746032,
+          "nodes": 8
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 0,
+          "time": 11.733333333333324,
+          "target": 11.926213151927428,
+          "scheduled": 11.926213151927428,
+          "observedAt": 11.850884353741497,
+          "nodes": 4
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 1,
+          "time": 12.68333333333332,
+          "target": 12.876213151927423,
+          "scheduled": 12.876213151927423,
+          "observedAt": 12.811609977324263,
+          "nodes": 5
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 2,
+          "time": 13.574999999999983,
+          "target": 13.767879818594087,
+          "scheduled": 13.767879818594087,
+          "observedAt": 13.691065759637189,
+          "nodes": 4
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 3,
+          "time": 14.783333333333314,
+          "target": 14.976213151927418,
+          "scheduled": 14.976213151927418,
+          "observedAt": 14.910113378684807,
+          "nodes": 5
+        },
+        {
+          "partId": "arch",
+          "sourceId": "phrase-50c310c067cd6fdc",
+          "instanceId": "arc-crossing:0",
+          "impactIndex": 4,
+          "time": 15.274999999999979,
+          "target": 15.467879818594083,
+          "scheduled": 15.467879818594083,
+          "observedAt": 15.391927437641723,
+          "nodes": 6
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 0,
+          "time": 17.066666666666656,
+          "target": 17.25954648526076,
+          "scheduled": 17.25954648526076,
+          "observedAt": 17.191473922902496,
+          "nodes": 4
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 1,
+          "time": 18.133333333333322,
+          "target": 18.326213151927426,
+          "scheduled": 18.326213151927426,
+          "observedAt": 18.250884353741498,
+          "nodes": 5
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 2,
+          "time": 18.133333333333322,
+          "target": 18.326213151927426,
+          "scheduled": 18.326213151927426,
+          "observedAt": 18.250884353741498,
+          "nodes": 5
+        },
+        {
+          "partId": "chord",
+          "sourceId": "phrase-93d3fcc3700e8902",
+          "instanceId": "terraces-opening:0",
+          "impactIndex": 3,
+          "time": 18.466666666666654,
+          "target": 18.65954648526076,
+          "scheduled": 18.65954648526076,
+          "observedAt": 18.581768707482993,
+          "nodes": 5
+        },
+        {
+          "partId": "foundation",
+          "sourceId": "phrase-ffe89135da94bba6",
+          "instanceId": "rain-foundation:1",
+          "impactIndex": 0,
+          "time": 19.733333333333324,
+          "target": 19.926213151927428,
+          "scheduled": 19.926213151927428,
+          "observedAt": 19.85015873015873,
+          "nodes": 19
+        },
+        {
+          "partId": "low-answer",
+          "sourceId": "phrase-829a66aead120543",
+          "instanceId": "descending-answer:0",
+          "impactIndex": 0,
+          "time": 19.733333333333324,
+          "target": 19.926213151927428,
+          "scheduled": 19.926213151927428,
+          "observedAt": 19.85015873015873,
+          "nodes": 13
+        },
+        {
+          "partId": "low-answer",
+          "sourceId": "phrase-829a66aead120543",
+          "instanceId": "descending-answer:1",
+          "impactIndex": 0,
+          "time": 23.733333333333327,
+          "target": 23.92621315192743,
+          "scheduled": 23.92621315192743,
+          "observedAt": 23.852698412698413,
+          "nodes": 13
+        }
+      ],
+      "late": []
+    }
+  },
+  "renderings": {
+    "original": {
+      "renderer": "Shared acoustic adapter in actual OfflineAudioContext",
+      "sampleRate": 44100,
+      "channels": [
+        {
+          "peak": 0.15379802882671356,
+          "rms": 0.005979507543952419,
+          "clippedSamples": 0
+        },
+        {
+          "peak": 0.12140072137117386,
+          "rms": 0.005081511119758835,
+          "clippedSamples": 0
+        }
+      ],
+      "floatPeak": 0.15379802882671356,
+      "duration": 27.008344671201815,
+      "frames": 1191068,
+      "clippedSamples": 0,
+      "attacks": 28,
+      "overlappingAttacks": 7,
+      "sourceNodes": 134,
+      "physicalDuration": 24.608333333333324,
+      "tail": 2.3999999999999986,
+      "renderMs": 316.40000000596046,
+      "peakSources": 33,
+      "peakNodes": 113,
+      "voices": [
+        {
+          "partId": "motif",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "gesture",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "arch",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "chord",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "low-answer",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "foundation",
+          "voiceId": "original-v1"
+        }
+      ]
+    },
+    "voiced": {
+      "renderer": "Shared acoustic adapter in actual OfflineAudioContext",
+      "sampleRate": 44100,
+      "channels": [
+        {
+          "peak": 0.07785653322935104,
+          "rms": 0.005868608259349807,
+          "clippedSamples": 0
+        },
+        {
+          "peak": 0.0987807884812355,
+          "rms": 0.004271310629919351,
+          "clippedSamples": 0
+        }
+      ],
+      "floatPeak": 0.0987807884812355,
+      "duration": 52.18721088435374,
+      "frames": 2301456,
+      "clippedSamples": 0,
+      "attacks": 28,
+      "overlappingAttacks": 7,
+      "sourceNodes": 222,
+      "physicalDuration": 24.608333333333324,
+      "tail": 27.578872968030122,
+      "renderMs": 1789.7999999970198,
+      "peakSources": 134,
+      "peakNodes": 341,
+      "voices": [
+        {
+          "partId": "motif",
+          "voiceId": "heartwood-marimba-dry-v1"
+        },
+        {
+          "partId": "gesture",
+          "voiceId": "hatchery-husk-clap-struck-v1"
+        },
+        {
+          "partId": "arch",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "chord",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "low-answer",
+          "voiceId": "heartwood-marimba-dry-v1"
+        },
+        {
+          "partId": "foundation",
+          "voiceId": "heartwood-bronze-dry-v1"
+        }
+      ]
+    },
+    "match": {
+      "original": 1,
+      "voiced": 0.7777348034474855,
+      "method": "Whole-rendition energy over a common full-tail window; attenuation only; peak at most 0.8. Not perceptual loudness."
+    }
+  },
+  "matchedPlaybackStarted": {
+    "active": true,
+    "context": "running",
+    "elapsed": 0.6198185941043084,
+    "pending": 0,
+    "duration": 52.18721088435374,
+    "attacks": 1,
+    "overlap": 1,
+    "sources": [
+      {
+        "partId": "motif",
+        "started": 1,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 1
+      },
+      {
+        "partId": "gesture",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "arch",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "chord",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "low-answer",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      },
+      {
+        "partId": "foundation",
+        "started": 0,
+        "cleaned": 0,
+        "finished": 0,
+        "active": 0
+      }
+    ],
+    "audit": {
+      "status": "playing",
+      "detail": "Recorded playback; no physical simulation.",
+      "audioOrigin": 0.11160997732426305,
+      "delay": 0.1,
+      "scheduled": [
+        {
+          "partId": "motif",
+          "sourceId": "phrase-ffe89135da94bba6",
+          "instanceId": "rain-foundation:0",
+          "impactIndex": 0,
+          "time": 0,
+          "target": 0.11160997732426305,
+          "scheduled": 0.11160997732426305,
+          "observedAt": 0.040634920634920635,
+          "nodes": 1
+        }
+      ],
+      "late": []
+    }
+  },
+  "matchedWav": {
+    "channels": 2,
+    "sampleRate": 44100,
+    "frames": 2301456,
+    "bytesPerSample": 2,
+    "quantizedPeak": 0.076812744140625,
+    "clippedSamples": 0
+  },
+  "jsonExport": {
+    "format": "rail-golf-acoustic-interpretation",
+    "version": 1,
+    "scoreEqualsOriginal": true,
+    "assignments": [
+      {
+        "partId": "motif",
+        "voiceId": "heartwood-marimba-dry-v1"
+      },
+      {
+        "partId": "gesture",
+        "voiceId": "hatchery-husk-clap-struck-v1"
+      },
+      {
+        "partId": "arch",
+        "voiceId": "original-v1"
+      },
+      {
+        "partId": "chord",
+        "voiceId": "original-v1"
+      },
+      {
+        "partId": "low-answer",
+        "voiceId": "heartwood-marimba-dry-v1"
+      },
+      {
+        "partId": "foundation",
+        "voiceId": "heartwood-bronze-dry-v1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "open-span-floor-v1",
+    "name": "Open Span, Far Floor",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": -4
+    },
+    "objects": [
+      {
+        "id": "step-1",
+        "kind": "ramp",
+        "x": 0,
+        "z": 18,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "step-2",
+        "kind": "plate",
+        "x": 0,
+        "z": 30,
+        "yaw": 0,
+        "lift": 3,
+        "tilt": -10,
+        "voice": {
+          "material": "metal",
+          "degree": 2
+        }
+      },
+      {
+        "id": "step-3",
+        "kind": "bank",
+        "x": 0,
+        "z": 44,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 4
+        }
+      },
+      {
+        "id": "far-floor",
+        "kind": "ramp",
+        "x": 0,
+        "z": 36,
+        "yaw": -180,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 8,
+        "charge": 0.35
+      },
+      "fixed": [
+        "far-floor",
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "Open Span's ramp, plate and bank are where they were. A floor now leans back toward the bank. Near, middle and far are still three different landings, and the far one no longer has to be the end of the shot.",
+  "sourceBuild": "9c3ace925ef7e7feaa7a0a29a8bd542080255016",
+  "opening": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": -3,
+    "elevation": 28,
+    "charge": 0.5
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 5,
+      "z": 18
+    },
+    "radius": 64,
+    "yaw": 0,
+    "elevation": 22
+  }
+}

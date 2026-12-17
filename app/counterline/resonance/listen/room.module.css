@@ -1,0 +1,34 @@
+.room{height:100dvh;overflow:auto;background:radial-gradient(ellipse at 80% 0,#203e40,transparent 76%),#0a171c;color:#f9f3e8;font:15px/1.55 var(--font-sans),Arial,sans-serif;}
+.page{max-width:810px;margin:0 auto;padding:clamp(14px,3vw,32px) 18px;}
+.page nav,.transport{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.page nav a{color:#a2e2dc;font-size:14px;text-decoration:none;padding:8px 0;}
+.page nav a:hover{text-decoration:underline;}
+.page header{margin-block:16px 24px;border-radius:8px;overflow:hidden;padding:clamp(16px,3.5vw,32px);background:linear-gradient(90deg,#061819 5%,#091820d9 52%,#06202233),url(/start/resonance.webp) center/cover;}
+.page header span{font:bold 11px/1.4 var(--font-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#ffbd81;}
+.page h1{font:400 clamp(32px,5.5vw,54px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:10px 0;}
+.page p{max-width:46ch;color:#e0ece8;}
+.windows,.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.page button{font:600 14px/1.3 var(--font-sans),Arial,sans-serif;cursor:pointer;min-height:46px;color:#d8eeea;background:#11292f;border:1px solid #456068;border-radius:5px;}
+.page button:hover{border-color:#ffbc83;}
+.windows button[aria-pressed=true]{background:#99dcd6;color:#13292c;}
+.transport{margin:14px 0;font:600 16px/1.5 var(--font-mono,monospace);color:#ffbf8a;white-space:pre-wrap;}
+.transport button{min-width:80px;}
+.page button:disabled{opacity:.55;cursor:default;}
+.voices{grid-template-columns:1fr 1fr;gap:12px;}
+.voices button{padding:18px;text-align:left;display:flex;flex-direction:column;gap:7px;}
+.voices strong{font-size:18px;}
+.voices strong:before{content:'▶';font-size:13px;margin-right:10px;color:#ffc28c;}
+.voices span{font-weight:400;color:#bfd2d4;line-height:1.45;}
+.voices button[aria-pressed=true]{border-color:#faba82;background:#393331;color:#ffca9e;}
+.page p[role]{font-size:13px;color:#99c8c5;margin-top:18px;max-width:none;}
+@media(max-width:560px){
+ .page{padding:10px 12px 24px;font-size:14px;}
+ .page header{margin:10px 0 15px;background-position:30%;text-shadow:0 1px 4px #041417;}
+ .page header p{background:#0a181dd9;border-radius:4px;padding:6px;}
+ .windows button,.voices span{font-size:12px;}
+ .voices{grid-template-columns:1fr;gap:7px;}
+ .voices button{padding:10px 14px;gap:3px;}
+ .voices strong{font-size:16px;}
+ .transport{margin:9px 0;font-size:14px;}
+}
+@media(max-width:420px){.page nav{gap:6px;}.page nav a{font-size:12px;}}

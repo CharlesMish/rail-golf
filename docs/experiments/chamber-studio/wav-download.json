@@ -1,0 +1,10 @@
+{
+  "renderer": "Actual browser WAV download from Chamber Studio export button",
+  "bytes": 4211596,
+  "sha256": "71f870df3bdd94c57defc31e7717deae0f0cab0c3f752bbc78d55ef505c0531b",
+  "channels": 2,
+  "sampleRate": 44100,
+  "frames": 1052888,
+  "sampleWidth": 2,
+  "duration": 23.875011337868482
+}

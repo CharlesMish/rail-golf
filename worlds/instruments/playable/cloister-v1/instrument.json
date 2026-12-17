@@ -1,0 +1,157 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 1,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "cloister-v1",
+    "name": "Cloister",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": 0
+    },
+    "objects": [
+      {
+        "id": "back",
+        "kind": "bank",
+        "x": 0,
+        "z": 44,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 1
+        }
+      },
+      {
+        "id": "back-floor",
+        "kind": "ramp",
+        "x": 0,
+        "z": 36,
+        "yaw": -180,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      },
+      {
+        "id": "west",
+        "kind": "bank",
+        "x": -15,
+        "z": 28,
+        "yaw": 110,
+        "voice": {
+          "material": "timber",
+          "degree": 0
+        }
+      },
+      {
+        "id": "west-floor",
+        "kind": "ramp",
+        "x": -9.0,
+        "z": 26.0,
+        "yaw": 110,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      },
+      {
+        "id": "east",
+        "kind": "bank",
+        "x": 15,
+        "z": 28,
+        "yaw": 70,
+        "voice": {
+          "material": "timber",
+          "degree": 2
+        }
+      },
+      {
+        "id": "east-floor",
+        "kind": "ramp",
+        "x": 9.0,
+        "z": 26.0,
+        "yaw": -110,
+        "voice": {
+          "material": "metal",
+          "degree": 0
+        }
+      },
+      {
+        "id": "eave-w",
+        "kind": "plate",
+        "x": -10,
+        "z": 38,
+        "yaw": -45,
+        "lift": 9,
+        "tilt": 30,
+        "voice": {
+          "material": "metal",
+          "degree": 2
+        }
+      },
+      {
+        "id": "eave-e",
+        "kind": "plate",
+        "x": 10,
+        "z": 38,
+        "yaw": 45,
+        "lift": 9,
+        "tilt": 30,
+        "voice": {
+          "material": "metal",
+          "degree": 3
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 0,
+        "elevation": 48,
+        "charge": 0.37
+      },
+      "fixed": [
+        "back",
+        "back-floor",
+        "east",
+        "east-floor",
+        "eave-e",
+        "eave-w",
+        "west",
+        "west-floor"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    }
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": "tuned-even"
+  },
+  "invitation": "Three walled courts open onto one yard. Each wall has a floor in front of it that leans back toward the wall, and two metal eaves hang over the far corners. Low shots, high shots and shots to either side all find a court. A ball that lands in a court often comes back to it.",
+  "sourceBuild": "e4f789d06e432dbc21a9b92fe27fa4b62a40fcaf",
+  "opening": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": 0,
+    "elevation": 48,
+    "charge": 0.37
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 4,
+      "z": 33
+    },
+    "radius": 66,
+    "yaw": -28,
+    "elevation": 36
+  }
+}

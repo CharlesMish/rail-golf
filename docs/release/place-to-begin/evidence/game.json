@@ -1,0 +1,33 @@
+{
+  "origin": "https://25ec7775-rail-golf.charlesmish.workers.dev",
+  "browser": "158.0.8127.0",
+  "scope": "Scripted Chromium, SwiftShader, emulated touch. No human listening or device certification.",
+  "errors": [],
+  "results": [
+    {
+      "test": "Landing, keyboard-accessible help, six viewport widths",
+      "canvases": 0,
+      "contexts": 0,
+      "localKeys": 0,
+      "sceneRequests": 0
+    },
+    {
+      "test": "Touch opening, Keep, Clear, Next, Recall, stations, restore, isolated canopy and return",
+      "ticks": [
+        "ramp-first",
+        "ring-the-wall"
+      ],
+      "elapsed": 4.9583333333333695
+    },
+    {
+      "test": "Blocked localStorage still allows a yard shot and temporary Keep with a warning"
+    },
+    {
+      "test": "Prior ace resumes Gallery through home, direct entry and Practice with unchanged saved bytes"
+    },
+    {
+      "test": "Timber aim, timed charge, actual shot, result, adjust, saved history, return",
+      "headline": "MISSED MILL BELL"
+    }
+  ]
+}

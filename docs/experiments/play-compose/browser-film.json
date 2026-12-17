@@ -1,0 +1,23 @@
+{
+  "environment": "Local Chromium 158 headless / SwiftShader, 900x650, no audio device; rendered visual inspection, no subjective listening",
+  "start": {
+    "status": [
+      "Recorded playback; no physical simulation.",
+      "All lanes use the same C3–C5 pitch scale. 0.808 s of physical pre-roll is retained before bar 1."
+    ],
+    "film": "Performance Film\nPlay composition\nStop\n1.40 s · Playing\nPerformance Film Recorded playback\nExpand film\nBow motif\nAnswering Bow\n1.36 s · recorded flight\nHall answer\nRicochet Hall\nLaunch at 2.43 s\nFar return\nOpen Span, Far Floor\nLaunch at 3.56 s\nPart 4\nNo phrase\nOriginal captured paths, viewed together. Free-flight samples are joined linearly; contact intervals step between captured positions. These views do not ru"
+  },
+  "final": {
+    "status": [
+      "Recorded composition finished, including its acoustic tails.",
+      "All lanes use the same C3–C5 pitch scale. 0.808 s of physical pre-roll is retained before bar 1."
+    ],
+    "film": "Performance Film\nPlay composition\nStop\n15.56 s · Stopped\nPerformance Film Recorded playback\nExpand film\nBow motif\nAnswering Bow\nAt rest\nHall answer\nRicochet Hall\nAt rest\nFar return\nOpen Span, Far Floor\nAt rest\nPart 4\nNo phrase\nOriginal captured paths, viewed togethe"
+  },
+  "idleFrameSample": {
+    "samples": 121,
+    "median": 16.69999999999709,
+    "p90": 16.70000000001164,
+    "max": 16.80000000000291
+  }
+}

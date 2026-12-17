@@ -1,0 +1,93 @@
+{
+  "origin": "https://e025d4e9-rail-golf.charlesmish.workers.dev",
+  "browser": "158.0.8127.0",
+  "scope": "Scripted Chromium, SwiftShader and emulated touch.",
+  "checks": [
+    {
+      "test": "Keyboard activation retains focus and pointer activation returns the keys to the yard"
+    },
+    {
+      "test": "exchange actual shot, display, receipt and Keep",
+      "changes": [
+        {
+          "number": 0,
+          "label": ""
+        },
+        {
+          "number": 150,
+          "label": "Through the arch"
+        },
+        {
+          "number": 250,
+          "label": "Loading ramp"
+        },
+        {
+          "number": 275,
+          "label": "Loading ramp"
+        },
+        {
+          "number": 425,
+          "label": "Far wall"
+        },
+        {
+          "number": 450,
+          "label": "Far wall"
+        },
+        {
+          "number": 475,
+          "label": "Far wall"
+        }
+      ],
+      "total": 475,
+      "rule": "exchange-arcade-v1"
+    },
+    {
+      "test": "Interrupted line clears the display"
+    },
+    {
+      "test": "Kept a completed Exchange line worth zero points"
+    },
+    {
+      "test": "timber actual shot, display, receipt and Keep",
+      "changes": [
+        {
+          "number": 0,
+          "label": ""
+        },
+        {
+          "number": 100,
+          "label": "Tread 1"
+        },
+        {
+          "number": 125,
+          "label": "Tread 1"
+        },
+        {
+          "number": 275,
+          "label": "Tread 2"
+        },
+        {
+          "number": 300,
+          "label": "Tread 2"
+        },
+        {
+          "number": 1100,
+          "label": "Tread run"
+        },
+        {
+          "number": 1125,
+          "label": "Tread run"
+        }
+      ],
+      "total": 1125,
+      "rule": "placeholder-v5"
+    },
+    {
+      "test": "Preference follows the player, leaves old receipts, challenges, canopy and unknown preference data alone"
+    },
+    {
+      "test": "A preference write failure still changes display without affecting Keep"
+    }
+  ],
+  "errors": []
+}

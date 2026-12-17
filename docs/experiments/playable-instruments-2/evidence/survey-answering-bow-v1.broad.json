@@ -1,0 +1,749 @@
+{
+ "instrument": "answering-bow-v1",
+ "shots": 47175,
+ "rejected": 0,
+ "audibleShare": 0.1132,
+ "relationshipShare": 0.0097,
+ "distinctPitchShare": 0.0097,
+ "returnShare": 0.0004,
+ "dribbleShare": 0,
+ "meanBeatsWhenSounding": 1.096,
+ "pieceReach": {
+  "bow": 0.0522,
+  "west": 0.0174,
+  "east": 0.0174,
+  "west-wall": 0.0181,
+  "east-wall": 0.0181
+ },
+ "pitchesHeard": [
+  "A4",
+  "C4",
+  "D4",
+  "E4",
+  "G4"
+ ],
+ "distinctRelationships": 22,
+ "findableRelationships": 0,
+ "findable": [],
+ "gridNeighbourSameRelationship": 0.9169,
+ "gridNeighbourSameFirstPiece": 0.4836,
+ "noteAccess": {
+  "bow": {
+   "firstShare": 0.0512,
+   "anyShare": 0.0522,
+   "gain": [
+    0.161,
+    0.594,
+    1
+   ]
+  },
+  "west": {
+   "firstShare": 0.0161,
+   "anyShare": 0.0174,
+   "gain": [
+    0.264,
+    0.596,
+    1
+   ]
+  },
+  "east": {
+   "firstShare": 0.0161,
+   "anyShare": 0.0174,
+   "gain": [
+    0.264,
+    0.596,
+    1
+   ]
+  },
+  "west-wall": {
+   "firstShare": 0.0149,
+   "anyShare": 0.0181,
+   "gain": [
+    0.128,
+    0.573,
+    1
+   ]
+  },
+  "east-wall": {
+   "firstShare": 0.0149,
+   "anyShare": 0.0181,
+   "gain": [
+    0.128,
+    0.573,
+    1
+   ]
+  }
+ },
+ "neighbourContrast": {
+  "same": 0.4331,
+  "differentSounding": 0.0855,
+  "toSilence": 0.4814,
+  "pairs": 25232
+ },
+ "meanPitchesWhenSounding": 1.088,
+ "families": [
+  {
+   "rel": "(silent)",
+   "count": 41835,
+   "share": 0.8868,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -45,
+     "elevation": 10,
+     "charge": 0.2
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -45,
+     "elevation": 10,
+     "charge": 0.25
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -45,
+     "elevation": 10,
+     "charge": 0.3
+    }
+   ]
+  },
+  {
+   "rel": "bow",
+   "count": 2048,
+   "share": 0.0434,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 7.5,
+     "elevation": 15,
+     "charge": 0.5
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 7.5,
+     "elevation": 15,
+     "charge": 0.55
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 7.5,
+     "elevation": 15,
+     "charge": 0.6
+    }
+   ]
+  },
+  {
+   "rel": "west",
+   "count": 734,
+   "share": 0.0156,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 2.5,
+     "elevation": 10,
+     "charge": 0.55
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 2.5,
+     "elevation": 10,
+     "charge": 0.6
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 2.5,
+     "elevation": 10,
+     "charge": 0.65
+    }
+   ]
+  },
+  {
+   "rel": "east",
+   "count": 734,
+   "share": 0.0156,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 35,
+     "elevation": 10,
+     "charge": 0.25
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 35,
+     "elevation": 10,
+     "charge": 0.3
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 35,
+     "elevation": 10,
+     "charge": 0.35
+    }
+   ]
+  },
+  {
+   "rel": "west-wall",
+   "count": 684,
+   "share": 0.0145,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -25,
+     "elevation": 35,
+     "charge": 0.3
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -25,
+     "elevation": 40,
+     "charge": 0.25
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -25,
+     "elevation": 45,
+     "charge": 0.25
+    }
+   ]
+  },
+  {
+   "rel": "east-wall",
+   "count": 684,
+   "share": 0.0145,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 42.5,
+     "elevation": 10,
+     "charge": 0.4
+    },
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 42.5,
+     "elevation": 10,
+     "charge": 0.45
+    },
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 42.5,
+     "elevation": 10,
+     "charge": 0.5
+    }
+   ]
+  },
+  {
+   "rel": "bow > west-wall",
+   "count": 115,
+   "share": 0.0024,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.6
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.65
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.7
+    }
+   ]
+  },
+  {
+   "rel": "bow > east-wall",
+   "count": 115,
+   "share": 0.0024,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 25,
+     "elevation": 10,
+     "charge": 0.85
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 25,
+     "elevation": 10,
+     "charge": 1
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 25,
+     "elevation": 15,
+     "charge": 0.65
+    }
+   ]
+  },
+  {
+   "rel": "bow > west",
+   "count": 54,
+   "share": 0.0011,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 15,
+     "elevation": 15,
+     "charge": 0.55
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 15,
+     "elevation": 15,
+     "charge": 0.6
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 15,
+     "elevation": 15,
+     "charge": 0.65
+    }
+   ]
+  },
+  {
+   "rel": "bow > east",
+   "count": 54,
+   "share": 0.0011,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 22.5,
+     "elevation": 10,
+     "charge": 0.7
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 22.5,
+     "elevation": 10,
+     "charge": 0.75
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 22.5,
+     "elevation": 10,
+     "charge": 0.8
+    }
+   ]
+  },
+  {
+   "rel": "west > west-wall",
+   "count": 21,
+   "share": 0.0004,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": -17.5,
+     "elevation": 10,
+     "charge": 0.35
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": -17.5,
+     "elevation": 10,
+     "charge": 0.4
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": -17.5,
+     "elevation": 10,
+     "charge": 0.45
+    }
+   ]
+  },
+  {
+   "rel": "east > east-wall",
+   "count": 21,
+   "share": 0.0004,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 37.5,
+     "elevation": 20,
+     "charge": 0.3
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 45,
+     "elevation": 45,
+     "charge": 0.2
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 45,
+     "elevation": 75,
+     "charge": 0.4
+    }
+   ]
+  },
+  {
+   "rel": "west-wall > bow",
+   "count": 18,
+   "share": 0.0004,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -15,
+     "elevation": 10,
+     "charge": 0.7
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -15,
+     "elevation": 10,
+     "charge": 0.8
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -15,
+     "elevation": 10,
+     "charge": 0.85
+    }
+   ]
+  },
+  {
+   "rel": "east-wall > bow",
+   "count": 18,
+   "share": 0.0004,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": 5,
+     "yaw": 35,
+     "elevation": 80,
+     "charge": 0.45
+    },
+    {
+     "railIndex": 1,
+     "originX": 10,
+     "yaw": 15,
+     "elevation": 10,
+     "charge": 0.7
+    },
+    {
+     "railIndex": 1,
+     "originX": 10,
+     "yaw": 15,
+     "elevation": 10,
+     "charge": 0.8
+    }
+   ]
+  },
+  {
+   "rel": "bow > west-wall > bow",
+   "count": 8,
+   "share": 0.0002,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.8
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.85
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.9
+    }
+   ]
+  },
+  {
+   "rel": "bow > east-wall > bow",
+   "count": 8,
+   "share": 0.0002,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.9
+    },
+    {
+     "railIndex": 1,
+     "originX": 0,
+     "yaw": 10,
+     "elevation": 15,
+     "charge": 0.95
+    },
+    {
+     "railIndex": 1,
+     "originX": 5,
+     "yaw": 0,
+     "elevation": 15,
+     "charge": 0.85
+    }
+   ]
+  },
+  {
+   "rel": "bow > east > east-wall",
+   "count": 5,
+   "share": 0.0001,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 15,
+     "elevation": 10,
+     "charge": 0.85
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 15,
+     "elevation": 10,
+     "charge": 0.9
+    },
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 15,
+     "elevation": 10,
+     "charge": 0.95
+    }
+   ]
+  },
+  {
+   "rel": "bow > west > west-wall",
+   "count": 5,
+   "share": 0.0001,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": 5,
+     "yaw": -15,
+     "elevation": 10,
+     "charge": 0.85
+    },
+    {
+     "railIndex": 1,
+     "originX": 5,
+     "yaw": -15,
+     "elevation": 10,
+     "charge": 0.9
+    },
+    {
+     "railIndex": 1,
+     "originX": 5,
+     "yaw": -15,
+     "elevation": 10,
+     "charge": 0.95
+    }
+   ]
+  },
+  {
+   "rel": "west > bow",
+   "count": 3,
+   "share": 0.0001,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 7.5,
+     "elevation": 15,
+     "charge": 0.45
+    },
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": 17.5,
+     "elevation": 70,
+     "charge": 0.25
+    },
+    {
+     "railIndex": 1,
+     "originX": 5,
+     "yaw": -35,
+     "elevation": 20,
+     "charge": 0.3
+    }
+   ]
+  },
+  {
+   "rel": "east > bow",
+   "count": 3,
+   "share": 0.0001,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 35,
+     "elevation": 20,
+     "charge": 0.3
+    },
+    {
+     "railIndex": 1,
+     "originX": 10,
+     "yaw": -17.5,
+     "elevation": 70,
+     "charge": 0.25
+    },
+    {
+     "railIndex": 1,
+     "originX": 10,
+     "yaw": -7.5,
+     "elevation": 15,
+     "charge": 0.45
+    }
+   ]
+  },
+  {
+   "rel": "west-wall > bow > west",
+   "count": 1,
+   "share": 0,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -15,
+     "elevation": 10,
+     "charge": 0.75
+    }
+   ]
+  },
+  {
+   "rel": "west-wall > bow > east-wall",
+   "count": 1,
+   "share": 0,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -15,
+     "elevation": 15,
+     "charge": 0.75
+    }
+   ]
+  },
+  {
+   "rel": "west-wall > bow > east",
+   "count": 1,
+   "share": 0,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -10,
+     "yaw": -15,
+     "elevation": 20,
+     "charge": 0.6
+    }
+   ]
+  },
+  {
+   "rel": "bow > west > bow",
+   "count": 1,
+   "share": 0,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": -5,
+     "yaw": 7.5,
+     "elevation": 10,
+     "charge": 0.9
+    }
+   ]
+  },
+  {
+   "rel": "bow > east > bow",
+   "count": 1,
+   "share": 0,
+   "examples": [
+    {
+     "railIndex": 1,
+     "originX": 5,
+     "yaw": -7.5,
+     "elevation": 10,
+     "charge": 0.9
+    }
+   ]
+  }
+ ],
+ "cpuSeconds": 285,
+ "grid": {
+  "originX": [
+   -10,
+   10,
+   5
+  ],
+  "yaw": [
+   -45,
+   45,
+   37
+  ],
+  "elevation": [
+   10,
+   80,
+   15
+  ],
+  "charge": [
+   0.2,
+   1,
+   17
+  ]
+ },
+ "definitions": {
+  "audible": "voiced gain >= 0.05",
+  "beat": "audible onsets within 80 ms merged into one",
+  "relationship": "two or more different pieces in order, immediate repeats collapsed",
+  "return": "a piece heard again after another piece",
+  "noteAccess": "firstShare: the piece is the first audible beat; anyShare: it sounds at all; gain: 10/50/90th percentile of its audible strikes",
+  "neighbourContrast": "one-step neighbour pairs where at least one shot sounds: same phrase / a different sounding phrase / a change to silence",
+  "local": "anchor \u00b16 deg yaw and elevation on 1 deg steps, \u00b10.08 power on 0.02 steps, \u00b11 m origin on 0.5 m steps",
+  "nearestFirst": "fewest grid steps from the anchor to a setup whose first audible beat is that piece, inside the local window"
+ }
+}

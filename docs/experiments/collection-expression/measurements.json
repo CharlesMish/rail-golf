@@ -1,0 +1,581 @@
+{
+  "donor": {
+    "repository": "CharlesMish/heartwood",
+    "sha": "b034f023e7b22b99f6183cc8436ad9d564f312ca",
+    "file": "synth.js",
+    "blob": "3cfd83f85dc4c41de44b33b9e1333ab2f20bda96"
+  },
+  "scope": "Plans only. No subjective listening judgment. Dry routing; donor presets unaltered except room/spread zero and measured velocity.",
+  "presets": {
+    "Concert marimba": {
+      "profile": 0.5,
+      "soft": 0.45,
+      "position": 0.42,
+      "damping": 0.36,
+      "velocity": 0.72,
+      "preserve": true,
+      "metal": false,
+      "voice": "original",
+      "shape": 0,
+      "richness": 0.55,
+      "tail": 0.45,
+      "beat": 0.35,
+      "fm": 0.3,
+      "ring": false,
+      "octave": 0,
+      "coupling": 0.35,
+      "resonance": 0.75,
+      "length": 1,
+      "fadeIn": 0,
+      "release": 0.055,
+      "engine": 5,
+      "impact": 0.45,
+      "room": 0.3,
+      "spread": 0.45
+    },
+    "Hard rosewood": {
+      "profile": 0.5,
+      "soft": 0.18,
+      "position": 0.4,
+      "damping": 0.5,
+      "velocity": 0.72,
+      "preserve": true,
+      "metal": false,
+      "voice": "original",
+      "shape": 0,
+      "richness": 0.6,
+      "tail": 0.5,
+      "beat": 0.35,
+      "fm": 0.3,
+      "ring": false,
+      "octave": 0,
+      "coupling": 0,
+      "resonance": 0.4,
+      "length": 1,
+      "fadeIn": 0,
+      "release": 0.055,
+      "engine": 5,
+      "impact": 0.7,
+      "room": 0.25,
+      "spread": 0.3
+    },
+    "Soft wood": {
+      "profile": 0,
+      "soft": 0.7,
+      "position": 0.36,
+      "damping": 0.55,
+      "velocity": 0.72,
+      "preserve": true,
+      "metal": false,
+      "voice": "wood",
+      "shape": 0.8,
+      "richness": 0.55,
+      "tail": 0.3,
+      "beat": 0.35,
+      "fm": 0.3,
+      "ring": true,
+      "octave": 0,
+      "coupling": 0,
+      "resonance": 0.4,
+      "length": 1,
+      "fadeIn": 0,
+      "release": 0.055,
+      "engine": 5,
+      "impact": 0.4,
+      "room": 0.25,
+      "spread": 0.3
+    },
+    "Silver bell": {
+      "profile": 0,
+      "soft": 0.22,
+      "position": 0.32,
+      "damping": 0.22,
+      "velocity": 0.72,
+      "preserve": true,
+      "metal": true,
+      "voice": "original",
+      "shape": 0,
+      "richness": 0.5,
+      "tail": 0.5,
+      "beat": 0.35,
+      "fm": 0.3,
+      "ring": false,
+      "octave": 0,
+      "coupling": 0,
+      "resonance": 0,
+      "length": 1,
+      "fadeIn": 0,
+      "release": 0.055,
+      "engine": 5,
+      "impact": 0.3,
+      "room": 0.3,
+      "spread": 0.35
+    },
+    "Bronze pair": {
+      "profile": 0,
+      "soft": 0.25,
+      "position": 0.32,
+      "damping": 0.28,
+      "velocity": 0.72,
+      "preserve": true,
+      "metal": false,
+      "voice": "bronze",
+      "shape": 0.25,
+      "richness": 0.6,
+      "tail": 0.7,
+      "beat": 0.4,
+      "fm": 0.3,
+      "ring": true,
+      "octave": 0,
+      "coupling": 0,
+      "resonance": 0,
+      "length": 1,
+      "fadeIn": 0,
+      "release": 0.055,
+      "engine": 5,
+      "impact": 0.35,
+      "room": 0.3,
+      "spread": 0.4
+    },
+    "Bronze — muted": {
+      "profile": 0,
+      "soft": 0.35,
+      "position": 0.32,
+      "damping": 0.8,
+      "velocity": 0.72,
+      "preserve": true,
+      "metal": false,
+      "voice": "bronze",
+      "shape": 0.25,
+      "richness": 0.55,
+      "tail": 0.4,
+      "beat": 0.18,
+      "fm": 0.3,
+      "ring": true,
+      "octave": 0,
+      "coupling": 0,
+      "resonance": 0,
+      "length": 0.25,
+      "fadeIn": 0,
+      "release": 0.055,
+      "engine": 5,
+      "impact": 0.45,
+      "room": 0.2,
+      "spread": 0.3
+    }
+  },
+  "comparison": [
+    {
+      "name": "Concert marimba",
+      "midi": 48,
+      "duration": 17.510979602449137,
+      "partials": 12,
+      "ratios": [
+        1,
+        4.053992165338432,
+        9.786374016834529,
+        16.845708058262524,
+        25.956421570347082,
+        36.570478808391336,
+        48.756695060052614,
+        62.60463254802744,
+        78.28808391572913,
+        1,
+        3,
+        5
+      ],
+      "sources": 13
+    },
+    {
+      "name": "Concert marimba",
+      "midi": 60,
+      "duration": 14.359877421748227,
+      "partials": 10,
+      "ratios": [
+        1,
+        4.053992165338432,
+        9.786374016834529,
+        16.845708058262524,
+        25.956421570347082,
+        36.570478808391336,
+        48.756695060052614,
+        1,
+        3,
+        5
+      ],
+      "sources": 11
+    },
+    {
+      "name": "Concert marimba",
+      "midi": 72,
+      "duration": 11.818625636719394,
+      "partials": 8,
+      "ratios": [
+        1,
+        4.053992165338432,
+        9.786374016834529,
+        16.845708058262524,
+        25.956421570347082,
+        1,
+        3,
+        5
+      ],
+      "sources": 9
+    },
+    {
+      "name": "Hard rosewood",
+      "midi": 48,
+      "duration": 14.862731464012935,
+      "partials": 12,
+      "ratios": [
+        1,
+        4.053992165338432,
+        9.786374016834529,
+        16.845708058262524,
+        25.956421570347082,
+        36.570478808391336,
+        48.756695060052614,
+        62.60463254802744,
+        78.28808391572913,
+        1,
+        3,
+        5
+      ],
+      "sources": 13
+    },
+    {
+      "name": "Hard rosewood",
+      "midi": 60,
+      "duration": 12.083664094862323,
+      "partials": 10,
+      "ratios": [
+        1,
+        4.053992165338432,
+        9.786374016834529,
+        16.845708058262524,
+        25.956421570347082,
+        36.570478808391336,
+        48.756695060052614,
+        1,
+        3,
+        5
+      ],
+      "sources": 11
+    },
+    {
+      "name": "Hard rosewood",
+      "midi": 72,
+      "duration": 9.93707474588437,
+      "partials": 8,
+      "ratios": [
+        1,
+        4.053992165338432,
+        9.786374016834529,
+        16.845708058262524,
+        25.956421570347082,
+        1,
+        3,
+        5
+      ],
+      "sources": 9
+    },
+    {
+      "name": "Soft wood",
+      "midi": 48,
+      "duration": 12.040059255839395,
+      "partials": 8,
+      "ratios": [
+        1,
+        3.215985486138451,
+        6.939650563178619,
+        11.745389454511846,
+        17.68275772443599,
+        1,
+        3,
+        5
+      ],
+      "sources": 9
+    },
+    {
+      "name": "Soft wood",
+      "midi": 60,
+      "duration": 9.948744465059136,
+      "partials": 7,
+      "ratios": [
+        1,
+        3.215985486138451,
+        6.939650563178619,
+        11.745389454511846,
+        1,
+        3,
+        5
+      ],
+      "sources": 8
+    },
+    {
+      "name": "Soft wood",
+      "midi": 72,
+      "duration": 8.288663711545912,
+      "partials": 7,
+      "ratios": [
+        1,
+        3.215985486138451,
+        6.939650563178619,
+        11.745389454511846,
+        1,
+        3,
+        5
+      ],
+      "sources": 8
+    },
+    {
+      "name": "Silver bell",
+      "midi": 48,
+      "duration": 42.505146040446256,
+      "partials": 12,
+      "ratios": [
+        1,
+        2.756,
+        5.404,
+        8.933,
+        13.344,
+        18.638,
+        24.81,
+        31.87,
+        39.81,
+        48.63,
+        58.33,
+        68.92
+      ],
+      "sources": 13
+    },
+    {
+      "name": "Silver bell",
+      "midi": 60,
+      "duration": 35.47036244043662,
+      "partials": 11,
+      "ratios": [
+        1,
+        2.756,
+        5.404,
+        8.933,
+        13.344,
+        18.638,
+        24.81,
+        31.87,
+        39.81,
+        48.63,
+        58.33
+      ],
+      "sources": 12
+    },
+    {
+      "name": "Silver bell",
+      "midi": 72,
+      "duration": 28.584922472751174,
+      "partials": 7,
+      "ratios": [
+        1,
+        2.756,
+        5.404,
+        8.933,
+        13.344,
+        18.638,
+        24.81
+      ],
+      "sources": 8
+    },
+    {
+      "name": "Bronze pair",
+      "midi": 48,
+      "duration": 32.453872968030126,
+      "partials": 18,
+      "ratios": [
+        0.9908265845608687,
+        1.0091734154391314,
+        2.567221239126439,
+        2.5877696897100932,
+        5.2347657658487945,
+        5.257515836137841,
+        7.9579583595377335,
+        7.9829100495321725,
+        12.049785134036332,
+        12.076938443736163,
+        16.926334789724542,
+        16.955689719129765,
+        22.632364985772217,
+        29.096223546680555,
+        36.410506306682585,
+        44.50120602783674,
+        53.41558332627904,
+        63.119144138725574
+      ],
+      "sources": 19
+    },
+    {
+      "name": "Bronze pair",
+      "midi": 60,
+      "duration": 27.15796400952423,
+      "partials": 17,
+      "ratios": [
+        0.9954132922804343,
+        1.0045867077195656,
+        2.5723583517723525,
+        2.58263257706418,
+        5.240453283421057,
+        5.25182831856558,
+        7.964196282036343,
+        7.976672127033563,
+        12.05657346146129,
+        12.070150116311204,
+        16.93367352207585,
+        16.94835098677846,
+        22.632364985772217,
+        29.096223546680555,
+        36.410506306682585,
+        44.50120602783674,
+        53.41558332627904
+      ],
+      "sources": 18
+    },
+    {
+      "name": "Bronze pair",
+      "midi": 72,
+      "duration": 22.42936997320088,
+      "partials": 14,
+      "ratios": [
+        0.9977066461402171,
+        1.002293353859783,
+        2.574926908095309,
+        2.580064020741223,
+        5.243297042207188,
+        5.248984559779449,
+        7.967315243285649,
+        7.973553165784257,
+        12.059967625173769,
+        12.066755952598726,
+        16.937342888251504,
+        16.944681620602807,
+        22.632364985772217,
+        29.096223546680555
+      ],
+      "sources": 15
+    },
+    {
+      "name": "Bronze — muted",
+      "midi": 48,
+      "duration": 4.832614396919299,
+      "partials": 12,
+      "ratios": [
+        0.9958719630523909,
+        1.004128036947609,
+        2.572872063036944,
+        2.5821188657995884,
+        5.2410220351782835,
+        5.251259566808353,
+        7.964820074286204,
+        7.976048334783702,
+        12.057252294203787,
+        12.069471283568708,
+        16.93440739531098,
+        16.94761711354333
+      ],
+      "sources": 13
+    },
+    {
+      "name": "Bronze — muted",
+      "midi": 60,
+      "duration": 4.057946863095299,
+      "partials": 12,
+      "ratios": [
+        0.9979359815261953,
+        1.0020640184738046,
+        2.575183763727605,
+        2.579807165108927,
+        5.2435814180858005,
+        5.248700183900835,
+        7.967627139410579,
+        7.973241269659327,
+        12.060307041545018,
+        12.066416536227479,
+        16.93770982486907,
+        16.94431468398524
+      ],
+      "sources": 13
+    },
+    {
+      "name": "Bronze — muted",
+      "midi": 72,
+      "duration": 3.3662642248033197,
+      "partials": 10,
+      "ratios": [
+        0.9989679907630978,
+        1.0010320092369023,
+        2.5763396140729355,
+        2.5786513147635968,
+        5.244861109539559,
+        5.247420492447078,
+        7.9690306719727655,
+        7.9718377370971405,
+        12.061834415215632,
+        12.064889162556863
+      ],
+      "sources": 11
+    }
+  ],
+  "physicalSizes": [
+    {
+      "name": "Answering Bow · opening capture",
+      "utf8": 10584,
+      "utf16": 21166
+    },
+    {
+      "name": "Ricochet Hall · opening capture",
+      "utf8": 10419,
+      "utf16": 20836
+    },
+    {
+      "name": "Open Span, Far Floor · opening capture",
+      "utf8": 28565,
+      "utf16": 57128
+    }
+  ],
+  "voices": [
+    {
+      "voice": "original-v1",
+      "duration": 3.9916666666666636,
+      "peakSources": 9,
+      "peakNodes": 31
+    },
+    {
+      "voice": "heartwood-marimba-dry-v1",
+      "duration": 14.762259347114869,
+      "peakSources": 20,
+      "peakNodes": 50
+    },
+    {
+      "voice": "heartwood-rosewood-dry-v1",
+      "duration": 12.550845455564406,
+      "peakSources": 20,
+      "peakNodes": 50
+    },
+    {
+      "voice": "heartwood-marimba-damped-v1",
+      "duration": 4.962380213112184,
+      "peakSources": 20,
+      "peakNodes": 52
+    },
+    {
+      "voice": "heartwood-muted-bronze-dry-v1",
+      "duration": 4.885874096442705,
+      "peakSources": 22,
+      "peakNodes": 48
+    }
+  ],
+  "collection64Representative": {
+    "utf8": 1051650,
+    "utf16": 2103172,
+    "note": "Size projection from existing three captures, not a valid 64-identity physical collection."
+  },
+  "bronzeC4": 4.057946863095299
+}

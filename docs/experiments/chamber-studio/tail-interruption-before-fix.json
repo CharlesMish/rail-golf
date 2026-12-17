@@ -1,0 +1,477 @@
+{
+  "active": false,
+  "context": "uncreated",
+  "elapsed": 22.440770975056687,
+  "pending": 0,
+  "duration": 23.874999999999996,
+  "attacks": 39,
+  "overlap": 9,
+  "sources": [
+    {
+      "partId": "part-1",
+      "started": 69,
+      "cleaned": 0,
+      "finished": 69,
+      "active": 0
+    },
+    {
+      "partId": "part-2",
+      "started": 50,
+      "cleaned": 0,
+      "finished": 50,
+      "active": 0
+    },
+    {
+      "partId": "part-3",
+      "started": 48,
+      "cleaned": 0,
+      "finished": 48,
+      "active": 0
+    },
+    {
+      "partId": "part-4",
+      "started": 24,
+      "cleaned": 1,
+      "finished": 23,
+      "active": 0
+    }
+  ],
+  "audit": {
+    "status": "interrupted",
+    "detail": "Scheduling was interrupted. Playback stopped instead of drifting.",
+    "audioOrigin": 0.13192743764172338,
+    "delay": 0.1,
+    "scheduled": [
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:0",
+        "impactIndex": 0,
+        "time": 0.7583333333333331,
+        "target": 0.8902607709750565,
+        "scheduled": 0.8902607709750565,
+        "observedAt": 0.8126984126984127,
+        "nodes": 5
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:0",
+        "impactIndex": 1,
+        "time": 1.3166666666666644,
+        "target": 1.4485941043083879,
+        "scheduled": 1.4485941043083879,
+        "observedAt": 1.3728798185941042,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:0",
+        "impactIndex": 2,
+        "time": 1.716666666666663,
+        "target": 1.8485941043083864,
+        "scheduled": 1.8485941043083864,
+        "observedAt": 1.7821315192743765,
+        "nodes": 5
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:0",
+        "impactIndex": 3,
+        "time": 2.0249999999999955,
+        "target": 2.156927437641719,
+        "scheduled": 2.156927437641719,
+        "observedAt": 2.0926984126984127,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:0",
+        "impactIndex": 4,
+        "time": 2.56666666666666,
+        "target": 2.6985941043083836,
+        "scheduled": 2.6985941043083836,
+        "observedAt": 2.632562358276644,
+        "nodes": 5
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:0",
+        "impactIndex": 0,
+        "time": 3.791666666666666,
+        "target": 3.9235941043083895,
+        "scheduled": 3.9235941043083895,
+        "observedAt": 3.851609977324263,
+        "nodes": 5
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:0",
+        "impactIndex": 1,
+        "time": 3.8166666666666664,
+        "target": 3.94859410430839,
+        "scheduled": 3.94859410430839,
+        "observedAt": 3.871927437641723,
+        "nodes": 5
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:0",
+        "impactIndex": 2,
+        "time": 4.149999999999999,
+        "target": 4.281927437641722,
+        "scheduled": 4.281927437641722,
+        "observedAt": 4.211519274376418,
+        "nodes": 5
+      },
+      {
+        "partId": "part-4",
+        "sourceId": "phrase-829a66aead120543",
+        "instanceId": "entrance-4:0",
+        "impactIndex": 0,
+        "time": 5.6,
+        "target": 5.731927437641723,
+        "scheduled": 5.731927437641723,
+        "observedAt": 5.680181405895691,
+        "nodes": 6
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:0",
+        "impactIndex": 3,
+        "time": 5.958333333333325,
+        "target": 6.090260770975048,
+        "scheduled": 6.090260770975048,
+        "observedAt": 6.011065759637188,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:0",
+        "impactIndex": 0,
+        "time": 6.483333333333334,
+        "target": 6.615260770975057,
+        "scheduled": 6.615260770975057,
+        "observedAt": 6.550929705215419,
+        "nodes": 4
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:0",
+        "impactIndex": 4,
+        "time": 7.325000000000005,
+        "target": 7.456927437641728,
+        "scheduled": 7.456927437641728,
+        "observedAt": 7.39265306122449,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:0",
+        "impactIndex": 1,
+        "time": 7.433333333333331,
+        "target": 7.565260770975054,
+        "scheduled": 7.565260770975054,
+        "observedAt": 7.491337868480725,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:0",
+        "impactIndex": 2,
+        "time": 8.324999999999994,
+        "target": 8.456927437641717,
+        "scheduled": 8.456927437641717,
+        "observedAt": 8.391111111111112,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:1",
+        "impactIndex": 0,
+        "time": 8.758333333333333,
+        "target": 8.890260770975056,
+        "scheduled": 8.890260770975056,
+        "observedAt": 8.811972789115647,
+        "nodes": 5
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:1",
+        "impactIndex": 1,
+        "time": 9.316666666666665,
+        "target": 9.448594104308388,
+        "scheduled": 9.448594104308388,
+        "observedAt": 9.372154195011339,
+        "nodes": 4
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:0",
+        "impactIndex": 3,
+        "time": 9.533333333333324,
+        "target": 9.665260770975047,
+        "scheduled": 9.665260770975047,
+        "observedAt": 9.592743764172335,
+        "nodes": 5
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:1",
+        "impactIndex": 2,
+        "time": 9.716666666666663,
+        "target": 9.848594104308386,
+        "scheduled": 9.848594104308386,
+        "observedAt": 9.772698412698412,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:0",
+        "impactIndex": 4,
+        "time": 10.02499999999999,
+        "target": 10.156927437641713,
+        "scheduled": 10.156927437641713,
+        "observedAt": 10.100680272108843,
+        "nodes": 6
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:1",
+        "impactIndex": 3,
+        "time": 10.024999999999995,
+        "target": 10.156927437641718,
+        "scheduled": 10.156927437641718,
+        "observedAt": 10.100680272108843,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:1",
+        "impactIndex": 4,
+        "time": 10.56666666666666,
+        "target": 10.698594104308382,
+        "scheduled": 10.698594104308382,
+        "observedAt": 10.631836734693877,
+        "nodes": 5
+      },
+      {
+        "partId": "part-4",
+        "sourceId": "phrase-829a66aead120543",
+        "instanceId": "entrance-4:1",
+        "impactIndex": 0,
+        "time": 10.6,
+        "target": 10.731927437641723,
+        "scheduled": 10.731927437641723,
+        "observedAt": 10.652154195011338,
+        "nodes": 6
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:1",
+        "impactIndex": 0,
+        "time": 11.791666666666666,
+        "target": 11.923594104308389,
+        "scheduled": 11.923594104308389,
+        "observedAt": 11.850884353741497,
+        "nodes": 5
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:1",
+        "impactIndex": 1,
+        "time": 11.816666666666666,
+        "target": 11.94859410430839,
+        "scheduled": 11.94859410430839,
+        "observedAt": 11.871201814058956,
+        "nodes": 5
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:1",
+        "impactIndex": 2,
+        "time": 12.149999999999999,
+        "target": 12.281927437641722,
+        "scheduled": 12.281927437641722,
+        "observedAt": 12.222403628117913,
+        "nodes": 5
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:1",
+        "impactIndex": 3,
+        "time": 13.958333333333325,
+        "target": 14.090260770975048,
+        "scheduled": 14.090260770975048,
+        "observedAt": 14.071292517006803,
+        "nodes": 5
+      },
+      {
+        "partId": "part-2",
+        "sourceId": "phrase-c2ceeec44f1bc5d5",
+        "instanceId": "entrance-2:1",
+        "impactIndex": 4,
+        "time": 15.325000000000005,
+        "target": 15.456927437641728,
+        "scheduled": 15.456927437641728,
+        "observedAt": 15.391927437641723,
+        "nodes": 5
+      },
+      {
+        "partId": "part-4",
+        "sourceId": "phrase-829a66aead120543",
+        "instanceId": "entrance-4:2",
+        "impactIndex": 0,
+        "time": 15.6,
+        "target": 15.731927437641723,
+        "scheduled": 15.731927437641723,
+        "observedAt": 15.670566893424036,
+        "nodes": 6
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:1",
+        "impactIndex": 0,
+        "time": 15.983333333333334,
+        "target": 16.11526077097506,
+        "scheduled": 16.11526077097506,
+        "observedAt": 16.05079365079365,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:2",
+        "impactIndex": 0,
+        "time": 16.758333333333333,
+        "target": 16.890260770975058,
+        "scheduled": 16.890260770975058,
+        "observedAt": 16.81124716553288,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:1",
+        "impactIndex": 1,
+        "time": 16.93333333333333,
+        "target": 17.065260770975055,
+        "scheduled": 17.065260770975055,
+        "observedAt": 16.991201814058957,
+        "nodes": 5
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:2",
+        "impactIndex": 1,
+        "time": 17.316666666666663,
+        "target": 17.448594104308388,
+        "scheduled": 17.448594104308388,
+        "observedAt": 17.37142857142857,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:2",
+        "impactIndex": 2,
+        "time": 17.71666666666666,
+        "target": 17.848594104308386,
+        "scheduled": 17.848594104308386,
+        "observedAt": 17.771972789115647,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:1",
+        "impactIndex": 2,
+        "time": 17.824999999999996,
+        "target": 17.95692743764172,
+        "scheduled": 17.95692743764172,
+        "observedAt": 17.890975056689342,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:2",
+        "impactIndex": 3,
+        "time": 18.024999999999995,
+        "target": 18.15692743764172,
+        "scheduled": 18.15692743764172,
+        "observedAt": 18.09124716553288,
+        "nodes": 4
+      },
+      {
+        "partId": "part-1",
+        "sourceId": "phrase-74eb4880fdc82de1",
+        "instanceId": "entrance-1:2",
+        "impactIndex": 4,
+        "time": 18.56666666666666,
+        "target": 18.698594104308384,
+        "scheduled": 18.698594104308384,
+        "observedAt": 18.63111111111111,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:1",
+        "impactIndex": 3,
+        "time": 19.033333333333324,
+        "target": 19.16526077097505,
+        "scheduled": 19.16526077097505,
+        "observedAt": 19.092607709750567,
+        "nodes": 5
+      },
+      {
+        "partId": "part-3",
+        "sourceId": "phrase-50c310c067cd6fdc",
+        "instanceId": "entrance-3:1",
+        "impactIndex": 4,
+        "time": 19.52499999999999,
+        "target": 19.656927437641716,
+        "scheduled": 19.656927437641716,
+        "observedAt": 19.591836734693878,
+        "nodes": 6
+      },
+      {
+        "partId": "part-4",
+        "sourceId": "phrase-829a66aead120543",
+        "instanceId": "entrance-4:3",
+        "impactIndex": 0,
+        "time": 20.6,
+        "target": 20.731927437641726,
+        "scheduled": 20.731927437641726,
+        "observedAt": 20.67156462585034,
+        "nodes": 6
+      }
+    ],
+    "late": []
+  }
+}

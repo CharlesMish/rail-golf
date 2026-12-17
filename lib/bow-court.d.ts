@@ -1,0 +1,13 @@
+import type {SpatialConfig} from './spatial-lab-session';
+import type {PlaygroundAudio} from './playgrounds-audio';
+type Piece={id:string;kind:'plate'|'bank'|'ramp';x:number;z:number;yaw:number;voice:{material:'metal'|'timber';degree:number}};
+export const BOW_COURT_FORMAT:string;
+export const BOW_COURT_VERSION:number;
+export const BOW_COURT_LAYOUTS:Readonly<Record<'study'|'court',readonly Piece[]>>;
+export const BOW_COURT_BOW:Readonly<{id:string;kind:string;voice:{material:string;degree:number}}>;
+export function bowCourtLayout(layout:'study'|'court'):string;
+export function bowCourtAcoustics(layout:'study'|'court'):{objects:{id:string;kind:string;voice:{material:string;degree:number}}[]};
+export function createBowCourtVoice(options?:{Context?:typeof AudioContext}):PlaygroundAudio&{note(impact:{gain:number;hz:number;material:string}):boolean;played():number};
+export const BOW_COURT:SpatialConfig;
+export const BOW_COURT_STUDY:SpatialConfig;
+export const BOW_COURT_CONFIGS:Readonly<{court:SpatialConfig;study:SpatialConfig}>;

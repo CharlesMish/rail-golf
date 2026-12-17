@@ -1,0 +1,40 @@
+{
+  "origin": "https://aa6728f5-rail-golf.charlesmish.workers.dev",
+  "browser": "158.0.8127.0",
+  "scope": "Scripted WebGL, software rendering, emulated touch. No listening or physical device claim.",
+  "checks": [
+    {
+      "check": "Uncleared Timber, blur cancellation, keyboard notebook, both stations, survey, optional score, compare, zero-point Keep, exact reload, challenge keys unchanged",
+      "notes": [
+        "cascade-line",
+        "treads"
+      ],
+      "receipt": {
+        "ruleSet": "placeholder-v5",
+        "total": 1125,
+        "claimIds": [
+          "common:step-a",
+          "common:step-b",
+          "common:step-c",
+          "treads"
+        ],
+        "uniqueFeatureCount": 3,
+        "secondary": 150,
+        "run": 75,
+        "runDistance": 73.06310045747479,
+        "ending": "ground-contact"
+      }
+    },
+    {
+      "check": "Returning Delivery ace resumes Switchback Gallery unchanged after Free Play"
+    },
+    {
+      "check": "Touch Free Play, both orientations, station switch, mute, ordinary timed retry and home"
+    },
+    {
+      "check": "Touch Exchange, blur cancellation, sound toggle, old notebook credit, clean passage, optional score, Freight, recall, reload, clear, canopy isolation",
+      "breakdown": "Line score · provisional\n325 points\n2 distinct claims\nLoading ramp\n+100\nFar retaining wall\n+100\nRun · 76.4 m\n+75\nVariety\n+50\n\nClean rebounds count once per feature. Run measures clear travel after the first claim. Variety rewards different claims. Notebook ticks add no points."
+    }
+  ],
+  "errors": []
+}

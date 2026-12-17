@@ -1,0 +1,859 @@
+{
+  "kind": "Plan and immutable-source evidence, not rendered audio or fresh Havok",
+  "parent": "922b371675461f2a048432953431dfd54ee48e5b",
+  "sourceHashes": [
+    {
+      "id": "phrase-74eb4880fdc82de1",
+      "line": "8be1f751fc90b5f52330fb7bd2de77f58dc34944ea350e4e97913925790472ea",
+      "acoustics": "53dd82c245161dab20c406aa19a73d90a045e9d0db2367c9df28edda17851057"
+    },
+    {
+      "id": "phrase-c2ceeec44f1bc5d5",
+      "line": "8d8f31ebc0e175a200f4eb9126e3b1b670510f7b7072e2e50f8b2f76850050e6",
+      "acoustics": "6bcd7855adffd876142a00c973b93c2c9a40cf935403f5208a9df552dfa3fabc"
+    },
+    {
+      "id": "phrase-50c310c067cd6fdc",
+      "line": "6be33a276d8185d9bc89234f85c8c2855811215d3e77515e4fbdcf89eca5139b",
+      "acoustics": "646c304a17f4666501471ce0b78b3513f599141a0011e1c6a8c198c713e586f6"
+    },
+    {
+      "id": "phrase-93d3fcc3700e8902",
+      "line": "a27cd0c6a899ac7b0cd6bb04a73c720803f3b735a133372b614c9ae4229f144d",
+      "acoustics": "4de58f646e9d9553ecdff2d957d9811ee6553bd0b265bfb745b01a2a92b0cafe"
+    },
+    {
+      "id": "phrase-829a66aead120543",
+      "line": "05e18defb9703acf1b2d41384eeb3148175a101c052a45c38024bac865968352",
+      "acoustics": "1c1315aed911c9817e8c11a0acc244df7ba6dc9ee3b7f0c5417b33c7769ab42e"
+    },
+    {
+      "id": "phrase-ffe89135da94bba6",
+      "line": "6c4e1f09146bced1b9c02eefb64702bdf34278f38f8ca0a0f538ec0519e2d674",
+      "acoustics": "ca188732eedaf16660857a8054e0d43769b603c7ad504a376674b5ae28d54894"
+    }
+  ],
+  "cases": [
+    {
+      "name": "original",
+      "admitted": true,
+      "attacks": 28,
+      "overlap": 7,
+      "sourceNodes": 134,
+      "peakSources": 33,
+      "peakNodes": 113,
+      "duration": 27.008333333333322,
+      "physicalDuration": 24.608333333333324,
+      "compileMs": 129.21649799999997,
+      "parts": [
+        {
+          "part": "motif",
+          "voice": "original-v1",
+          "attacks": 10,
+          "hz": [
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440,
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836,
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836
+          ],
+          "lifetimes": [
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original",
+            "original",
+            "original",
+            "original",
+            "original",
+            "original",
+            "original",
+            "original",
+            "original"
+          ]
+        },
+        {
+          "part": "gesture",
+          "voice": "original-v1",
+          "attacks": 5,
+          "hz": [
+            391.9954,
+            329.6276,
+            329.6276,
+            391.9954,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            10.38962583647864,
+            12.254806892865064,
+            15.889330192433025,
+            7.6205562717782565,
+            11.244312055882629
+          ],
+          "lifetimes": [
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original",
+            "original",
+            "original",
+            "original"
+          ]
+        },
+        {
+          "part": "arch",
+          "voice": "original-v1",
+          "attacks": 5,
+          "hz": [
+            293.6648,
+            440,
+            261.6256,
+            440,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.921394376301642,
+            16.72027308424821,
+            20.02239632476435,
+            12.961625422925575,
+            5.775121178330794
+          ],
+          "lifetimes": [
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original",
+            "original",
+            "original",
+            "original"
+          ]
+        },
+        {
+          "part": "chord",
+          "voice": "original-v1",
+          "attacks": 4,
+          "hz": [
+            329.6276,
+            440,
+            391.9954,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.905729756715733,
+            16.70845280757862,
+            16.70845280757862,
+            9.293170780168655
+          ],
+          "lifetimes": [
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original",
+            "original",
+            "original"
+          ]
+        },
+        {
+          "part": "low-answer",
+          "voice": "original-v1",
+          "attacks": 2,
+          "hz": [
+            164.8138,
+            164.8138
+          ],
+          "measuredFaceSpeeds": [
+            25.109283447265625,
+            25.109283447265625
+          ],
+          "lifetimes": [
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original"
+          ]
+        },
+        {
+          "part": "foundation",
+          "voice": "original-v1",
+          "attacks": 2,
+          "hz": [
+            130.8127826502993,
+            130.8127826502993
+          ],
+          "measuredFaceSpeeds": [
+            24.58377639678136,
+            24.58377639678136
+          ],
+          "lifetimes": [
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "admitted": true,
+      "attacks": 28,
+      "overlap": 7,
+      "sourceNodes": 222,
+      "peakSources": 134,
+      "peakNodes": 341,
+      "duration": 52.187206301363446,
+      "physicalDuration": 24.608333333333324,
+      "compileMs": 162.07242399999996,
+      "parts": [
+        {
+          "part": "motif",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 10,
+          "hz": [
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440,
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836,
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836
+          ],
+          "lifetimes": [
+            14.359877421748227,
+            13.953926392163531,
+            12.337453518507822,
+            13.953926392163531,
+            12.167195776049553,
+            14.359877421748227,
+            13.953926392163531,
+            12.337453518507822,
+            13.953926392163531,
+            12.167195776049553
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "gesture",
+          "voice": "hatchery-husk-clap-struck-v1",
+          "attacks": 5,
+          "hz": [
+            391.9954,
+            329.6276,
+            329.6276,
+            391.9954,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            10.38962583647864,
+            12.254806892865064,
+            15.889330192433025,
+            7.6205562717782565,
+            11.244312055882629
+          ],
+          "lifetimes": [
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "arch",
+          "voice": "original-v1",
+          "attacks": 5,
+          "hz": [
+            293.6648,
+            440,
+            261.6256,
+            440,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.921394376301642,
+            16.72027308424821,
+            20.02239632476435,
+            12.961625422925575,
+            5.775121178330794
+          ],
+          "lifetimes": [
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original",
+            "original",
+            "original",
+            "original"
+          ]
+        },
+        {
+          "part": "chord",
+          "voice": "original-v1",
+          "attacks": 4,
+          "hz": [
+            329.6276,
+            440,
+            391.9954,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.905729756715733,
+            16.70845280757862,
+            16.70845280757862,
+            9.293170780168655
+          ],
+          "lifetimes": [
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ],
+          "dynamics": [
+            "original",
+            "original",
+            "original",
+            "original"
+          ]
+        },
+        {
+          "part": "low-answer",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 2,
+          "hz": [
+            164.8138,
+            164.8138
+          ],
+          "measuredFaceSpeeds": [
+            25.109283447265625,
+            25.109283447265625
+          ],
+          "lifetimes": [
+            16.40332107547218,
+            16.40332107547218
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "foundation",
+          "voice": "heartwood-bronze-dry-v1",
+          "attacks": 2,
+          "hz": [
+            130.8127826502993,
+            130.8127826502993
+          ],
+          "measuredFaceSpeeds": [
+            24.58377639678136,
+            24.58377639678136
+          ],
+          "lifetimes": [
+            32.453872968030126,
+            32.453872968030126
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "all-marimba",
+      "admitted": true,
+      "attacks": 28,
+      "overlap": 7,
+      "sourceNodes": 288,
+      "peakSources": 215,
+      "peakNodes": 535,
+      "duration": 40.13665440880551,
+      "physicalDuration": 24.608333333333324,
+      "compileMs": 77.25153699999998,
+      "parts": [
+        {
+          "part": "motif",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 10,
+          "hz": [
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440,
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836,
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836
+          ],
+          "lifetimes": [
+            14.359877421748227,
+            13.953926392163531,
+            12.337453518507822,
+            13.953926392163531,
+            12.167195776049553,
+            14.359877421748227,
+            13.953926392163531,
+            12.337453518507822,
+            13.953926392163531,
+            12.167195776049553
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "gesture",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 5,
+          "hz": [
+            391.9954,
+            329.6276,
+            329.6276,
+            391.9954,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            10.38962583647864,
+            12.254806892865064,
+            15.889330192433025,
+            7.6205562717782565,
+            11.244312055882629
+          ],
+          "lifetimes": [
+            12.850617092555881,
+            13.41513439885319,
+            13.41513439885319,
+            12.6960385664724,
+            12.337453518507822
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "arch",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 5,
+          "hz": [
+            293.6648,
+            440,
+            261.6256,
+            440,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.921394376301642,
+            16.72027308424821,
+            20.02239632476435,
+            12.961625422925575,
+            5.775121178330794
+          ],
+          "lifetimes": [
+            13.953926013781535,
+            12.337453518507822,
+            14.35987694892634,
+            12.337453518507822,
+            13.253712105717288
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "chord",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 4,
+          "hz": [
+            329.6276,
+            440,
+            391.9954,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.905729756715733,
+            16.70845280757862,
+            16.70845280757862,
+            9.293170780168655
+          ],
+          "lifetimes": [
+            13.41513439885319,
+            12.337453518507822,
+            12.850617092555881,
+            13.41513439885319
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "low-answer",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 2,
+          "hz": [
+            164.8138,
+            164.8138
+          ],
+          "measuredFaceSpeeds": [
+            25.109283447265625,
+            25.109283447265625
+          ],
+          "lifetimes": [
+            16.40332107547218,
+            16.40332107547218
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "foundation",
+          "voice": "heartwood-marimba-dry-v1",
+          "attacks": 2,
+          "hz": [
+            130.8127826502993,
+            130.8127826502993
+          ],
+          "measuredFaceSpeeds": [
+            24.58377639678136,
+            24.58377639678136
+          ],
+          "lifetimes": [
+            17.510979602449137,
+            17.510979602449137
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "all-bronze",
+      "admitted": false,
+      "error": "Acoustic capacity exceeded (473 simultaneous sources, 1002 graph nodes, 54.4 s). Use fewer ringing parts or wider spacing. No notes were shortened or discarded."
+    },
+    {
+      "name": "all-husk",
+      "admitted": true,
+      "attacks": 28,
+      "overlap": 7,
+      "sourceNodes": 84,
+      "peakSources": 6,
+      "peakNodes": 24,
+      "duration": 27.008333333333322,
+      "physicalDuration": 24.608333333333324,
+      "compileMs": 75.21388999999999,
+      "parts": [
+        {
+          "part": "motif",
+          "voice": "hatchery-husk-clap-struck-v1",
+          "attacks": 10,
+          "hz": [
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440,
+            261.6255653005986,
+            293.6647679174076,
+            440,
+            293.6647679174076,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836,
+            28.469375876162577,
+            16.780966005009585,
+            20.330314762623345,
+            18.055400080542494,
+            9.904508121041836
+          ],
+          "lifetimes": [
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "gesture",
+          "voice": "hatchery-husk-clap-struck-v1",
+          "attacks": 5,
+          "hz": [
+            391.9954,
+            329.6276,
+            329.6276,
+            391.9954,
+            440
+          ],
+          "measuredFaceSpeeds": [
+            10.38962583647864,
+            12.254806892865064,
+            15.889330192433025,
+            7.6205562717782565,
+            11.244312055882629
+          ],
+          "lifetimes": [
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "arch",
+          "voice": "hatchery-husk-clap-struck-v1",
+          "attacks": 5,
+          "hz": [
+            293.6648,
+            440,
+            261.6256,
+            440,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.921394376301642,
+            16.72027308424821,
+            20.02239632476435,
+            12.961625422925575,
+            5.775121178330794
+          ],
+          "lifetimes": [
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "chord",
+          "voice": "hatchery-husk-clap-struck-v1",
+          "attacks": 4,
+          "hz": [
+            329.6276,
+            440,
+            391.9954,
+            329.6276
+          ],
+          "measuredFaceSpeeds": [
+            9.905729756715733,
+            16.70845280757862,
+            16.70845280757862,
+            9.293170780168655
+          ],
+          "lifetimes": [
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957,
+            0.3147721959272957
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "low-answer",
+          "voice": "hatchery-husk-clap-struck-v1",
+          "attacks": 2,
+          "hz": [
+            164.8138,
+            164.8138
+          ],
+          "measuredFaceSpeeds": [
+            25.109283447265625,
+            25.109283447265625
+          ],
+          "lifetimes": [
+            0.3147721959272957,
+            0.3147721959272957
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        },
+        {
+          "part": "foundation",
+          "voice": "hatchery-husk-clap-struck-v1",
+          "attacks": 2,
+          "hz": [
+            130.8127826502993,
+            130.8127826502993
+          ],
+          "measuredFaceSpeeds": [
+            24.58377639678136,
+            24.58377639678136
+          ],
+          "lifetimes": [
+            0.3147721959272957,
+            0.3147721959272957
+          ],
+          "dynamics": [
+            "measured-face-speed",
+            "measured-face-speed"
+          ]
+        }
+      ]
+    }
+  ]
+}

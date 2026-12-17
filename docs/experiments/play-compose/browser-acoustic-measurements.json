@@ -1,0 +1,100 @@
+{
+  "build": "df50debd60-dirty",
+  "calibration": null,
+  "capacity": {
+    "sources": 81,
+    "nodes": 205
+  },
+  "renderings": {
+    "original": {
+      "renderer": "Shared acoustic adapter in actual OfflineAudioContext",
+      "sampleRate": 44100,
+      "channels": [
+        {
+          "peak": 0.10838457942008972,
+          "rms": 0.005525175145880237,
+          "clippedSamples": 0
+        },
+        {
+          "peak": 0.07242042571306229,
+          "rms": 0.005844353529634125,
+          "clippedSamples": 0
+        }
+      ],
+      "floatPeak": 0.10838457942008972,
+      "duration": 13.041678004535147,
+      "frames": 575138,
+      "clippedSamples": 0,
+      "attacks": 8,
+      "overlappingAttacks": 3,
+      "sourceNodes": 41,
+      "physicalDuration": 10.641666666666772,
+      "tail": 2.4000000000000004,
+      "renderMs": 209.30000000447035,
+      "peakSources": 17,
+      "peakNodes": 57,
+      "voices": [
+        {
+          "partId": "bow",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "hall",
+          "voiceId": "original-v1"
+        },
+        {
+          "partId": "floor",
+          "voiceId": "original-v1"
+        }
+      ]
+    },
+    "voiced": {
+      "renderer": "Shared acoustic adapter in actual OfflineAudioContext",
+      "sampleRate": 44100,
+      "channels": [
+        {
+          "peak": 0.04001358151435852,
+          "rms": 0.005984760447164489,
+          "clippedSamples": 0
+        },
+        {
+          "peak": 0.04482310637831688,
+          "rms": 0.005486267379305799,
+          "clippedSamples": 0
+        }
+      ],
+      "floatPeak": 0.04482310637831688,
+      "duration": 15.558684807256236,
+      "frames": 686138,
+      "clippedSamples": 0,
+      "attacks": 8,
+      "overlappingAttacks": 3,
+      "sourceNodes": 81,
+      "physicalDuration": 10.641666666666772,
+      "tail": 4.916997030847211,
+      "renderMs": 462.8999999985099,
+      "peakSources": 81,
+      "peakNodes": 205,
+      "voices": [
+        {
+          "partId": "bow",
+          "voiceId": "heartwood-marimba-dry-v1"
+        },
+        {
+          "partId": "hall",
+          "voiceId": "heartwood-rosewood-dry-v1"
+        },
+        {
+          "partId": "floor",
+          "voiceId": "heartwood-marimba-damped-v1"
+        }
+      ]
+    },
+    "match": {
+      "original": 1,
+      "voiced": 0.9069467677411145,
+      "method": "Whole-rendition energy over a common full-tail window; attenuation only; peak at most 0.8. Not perceptual loudness."
+    }
+  },
+  "audit": null
+}

@@ -1,0 +1,118 @@
+{
+  "format": "rail-golf-counterline-instrument",
+  "version": 2,
+  "preset": {
+    "format": "rail-golf-worldcraft-range-preset",
+    "version": 1,
+    "id": "answering-bow-v1",
+    "name": "Answering Bow",
+    "environment": {
+      "preset": "forest-clearing-v1",
+      "seed": 1
+    },
+    "launcher": {
+      "x": 0
+    },
+    "objects": [
+      {
+        "id": "bow",
+        "kind": "bow",
+        "x": 0,
+        "z": 27,
+        "yaw": 0,
+        "voice": {
+          "material": "timber",
+          "degree": 1
+        }
+      },
+      {
+        "id": "west",
+        "kind": "plate",
+        "x": -7,
+        "z": 14,
+        "yaw": 0,
+        "voice": {
+          "material": "metal",
+          "degree": 0
+        }
+      },
+      {
+        "id": "east",
+        "kind": "plate",
+        "x": 7,
+        "z": 14,
+        "yaw": 0,
+        "voice": {
+          "material": "metal",
+          "degree": 4
+        }
+      },
+      {
+        "id": "west-wall",
+        "kind": "bank",
+        "x": -17,
+        "z": 17,
+        "yaw": 60,
+        "voice": {
+          "material": "timber",
+          "degree": 2
+        }
+      },
+      {
+        "id": "east-wall",
+        "kind": "bank",
+        "x": 17,
+        "z": 17,
+        "yaw": -60,
+        "voice": {
+          "material": "timber",
+          "degree": 3
+        }
+      }
+    ],
+    "rules": {
+      "launcher": {
+        "fixed": false,
+        "yaw": 4,
+        "elevation": 16,
+        "charge": 0.55
+      },
+      "fixed": [
+        "bow",
+        "east",
+        "east-wall",
+        "west",
+        "west-wall"
+      ],
+      "allowance": {},
+      "goal": {
+        "kind": "none"
+      }
+    },
+    "geometry": "rail-golf-curved-receiver-v1"
+  },
+  "profile": {
+    "version": 1,
+    "dynamics": "normal-speed",
+    "bankVoice": null
+  },
+  "invitation": "A curved timber bow stands across the yard, with a metal plate and, farther out, a timber wall waiting on each side. Where the ball meets the curve decides which of them answers.",
+  "sourceBuild": "9c3ace925ef7e7feaa7a0a29a8bd542080255016",
+  "opening": {
+    "railIndex": 1,
+    "originX": 0,
+    "yaw": 4,
+    "elevation": 16,
+    "charge": 0.55
+  },
+  "camera": {
+    "target": {
+      "x": 0,
+      "y": 3,
+      "z": 21
+    },
+    "radius": 58,
+    "yaw": -20,
+    "elevation": 40
+  }
+}

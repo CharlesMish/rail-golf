@@ -1,0 +1,46 @@
+{
+  "origin": "http://localhost:3034",
+  "chromium": "158.0.8127.0",
+  "errors": [],
+  "result": "LAST TAKE\n12 NOTES · 13.65 S\nG3 E4 E5 C4 A4 D4 C3 G4 E3 C3 C3 C3\nVoice\nConcert Marimba\nHard Rosewood\nMuted Bronze\nDamped Marimba\nOriginal yard\nReplay with\nSolo\nAnswering Bow\nRicochet Hall\nOpen Span, Far Floor\nPlay take\nStrike times & download",
+  "live": [
+    {
+      "state": "running",
+      "sources": 177,
+      "peak": 127,
+      "current": 107
+    }
+  ],
+  "solo": [
+    {
+      "state": "running",
+      "sources": 312,
+      "peak": 135,
+      "current": 135
+    }
+  ],
+  "together": [
+    {
+      "state": "running",
+      "sources": 486,
+      "peak": 174,
+      "current": 174
+    }
+  ],
+  "interrupted": [
+    {
+      "state": "running",
+      "sources": 493,
+      "peak": 174,
+      "current": 0
+    }
+  ],
+  "closed": [
+    {
+      "state": "closed",
+      "sources": 493,
+      "peak": 174,
+      "current": 0
+    }
+  ]
+}

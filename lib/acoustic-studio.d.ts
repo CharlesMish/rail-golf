@@ -1,0 +1,16 @@
+import type {ScoreComposition,ScoreStore} from './counterline-score-model';
+import type {ChamberPhrase} from './chamber-model';
+import type {AcousticInterpretation} from './acoustic-foundry';
+export type Assignments=AcousticInterpretation['assignments'];
+export type AcousticStore={format:'rail-golf-acoustic-studio';version:1;score:ScoreStore;draftVoices:Assignments;savedVoices:{id:string;assignments:Assignments}[]};
+export const LISTENING_KEY:string;
+export const LISTENING_BYTES:number;
+export function assignmentsFor(score:ScoreComposition,previous?:Assignments):Assignments;
+export function interpretationFor(score:ScoreComposition,previous?:Assignments,original?:boolean):AcousticInterpretation;
+export function emptyAcousticStore():AcousticStore;
+export function validateAcousticStore(input:unknown):AcousticStore;
+export function voiceStoreUpdate(current:AcousticStore,next:ScoreStore,draftVoices:Assignments,saveId?:string|null):AcousticStore;
+export function loadAcousticStore(storage:Storage|null):{store:AcousticStore;raw:string|null;writable:boolean;warning:string};
+export function saveAcousticStore(storage:Storage|null,input:AcousticStore,expectedRaw:string|null):string;
+export function acousticWorkspace(store:AcousticStore,phrases:ChamberPhrase[]):{format:'rail-golf-acoustic-workspace';version:1;studio:AcousticStore;phrases:ChamberPhrase[]};
+export function validateAcousticWorkspace(input:unknown):ReturnType<typeof acousticWorkspace>;
