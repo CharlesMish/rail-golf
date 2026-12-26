@@ -21,7 +21,9 @@ import styles from './mechanism-range/range.module.css';
 import refinement from './spatial-lab.module.css';
 import {buildSpatialLabMaterials} from '@/lib/spatial-lab-materials';
 import {createGateShelf,createBrowserGateShelf,type GateEntry} from '@/lib/horizons-gate-shelf';
-import {createBrowserPlaygroundShelf} from '@/lib/playgrounds-shelf';
+import {WindMenu,windName,windReadout,LoadCourtLine} from '../autumn-court/wind';
+import {readCourtLaunch,courtLink,type WindPreset} from '@/lib/autumn-wind';
+import {createBrowserPlaygroundShelf,validPlaygroundEntry} from '@/lib/playgrounds-shelf';
 import {SoundMenu} from '../scene-sound';
 import {createSceneSound} from '@/lib/scene-audio';
 import {createPlaygroundAudio} from '@/lib/playgrounds-audio';
@@ -34,13 +36,14 @@ import {YardNotebook} from './places-architecture/yard-notebook';
 import yard from './places-architecture/yard-play.module.css';
 
 type Phase='loading'|'ready'|'charging'|'flight'|'result'|'error';
-type Actions={begin():void;release():void;cancel():void;retry():void;stop():void;changeView():void;selectView(mode:'launch'|'survey'|'flight'):void;reset():void;recall():void;keep():void;restoreKept(id:string):void;removeKept(id:string):void;downloadKept(id:string):void;selectStation(id:string):void};
+type Actions={loadCourt(text:string):boolean;setWind(preset:WindPreset,setup?:RangeSetup):void;begin():void;release():void;cancel():void;retry():void;stop():void;changeView():void;selectView(mode:'launch'|'survey'|'flight'):void;reset():void;recall():void;keep():void;restoreKept(id:string):void;removeKept(id:string):void;downloadKept(id:string):void;selectStation(id:string):void};
 export default function SpatialLab({config,playPresentation,yardVersion,yardInvitation,frameLanding=false,yardInstrument,publicYard=false}:{frameLanding?:boolean;yardInvitation?:string;yardInstrument?:ReactNode;publicYard?:boolean;config:SpatialConfig;playPresentation?:'yard';yardVersion?:ReactNode}){
   const canScore=Boolean(publicYard&&!yardInstrument&&config.intentions&&config.playground);
   const display=useArcade(canScore);
   const liveDisplay=useRef<LiveDisplay|null>(null);
   const study=Boolean(yardInstrument),hasShelf=!study&&Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
   const autumn=['autumn-court','autumn-court-v3','autumn-music-v1'].includes(config.id);
+  const windyCourt=publicYard&&['autumn-court-v3','autumn-music-v1'].includes(config.id);
   const docked=publicYard&&config.id!=='tile-court';
   const [sceneSound]=useState(()=>docked?createSceneSound(autumn?'autumn':'exchange',study):null);
   const classicRound=useRef(false);
@@ -53,6 +56,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
   const [view]=useState(createRangeView),viewMode=useSyncExternalStore(view.subscribe,view.getSnapshot,view.getServerSnapshot);
   const [powerMode,setPowerMode]=useState<'hold'|'set'>(config.defaultPowerMode??'hold'),powerModeRef=useRef<'hold'|'set'>(config.defaultPowerMode??'hold');
   const [visualMode,setVisualMode]=useState<'round'|'ball'>('round'),visualModeRef=useRef<'round'|'ball'>('round');
+  const [shareAim,setShareAim]=useState(false);
   const [environment,setEnvironment]=useState<Record<string,string>>({});
   const [diagnostics,setDiagnostics]=useState<Record<string,unknown>>({});
   const originClock=useRef<ReturnType<typeof createSpatialOriginClock>|null>(null);
@@ -91,6 +95,15 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
         const shadows=new ShadowGenerator(1024,sun);shadows.useBlurExponentialShadowMap=true;shadows.blurKernel=12;
         const {world:materials,equipment:presentationMaterials}=buildSpatialLabMaterials(scene);
         const root=new TransformNode('mr-world',scene),world=config.buildWorld(scene,root,materials,shadows);
+        if(windyCourt){
+          const linked=readCourtLaunch(window.location.search,config);
+          if(linked){
+            world.environment!.setControl!('wind',linked.wind);
+            setShareAim(true);
+            setupRef.current=linked.setup;setSetup(linked.setup);
+            powerModeRef.current='set';setPowerMode('set');
+          }
+        }
         const shelf:ReturnType<typeof createGateShelf>|null=study?null:createBrowserGateShelf(config.shelf?.id)??createBrowserPlaygroundShelf(config.playground?{...config.playground,station:config.station}:undefined);
         const sound=config.playground?(world.audio??createPlaygroundAudio({publicYard})):null;
         if(sceneSound)sound?.routeSound?.(sceneSound.output);
@@ -181,6 +194,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
           setupRef.current=next;setSetup(next);if(action==='recall'){powerModeRef.current='set';setPowerMode('set');}
           maxRef.current=maxLatchAfter(maxRef.current,action==='reset'?'retry':action);setMax(maxRef.current);
           showReadyView();phaseTo('ready');
+          if(windyCourt&&action==='reset')setShareAim(false);
           setRecoveryNotice(action==='reset'?(study?'Opening aim restored.':publicYard?'Yard reset. Your kept lines are still here.':'Ready · experiment reset.'):action==='recall'?'Ready · last line restored.':'Ready · take another shot.');}finally{recovering=false;}
         };
         const selectView=(mode:'launch'|'survey'|'flight')=>{
@@ -190,13 +204,37 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
           if(mode==='flight'){const f=session.flight;if(f){const p=f.mesh.position,v=f.aggregate.body.getLinearVelocity(),desired=config.flightPresentation.desired?.(p,v,heading,setupRef.current)??followOffsets(p,v,heading),frame=config.flightPresentation.constrain({...desired,fov:camera.fov},p);camera.position.copyFromFloats(frame.position.x,frame.position.y,frame.position.z);target.copyFromFloats(frame.target.x,frame.target.y,frame.target.z);}}
           else placeRangeCamera(camera,target,cameraFrame(mode));
         };
+        const setCourtAim=(preset:WindPreset,aim?:RangeSetup)=>{
+          if(!windyCourt||phaseRef.current!=='ready')return;
+          setShareAim(true);
+          environmentAction.current?.('wind',preset);
+          if(aim){
+            const next={...aim};
+            maxRef.current=false;setMax(false);
+            powerModeRef.current='set';setPowerMode('set');
+            setupRef.current=next;setSetup(next);
+            trail?.dispose();trail=null;points=[];showReadyView();
+          }
+          setRecoveryNotice(aim?'Aim set · '+windName(preset)+'. Fire when ready.':'');
+        };
         actions.current={
+          setWind:setCourtAim,
+          loadCourt(text){
+            if(!windyCourt||study||!config.playground||!['ready','result'].includes(phaseRef.current))return false;
+            const line=JSON.parse(text);
+            if(!validPlaygroundEntry(line,{...config.playground,station:config.station}))return false;
+            // Restore inputs only. Never use file contents as a flight or a force.
+            const {railIndex,carriageMode,yaw,elevation,charge}=line.record.setup;
+            restore('retry');
+            setCourtAim(line.record.environment.wind??'still',{railIndex,carriageMode,yaw,elevation,charge});
+            return true;
+          },
           begin(){if(phaseRef.current!=='ready')return;sceneSound?.stopPreview();void sound?.unlock();if(maxRef.current){shoot(1);return;}chargeStart=performance.now();sound?.chargeStart(powerModeRef.current);phaseTo('charging');},
           release(){if(phaseRef.current==='charging')shoot(launchCharge(powerModeRef.current,setupRef.current.charge,performance.now()-chargeStart,maxRef.current));},cancel,
           selectView,changeView(){selectView(view.getSnapshot()==='survey'?(phaseRef.current==='flight'?'flight':'launch'):'survey');},
           retry(){restore('retry');},stop(){if(!config.flightPresentation||phaseRef.current!=='flight')return;sound?.chargeStop();releaseInputs();session.action('stop');projectile?.dispose();projectile=null;previous=null;},reset(){restore('reset');},recall(){restore('recall');},
           keep(){if(!shelf||phaseRef.current!=='result'||!session.last||alreadyKept)return;try{const entry=shelf.keep(session.last,savedPath,BUILD_ID);if(entry){alreadyKept=true;setKeptLast(true);}publishShelf();}catch(e){setShelfWarning(String(e));}},
-          restoreKept(id){if(!shelf||!['ready','result'].includes(phaseRef.current))return;const entry=shelf.get(id);if(!entry)return;restore('retry');trail?.dispose();trail=null;points=[];world.environment!.restore(entry.record.environment);const next={...entry.record.setup};setupRef.current=next;setSetup(next);powerModeRef.current='set';setPowerMode('set');maxRef.current=false;setMax(false);setEnvironment(world.environment!.snapshot());setDiagnostics(world.diagnostics?.()??{});showReadyView();setRecoveryNotice(`${config.playground?'Kept starting setup restored':'Kept setup and release phase restored'} · fire when ready. Recorded build ${entry.build}${entry.build===BUILD_ID?'':'; current build differs'}.`);},
+          restoreKept(id){if(!shelf||!['ready','result'].includes(phaseRef.current))return;const entry=shelf.get(id);if(!entry)return;restore('retry');trail?.dispose();trail=null;points=[];world.environment!.restore(entry.record.environment);if(windyCourt)setShareAim(true);const next={...entry.record.setup};setupRef.current=next;setSetup(next);powerModeRef.current='set';setPowerMode('set');maxRef.current=false;setMax(false);setEnvironment(world.environment!.snapshot());setDiagnostics(world.diagnostics?.()??{});showReadyView();setRecoveryNotice(`${config.playground?'Kept starting setup restored':'Kept setup and release phase restored'} · fire when ready. Recorded build ${entry.build}${entry.build===BUILD_ID?'':'; current build differs'}.`);},
           selectStation(id){if(!config.stationChoices?.some(choice=>choice.id===id)||!['ready','result'].includes(phaseRef.current))return;const current={...setupRef.current};restore('retry');const next=spatialSetup(config,current,{carriageMode:id});setupRef.current=next;setSetup(next);trail?.dispose();trail=null;points=[];setLast(null);showReadyView();setRecoveryNotice(`${config.station(next).label} · ready.${study?'':' Kept lines retain their original station.'}`);},
           removeKept(id){shelf?.remove(id);publishShelf();},
           downloadKept(id){const entry=shelf?.get(id);if(!entry)return;const url=URL.createObjectURL(new Blob([JSON.stringify(entry,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${config.playground?config.id:'swing-gate'}-${entry.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},
@@ -279,7 +317,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
       }catch(e){if(disposed)return;setError(e instanceof Error?e.message:String(e));phaseTo('error');}
     };
     void boot();return()=>{disposed=true;cleanup();scene?.dispose();engine?.dispose();};
-  },[view,config,aimStep,playPresentation,publicYard,study,frameLanding,docked,autumn,sceneSound]);
+  },[view,config,aimStep,playPresentation,publicYard,study,frameLanding,docked,autumn,sceneSound,windyCourt]);
   const ready=phase==='ready',canAim=ready||phase==='charging',live=phase==='flight',available=!['loading','error'].includes(phase);
   const shownPower=ready||playPresentation==='yard'&&['loading','error'].includes(phase)?(max?1:powerMode==='set'?setup.charge:power):power;
   const feedback=transferFeedback(discovered,floor);
@@ -287,8 +325,11 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
   const score=canScore&&phase==='result'&&last&&['first-ground-contact','out-of-bounds','settled'].includes(last.reason)
     ?exchangeArcade(last):null;
   const returnOrigin=()=>{if(phaseRef.current!=='ready'||!last||!config.originControl?.returnTo)return;const next=config.originControl.returnTo(setupRef.current,last.setup);setupRef.current=next;setSetup(next);originClock.current?.reset(performance.now());};
+  const wind=(windyCourt?environment.wind??'still':'still') as WindPreset;
+  const heading=windyCourt?config.station(setup).yaw+setup.yaw:0;
+  const otherCourt=(path:string)=>windyCourt&&(shareAim||wind!=='still')?courtLink(path,max?{...setup,charge:1}:setup,wind):path;
   const Controls=docked?ShootingDock:YardControls;
-  if(playPresentation==='yard')return <main className={yard.shell+(docked?' '+dock.shell:'')} data-public-yard={publicYard||undefined} data-camera-mode={viewMode} data-phase={phase}>
+  if(playPresentation==='yard')return <main className={yard.shell+(docked?' '+dock.shell:'')} data-public-yard={publicYard||undefined} data-wind-court={windyCourt||undefined} data-camera-mode={viewMode} data-phase={phase}>
     <section className={yard.stage} aria-label={config.title+" scene"}>
       <canvas ref={canvas} className={yard.canvas} aria-label={`${config.title}. Drag to aim; Survey to inspect the space.`}/>
       <header className={yard.header}>
@@ -300,13 +341,15 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
       {phase==='loading'&&<div className={yard.message}>Opening {config.title}…</div>}
       {phase==='error'&&<div className={yard.message} role="alert">{error}</div>}
     </section>
+    {windyCourt&&<WindMenu preset={wind} ready={ready} heading={heading}
+      station={setup.carriageMode} onChange={(preset,aim)=>actions.current?.setWind(preset,aim)}/>}
     {sceneSound&&<SoundMenu sound={sceneSound}/>}
     <Controls title={config.title} invitation={yardInvitation} sound={soundEnabled} onSound={sceneSound?.toggle??(()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);})}
-      yardHref={config.id==='autumn-music-v1'?'/autumn-court':'/exchange-yard'}
-      musicHref={config.id==='autumn-court-v3'?'/counterline/resonance/autumn':undefined}
+      yardHref={config.id==='autumn-music-v1'?otherCourt('/autumn-court'):'/exchange-yard'}
+      musicHref={config.id==='autumn-court-v3'?otherCourt('/counterline/resonance/autumn'):undefined}
       instrument={yardInstrument} discoveries={!study&&publicYard&&config.intentions&&config.playground&&
       <ExchangeDiscoveries score={score} layout={config.playground.layout} station={setup.carriageMode??'forecourt'} record={phase==='result'?last:null}/>}
-      publicYard={publicYard} onRecall={last?()=>actions.current?.recall():undefined} phase={phase} setup={setup} stations={publicYard?(config.stationChoices??[]).map(s=>({...s,label:s.label.split(' · ')[0]})):config.stationChoices??[]} view={viewMode} powerMode={powerMode} shownPower={shownPower} max={max} notice={recoveryNotice}
+      publicYard={publicYard} onRecall={last?()=>actions.current?.recall():undefined} phase={phase} setup={setup} stations={publicYard?(config.stationChoices??[]).map(s=>({...s,label:s.label.split(' · ')[0]})):config.stationChoices??[]} view={viewMode} powerMode={powerMode} shownPower={shownPower} max={max} notice={ready&&powerMode==='set'?windReadout(wind,heading,setup.carriageMode)??recoveryNotice:recoveryNotice}
       onSetup={update} onStation={id=>actions.current?.selectStation(id)} onView={mode=>actions.current?.selectView(mode)}
       onPowerMode={mode=>{powerModeRef.current=mode;setPowerMode(mode);maxRef.current=false;setMax(false);}}
       onPower={charge=>{maxRef.current=false;setMax(false);update({charge});}} onMax={toggleMax}
@@ -322,7 +365,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
     >
       {!publicYard&&config.intentions&&config.playground&&<YardNotebook layout={config.playground.layout} intentions={config.intentions} record={phase==='result'?last:null}/>}
       {publicYard&&shelfWarning&&<p className={yard.shelfWarning} role="alert">{shelfWarning}</p>}
-      {hasShelf&&<details><summary>Kept lines · {kept.length}/{shelfLimit}</summary><p>Restore returns the recorded station, setup and starting world. Fire remains your choice.</p>{!publicYard&&shelfWarning&&<p role="status">{shelfWarning}</p>}{kept.map((entry,index)=><div key={entry.id} className={yard.entry}><strong>Line {index+1} · {entry.record.station.label}</strong><p>{entry.record.elapsed.toFixed(2)} s · {entry.record.reason.replaceAll('-',' ')}</p><div className={yard.actions}><button disabled={!['ready','result'].includes(phase)} onClick={()=>actions.current?.restoreKept(entry.id)}>Restore line {index+1}</button><button onClick={()=>actions.current?.downloadKept(entry.id)}>Download</button><button onClick={()=>actions.current?.removeKept(entry.id)}>Remove line {index+1}</button></div></div>)}</details>}
+      {hasShelf&&<details><summary>Kept lines · {kept.length}/{shelfLimit}</summary><p>Restore returns the recorded station, setup and starting world. Fire remains your choice.</p>{windyCourt&&<LoadCourtLine restore={text=>actions.current?.loadCourt(text)??false}/>}{!publicYard&&shelfWarning&&<p role="status">{shelfWarning}</p>}{kept.map((entry,index)=><div key={entry.id} className={yard.entry}><strong>Line {index+1} · {entry.record.station.label}</strong><p>{windyCourt&&windName(entry.record.environment.wind)+' · '}{entry.record.elapsed.toFixed(2)} s · {entry.record.reason.replaceAll('-',' ')}</p><div className={yard.actions}><button disabled={!['ready','result'].includes(phase)} onClick={()=>actions.current?.restoreKept(entry.id)}>Restore line {index+1}</button><button onClick={()=>actions.current?.downloadKept(entry.id)}>Download</button><button onClick={()=>actions.current?.removeKept(entry.id)}>Remove line {index+1}</button></div></div>)}</details>}
       <details><summary>{docked?'About the yard':'About the yard & controls'}</summary>{publicYard?<p>{yardInvitation?config.brief:'Play freely from either end of the railway. Rings mark rebounds. The shot ends when the ball hits the street, settles or leaves the yard.'}</p>:<><p>{config.brief}</p><p>Glowing rings mark qualified physical redirects. They are feedback, with no scoring or collection requirement.</p></>}<p>Arrows or WASD aim · Q/E move along the launch rail · Space fires · R retries · L recalls · V changes view. Timed hold reaches 80% in two seconds and full power in three.</p><p>Drag the scene to aim. The short muzzle line shows direction; it does not predict the landing.</p>{yardVersion}</details>
       <details><summary>{publicYard?'Fine aim & reset':'Precision & physical evidence'}</summary><label>Exact yaw <input className={yard.numberInput} aria-label="Exact yaw" type="number" min={RAIL_RULES.minYaw} max={RAIL_RULES.maxYaw} step={.5} disabled={!canAim} value={Number(setup.yaw.toFixed(1))} onChange={e=>update({yaw:Number(e.target.value)})}/></label><label>Exact elevation <input className={yard.numberInput} aria-label="Exact elevation" type="number" min={RAIL_RULES.minElevation} max={RAIL_RULES.maxElevation} step={.5} disabled={!canAim} value={Number(setup.elevation.toFixed(1))} onChange={e=>update({elevation:Number(e.target.value)})}/></label><div className={yard.actions}>{!publicYard&&<button disabled={!['ready','result'].includes(phase)||!last} onClick={()=>actions.current?.recall()}>Recall last line</button>}<button disabled={!available} onClick={()=>actions.current?.reset()}>Reset yard</button></div><label>Projectile <select aria-label="Projectile visual" disabled={docked&&!ready} value={dart?'dart':visualMode} onChange={e=>{const mode=e.target.value==='ball'?'ball':'round';classicRound.current=e.target.value==='dart';setDart(classicRound.current);visualModeRef.current=mode;setVisualMode(mode);}}><option value="round">Rail round</option>{docked&&<option value="dart">Classic dart</option>}<option value="ball">Plain ball</option></select></label>{docked&&dart&&<p>The classic dart has a longer shell. Contact uses the same sphere at its centre.</p>}{!publicYard&&last&&<details><summary>Physical record</summary><pre>{JSON.stringify({setup:last.setup,station:last.station,environment:last.environment,qualified:last.evidence.filter(e=>e.kind==='redirect'),diagnostics:last.evidence.filter(e=>e.kind!=='redirect'),rawContacts:last.contacts},null,2)}</pre></details>}</details>
       {!docked&&<footer><button aria-pressed={soundEnabled} onClick={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}>{soundEnabled?'Sound on':'Sound off'}</button>{publicYard?study?<a href="/exchange-yard">Ordinary yard →</a>:<a href="/courtyard/free-play">Timber Free Play →</a>:<><a href="/lab/refinement">Other experiments</a><a href="https://a44866f1-rail-golf.charlesmish.workers.dev/lab/places-architecture">Original preview</a><span>Build {BUILD_ID}</span></>}</footer>}

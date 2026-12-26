@@ -16,7 +16,12 @@ export type ExchangeRecording=Journey&Readonly<{
   version:1;world?:never;
   geometry:Readonly<{ground:Readonly<ExchangeSolid>;solids:readonly Readonly<ExchangeSolid>[]}>;
 }>;
-export type PlaceRecording=Journey&Readonly<{
+export type AutumnWind='east'|'west'|'northeast'|'northwest'|'southeast'|'southwest';
+export type WindRecording=Journey&Readonly<{
+  version:3;world:'autumn';geometry:Readonly<Record<string,unknown>>;
+  weather:Readonly<{profile:'gate-apron-v1';preset:AutumnWind}>;
+}>;
+export type PlaceRecording=WindRecording|Journey&Readonly<{
   version:2;world:'autumn'|'timber';geometry:Readonly<Record<string,unknown>>;
 }>;
 export type YardRecording=ExchangeRecording|PlaceRecording;
@@ -45,6 +50,7 @@ export type YardShelf={
   importFile(text:string):Promise<YardRecording>;
 };
 export function isVerifiedYardRecording(recording:unknown):recording is YardRecording;
+export function solveAutumnJourney(setup:SpatialSetup,preset:AutumnWind|'still',havok?:unknown):Promise<PlaceRecording>;
 export function verifyYardRecording(recording:unknown,havok?:unknown):Promise<YardRecording>;
 export function exampleYardRecording(world?:'exchange',havok?:unknown):Promise<ExchangeRecording>;
 export function exampleYardRecording(world:'autumn'|'timber',havok?:unknown):Promise<PlaceRecording>;

@@ -1,0 +1,13 @@
+import type {AutumnWind} from './yard-recording';
+export const APRON_PROFILE:'gate-apron-v1';
+export const APRON_DIRECTIONS:Readonly<Record<AutumnWind,Readonly<{x:number;z:number}>>>;
+export function autumnWeather(preset:AutumnWind|'still'):Readonly<{profile:typeof APRON_PROFILE;preset:AutumnWind}>|null;
+export function apronComponent(p:{x:number;y:number;z:number},strength:number):number;
+export type WindPreset=AutumnWind|'still';
+export const GATE_LINE:Readonly<import('./spatial-lab-session').SpatialSetup>;
+export const WIND_LABELS:Readonly<Record<WindPreset,string>>;
+export function windAtAim(preset:WindPreset,yaw:number):{right:number;forward:number};
+export function newDiagonal(current:WindPreset):AutumnWind;
+export function validCourtState(state:unknown,layout:string):boolean;
+export function courtLink(path:string,setup:import('./spatial-lab-session').SpatialSetup,wind:WindPreset):string;
+export function readCourtLaunch(search:string,config:import('./spatial-lab-session').SpatialConfig):{wind:WindPreset;setup:import('./spatial-lab-session').SpatialSetup}|null;

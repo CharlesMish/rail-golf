@@ -23,7 +23,7 @@ const examples=[
   {id:'example-autumn',world:'autumn',label:'Roof and stone'},
 ] as const;
 const place=(take:YardRecording)=>places[recordingWorld(take)];
-const station=(take:YardRecording)=>take.launch.station.label.split(' · ')[0];
+const station=(take:YardRecording)=>take.launch.station.label.split(' · ')[0]+(take.version===3?' · Wind toward '+take.weather.preset:'');
 const description=(take:YardRecording)=>[
   place(take),station(take),take.strikes.length+' notes',take.elapsed.toFixed(2)+' s'
 ].join(' · ');

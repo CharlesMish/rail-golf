@@ -5,6 +5,7 @@ Notable changes to Rail Golf are recorded here. The format follows [Keep a Chang
 ## [Unreleased]
 
 ### Added
+- [Optional gate wind](docs/AUTUMN-WIND.md) in Autumn Court and Resonance. Kept lines, Journeys and Film remember the launch conditions. Existing shots stay calm.
 - Sound in Exchange Yard, Timber Courtyard and Autumn Court shares master volume and mute, remembers the mix for each place and offers a six-shot performance for listening. See [the sound guide](docs/SCENE-SOUND.md).
 - Autumn Court wears one blue slate laid four ways: round tile on the gate and great hall, wave tile on the inn gallery, jointed plates on the tower and ribs along the walls, with painted rafters under the large eaves. The central crown stays within 65 mm of the flat spine. The V3 collision mesh and layout ID are unchanged.
 - Autumn Court: ten bays of inn windows on the garden side of the east gallery, drawn from the new `lib/inn-kit.js`. Paint only. All 50 collision surfaces and the layout id are unchanged, and the earlier courts keep their lattice.
