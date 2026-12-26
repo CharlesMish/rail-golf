@@ -5,6 +5,8 @@ Notable changes to Rail Golf are recorded here. The format follows [Keep a Chang
 ## [Unreleased]
 
 ### Added
+- Autumn Court wears one blue slate laid four ways: round tile on the gate and great hall, wave tile on the inn gallery, jointed plates on the tower and ribs along the walls, with painted rafters under the large eaves. The central crown stays within 65 mm of the flat spine. The V3 collision mesh and layout ID are unchanged.
+- Autumn Court: ten bays of inn windows on the garden side of the east gallery, drawn from the new `lib/inn-kit.js`. Paint only. All 50 collision surfaces and the layout id are unchanged, and the earlier courts keep their lattice.
 - Worldcraft lab fixed House Shot goal, optional v1 challenge rules, and measured before/after trails for surface revision. See `docs/WORLDCRAFT-REPORT-REVIEW.md`; shared physics and production routes are unchanged.
 - Charter (`docs/CHARTER.md`), MIT license (`LICENSE`), and this changelog.
 
