@@ -5,6 +5,9 @@ import type {TimberStudy as YardStudy} from '@/lib/yard-music';
 import {TIMBER_MUSIC,createTimberObserver} from '@/lib/timber-resonance';
 
 import play from './courtyard/play.module.css';
+import {SoundMenu} from './scene-sound';
+import {createSceneSound} from '@/lib/scene-audio';
+import {contactStrike} from '@/lib/worldcraft-resonance';
 import {YardPower} from './yard-power';
 import {OPEN_TIMBER_CARDS, OPEN_TIMBER_SCENE, outsideTimberRange} from '@/lib/open-timber';
 import {createLineArt,showLineArt} from '@/lib/line-art';
@@ -380,6 +383,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
   const [painted, setPainted] = useState(false);
   freePlay = publicYard && (freePlay || resonance);
   resonance = resonance && freePlay;
+  const [sceneSound]=useState(()=>publicYard?createSceneSound('timber',resonance):null);
   const [study,setStudy]=useState<YardStudy|null>(null);
   // Observe the same confirmed departures as Open Line without selecting any
   // lab geometry, launch control, environment, survey journal or progression.
@@ -614,7 +618,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
       if (event.code === "KeyL") perform('restoreLine',[],'keyboard');
       if (event.code === "KeyV") perform('toggleSurvey',[],'keyboard');
       if (event.code === "KeyG") setGhostVisible((visible) => !visible);
-      if (event.code === "KeyM") setMuted((value) => !value);
+      if (event.code === "KeyM" && !publicYard && !event.repeat) setMuted((value) => !value);
     };
     const onKeyUp = (event: KeyboardEvent) => {
       if (event.code !== "Space" || phaseRef.current !== "charging" || chargePointerRef.current !== null) return;
@@ -667,6 +671,8 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
     let engine: Engine | null = null;
     let scene: Scene | null = null;
     let audioContext: AudioContext | null = null;
+    let unbindSound:(()=>void)|undefined;
+    let incomingSound:{x:number;y:number;z:number}|null=null;
     let music:YardStudy|null=null;
     let timber:ReturnType<typeof createTimberObserver>|undefined;
 
@@ -894,8 +900,8 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
               audioContext = new AudioContext({ latencyHint: "interactive" });
               audioMasterRef.current = audioContext.createGain();
               audioMasterRef.current.gain.value = mutedRef.current ? 0 : 1;
-              audioMasterRef.current.connect(audioContext.destination);
-              if (publicYard) launcherOutput = launcherBus(audioContext, audioMasterRef.current);
+              audioMasterRef.current.connect(sceneSound?.output(audioContext,'impacts')??audioContext.destination);
+              if (publicYard) launcherOutput = launcherBus(audioContext, sceneSound?.output(audioContext,'launcher')??audioMasterRef.current);
             }
             if (audioContext.state === "suspended") void audioContext.resume().catch(() => undefined);
             return audioContext;
@@ -1030,8 +1036,14 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
         if(musicModule){
           // One audio clock. Only the launching or audition gesture may unlock it.
           music=musicModule.createYardStudy('timber',(unlock?:boolean)=>unlock?ensureAudio():audioContext);
+          if(sceneSound)music.audio.routeSound?.(sceneSound.output);
           setStudy(music);
         }
+        unbindSound=sceneSound?.bind({
+          enable(value){mutedRef.current=!value;setMuted(!value);music?.audio.setEnabled(value)},
+          unlock:ensureAudio,
+          stop(){music?.stop()},
+        });
         const pitched=()=>!!music&&music.getSnapshot().voice!=='original';
         const timberImpact=(strength:number)=>{
           if(pitched()||mutedRef.current||audioContext?.state!=='running')return;
@@ -1913,6 +1925,8 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
           if(lineLab)chargeSourceRef.current=labControlRef.current?.source()??'internal/programmatic';
           setRetryNotice("");
           music?.stop();
+          sceneSound?.stopPreview();
+          if(sceneSound&&!mutedRef.current)ensureAudio();
           chargeStartedAt = performance.now();
           chargeRef.current = 0;
           setCharge(0);
@@ -2037,6 +2051,10 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
             flight.touchedSolid = true;
             if(recognize)flight.runTracker.contact();
             const other = event.collider === aggregate.body ? event.collidedAgainst : event.collider;
+            if(sceneSound){
+              const hit=contactStrike(event,incomingSound);
+              sceneSound.contact(flight.physicsElapsed,other.transformNode.name,hit.normalSpeed??0);
+            }
             if (freePlay) {
               // Bank volumes and tread touches alone never qualify. The tracker
               // needs the full contact episode and a clear post-solver departure.
@@ -2074,6 +2092,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
           setSurvey(false);
           surveyRef.current = false;
           playLaunch(setup.charge);
+          sceneSound?.launch();
           if(!pitched())startFlightTone();
           aggregate.body.applyImpulse(
             direction.scale(chargeToSpeed(setup.charge) * RAIL_RULES.projectileMass),
@@ -2473,6 +2492,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
 
         scene.onBeforePhysicsObservable.add(() => {
           if (!flight || flight.locked || phaseRef.current !== "flight") return;
+          if(sceneSound)incomingSound=flight.aggregate.body.getLinearVelocity();
           timber?.beforeStep(flight.physicsElapsed,flight.aggregate.body.getLinearVelocity());
           if(recognize){flight.runTracker.beginStep();flight.redirectTracker.beginStep(flight.aggregate.body.getLinearVelocity(),flight.physicsElapsed);flight.sawMillTracker.beginStep(flight.aggregate.body.getLinearVelocity(),flight.physicsElapsed);}
           const hole = HOLES[activeHoleIndex()];
@@ -2491,6 +2511,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
           const hole = HOLES[activeHoleIndex()];
           const previous = flight.previousPhysicsPosition;
           const current = flight.bodyMesh.position.clone();
+          sceneSound?.sample(flight.physicsElapsed,current);
           if(recognize){
             const redirect=flight.redirectTracker.endStep(current,flight.aggregate.body.getLinearVelocity(),flight.physicsElapsed);
             if(redirect)appendLineEvidence(flight.ledger,redirect);
@@ -2553,6 +2574,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
               if (velocity.y < 0 && registerMechanism("boost", point)) {
                 if(recognize) appendLineEvidence(flight.ledger,{kind:'pad-activation',surface:'skip-pad',point:{...event.point}});
                 timber?.sweep(event,velocity);
+                sceneSound?.contact(flight.physicsElapsed,'skip-pad',-velocity.y);
                 const kick = padImpulse(velocity, hole);
                 flight.aggregate.body.applyImpulse(
                   new Vector3(kick.x, kick.y, kick.z),
@@ -3012,6 +3034,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
       intentActionsRef.current=null;
       linecraftActionsRef.current=null;
       worldRef.current = null;
+      unbindSound?.();
       music?.dispose();
       audioMasterRef.current = null;
       audioContext?.close().catch(() => undefined);
@@ -3131,7 +3154,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
             id="mobile-manners-sound"
             size="sm"
             checked={!muted}
-            onCheckedChange={(checked) => setMuted(!checked)}
+            onCheckedChange={(checked) => sceneSound ? sceneSound.toggle() : setMuted(!checked)}
             aria-label="Enable range audio"
           />
         </Label>
@@ -3189,6 +3212,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
             <span className="brand-mark" aria-hidden="true">←</span>
             <div><p className="eyebrow">Timber Courtyard</p><h1>{resonance?'Resonance':'Rail Golf'}</h1></div>
           </Link>
+          {sceneSound&&<SoundMenu sound={sceneSound}/>}
         </div> : <div className="brand-lockup">
           <span className="brand-mark" aria-hidden="true">RG</span>
           <div>
@@ -3491,7 +3515,7 @@ export function MannersGame({ resonance = false, courtyard = false, freePlay = f
           <Switch
             id="manners-sound-toggle"
             checked={!muted}
-            onCheckedChange={(checked) => setMuted(!checked)}
+            onCheckedChange={(checked) => sceneSound ? sceneSound.toggle() : setMuted(!checked)}
             aria-label="Enable range audio"
           />
         </Label>

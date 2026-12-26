@@ -22,6 +22,8 @@ import refinement from './spatial-lab.module.css';
 import {buildSpatialLabMaterials} from '@/lib/spatial-lab-materials';
 import {createGateShelf,createBrowserGateShelf,type GateEntry} from '@/lib/horizons-gate-shelf';
 import {createBrowserPlaygroundShelf} from '@/lib/playgrounds-shelf';
+import {SoundMenu} from '../scene-sound';
+import {createSceneSound} from '@/lib/scene-audio';
 import {createPlaygroundAudio} from '@/lib/playgrounds-audio';
 import {contactStrike} from '@/lib/worldcraft-resonance';
 import {YardControls} from './places-architecture/yard-controls';
@@ -40,6 +42,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
   const study=Boolean(yardInstrument),hasShelf=!study&&Boolean(config.shelf||config.playground),shelfLimit=config.shelf?.limit??4;
   const autumn=['autumn-court','autumn-court-v3','autumn-music-v1'].includes(config.id);
   const docked=publicYard&&config.id!=='tile-court';
+  const [sceneSound]=useState(()=>docked?createSceneSound(autumn?'autumn':'exchange',study):null);
   const classicRound=useRef(false);
   const [dart,setDart]=useState(false);
   const aimStep=config.playground ? 0.5 : 0.7;
@@ -90,7 +93,13 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
         const root=new TransformNode('mr-world',scene),world=config.buildWorld(scene,root,materials,shadows);
         const shelf:ReturnType<typeof createGateShelf>|null=study?null:createBrowserGateShelf(config.shelf?.id)??createBrowserPlaygroundShelf(config.playground?{...config.playground,station:config.station}:undefined);
         const sound=config.playground?(world.audio??createPlaygroundAudio({publicYard})):null;
-        sound?.setEnabled(soundEnabledRef.current);
+        if(sceneSound)sound?.routeSound?.(sceneSound.output);
+        const unbind=sound&&sceneSound?sceneSound.bind({
+          enable(enabled){soundEnabledRef.current=enabled;setSoundEnabled(enabled);sound.setEnabled(enabled);},
+          unlock(){return sound.unlock()?sound.context?.()??null:null},
+          stop(){sound.stop?.()},
+        }):null;
+        if(!unbind)sound?.setEnabled(soundEnabledRef.current);
         soundControl.current=sound?(enabled=>{sound.setEnabled(enabled);if(enabled)sound.unlock();}):null;
         if(shelf){setKept(shelf.entries());setShelfWarning(shelf.warning());}
         let actualPath:number[][]=[],savedPath:number[][]=[],physicsSamples=0,alreadyKept=false;
@@ -130,6 +139,10 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
         });
         let acousticIncoming:Vector3|null=null;
         scene.onBeforePhysicsObservable.add(()=>{const f=session.flight;acousticIncoming=sound&&f&&!f.ended?f.aggregate.body.getLinearVelocity().clone():null;session.beforeStep();});scene.onAfterPhysicsObservable.add(()=>session.afterStep());
+        if(sceneSound)scene.onAfterPhysicsObservable.add(()=>{
+          const f=session.flight;
+          if(f&&!f.ended)sceneSound.sample(f.elapsed,f.mesh.position);
+        });
         if(shelf)scene.onAfterPhysicsObservable.add(()=>{const f=session.flight;if(f&&!f.ended&&++physicsSamples%12===0)actualPath.push([f.elapsed,...f.mesh.position.asArray()]);});
         const edition=docked&&showLineArt();
         const painted=edition&&!autumn?createLineArt(scene,shadows,'exchange'):null;
@@ -146,8 +159,11 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
           originClock.current?.sync(performance.now(),phaseRef.current,view.getSnapshot()==='survey'||document.hidden);
           const launchSetup={...setupRef.current,charge};
           if(session.fire(launchSetup)){
-            sound?.chargeStop();sound?.launch(charge);
-            if(sound)session.flight!.aggregate.body.getCollisionObservable().add(event=>{const f=session.flight;if(!f||f.ended)return;const body=f.aggregate.body,other=event.collider===body?event.collidedAgainst:event.collider;const strike=contactStrike(event,acousticIncoming);sound.contact({speed:strike.normalSpeed??0,ground:Boolean(other.transformNode.metadata?.rangeGround)});});
+            sound?.chargeStop();sound?.launch(charge);sceneSound?.launch();
+            if(sound)session.flight!.aggregate.body.getCollisionObservable().add(event=>{const f=session.flight;if(!f||f.ended)return;const body=f.aggregate.body,other=event.collider===body?event.collidedAgainst:event.collider;const strike=contactStrike(event,acousticIncoming);const ground=Boolean(other.transformNode.metadata?.rangeGround);
+              sound.contact({speed:strike.normalSpeed??0,ground});
+              if(!ground)sceneSound?.contact(f.elapsed,other.transformNode.name,strike.normalSpeed??0);
+            });
             if(shelf){actualPath=[[0,...session.flight!.mesh.position.asArray()]];savedPath=[];physicsSamples=0;alreadyKept=false;setKeptLast(false);}
             setupRef.current=launchSetup;setSetup(launchSetup);setEnvironment(world.environment?.snapshot()??{});setDiagnostics(world.diagnostics?.()??{});
             phaseTo('flight');setPower(charge);setCaption('');setRecoveryNotice('');departureMarkers.clear();view.set('flight');
@@ -175,7 +191,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
           else placeRangeCamera(camera,target,cameraFrame(mode));
         };
         actions.current={
-          begin(){if(phaseRef.current!=='ready')return;void sound?.unlock();if(maxRef.current){shoot(1);return;}chargeStart=performance.now();sound?.chargeStart(powerModeRef.current);phaseTo('charging');},
+          begin(){if(phaseRef.current!=='ready')return;sceneSound?.stopPreview();void sound?.unlock();if(maxRef.current){shoot(1);return;}chargeStart=performance.now();sound?.chargeStart(powerModeRef.current);phaseTo('charging');},
           release(){if(phaseRef.current==='charging')shoot(launchCharge(powerModeRef.current,setupRef.current.charge,performance.now()-chargeStart,maxRef.current));},cancel,
           selectView,changeView(){selectView(view.getSnapshot()==='survey'?(phaseRef.current==='flight'?'flight':'launch'):'survey');},
           retry(){restore('retry');},stop(){if(!config.flightPresentation||phaseRef.current!=='flight')return;sound?.chargeStop();releaseInputs();session.action('stop');projectile?.dispose();projectile=null;previous=null;},reset(){restore('reset');},recall(){restore('recall');},
@@ -216,7 +232,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
         const visibility=()=>{if(document.hidden)blur();else originClock.current?.reset(performance.now());};document.addEventListener('visibilitychange',visibility);
         const resize=()=>{activeEngine.resize();const frame=cameraFrame();camera.fovMode=frame.horizontal?Camera.FOVMODE_HORIZONTAL_FIXED:Camera.FOVMODE_VERTICAL_FIXED;camera.fov=frame.fov;};resize();placeRangeCamera(camera,target,cameraFrame('launch'));window.addEventListener('resize',resize);
         const resizeObserver=playPresentation==='yard'?new ResizeObserver(resize):null;resizeObserver?.observe(surface);
-        cleanup=()=>{resizeObserver?.disconnect();soundControl.current=null;actions.current=null;environmentAction.current=null;originClock.current=null;document.removeEventListener('visibilitychange',visibility);window.removeEventListener('resize',resize);window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',blur);surface.removeEventListener('pointerdown',down);surface.removeEventListener('pointermove',move);surface.removeEventListener('pointerup',up);surface.removeEventListener('pointercancel',up);sound?.dispose();projectile?.dispose();departureMarkers.dispose();session.dispose();world.dispose();};
+        cleanup=()=>{resizeObserver?.disconnect();soundControl.current=null;actions.current=null;environmentAction.current=null;originClock.current=null;document.removeEventListener('visibilitychange',visibility);window.removeEventListener('resize',resize);window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',blur);surface.removeEventListener('pointerdown',down);surface.removeEventListener('pointermove',move);surface.removeEventListener('pointerup',up);surface.removeEventListener('pointercancel',up);unbind?.();sound?.dispose();projectile?.dispose();departureMarkers.dispose();session.dispose();world.dispose();};
         if(config.openInSurvey)showReadyView();
         phaseTo('ready');
         activeEngine.runRenderLoop(()=>{
@@ -263,7 +279,7 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
       }catch(e){if(disposed)return;setError(e instanceof Error?e.message:String(e));phaseTo('error');}
     };
     void boot();return()=>{disposed=true;cleanup();scene?.dispose();engine?.dispose();};
-  },[view,config,aimStep,playPresentation,publicYard,study,frameLanding,docked,autumn]);
+  },[view,config,aimStep,playPresentation,publicYard,study,frameLanding,docked,autumn,sceneSound]);
   const ready=phase==='ready',canAim=ready||phase==='charging',live=phase==='flight',available=!['loading','error'].includes(phase);
   const shownPower=ready||playPresentation==='yard'&&['loading','error'].includes(phase)?(max?1:powerMode==='set'?setup.charge:power):power;
   const feedback=transferFeedback(discovered,floor);
@@ -284,7 +300,8 @@ export default function SpatialLab({config,playPresentation,yardVersion,yardInvi
       {phase==='loading'&&<div className={yard.message}>Opening {config.title}…</div>}
       {phase==='error'&&<div className={yard.message} role="alert">{error}</div>}
     </section>
-    <Controls title={config.title} invitation={yardInvitation} sound={soundEnabled} onSound={()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);}}
+    {sceneSound&&<SoundMenu sound={sceneSound}/>}
+    <Controls title={config.title} invitation={yardInvitation} sound={soundEnabled} onSound={sceneSound?.toggle??(()=>{const enabled=!soundEnabledRef.current;soundEnabledRef.current=enabled;setSoundEnabled(enabled);soundControl.current?.(enabled);})}
       yardHref={config.id==='autumn-music-v1'?'/autumn-court':'/exchange-yard'}
       musicHref={config.id==='autumn-court-v3'?'/counterline/resonance/autumn':undefined}
       instrument={yardInstrument} discoveries={!study&&publicYard&&config.intentions&&config.playground&&

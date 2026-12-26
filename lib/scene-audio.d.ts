@@ -1,0 +1,22 @@
+export type SceneWorld='timber'|'autumn'|'exchange';
+export type Layer={on:boolean;level:number};
+export type Layers=Record<string,Layer>;
+export type SceneMix={muted:boolean;volume:number;train:'local'|'freight';worlds:Record<SceneWorld,Layers>};
+type Snapshot={mix:SceneMix;ready:boolean;preview:'idle'|'loading'|'playing';warning:string;temporary:boolean};
+export type SceneOutput=(ctx:AudioContext,channel:string)=>AudioNode;
+export type SceneSound={
+  world:SceneWorld;
+  output:SceneOutput;
+  bind(options:{unlock():AudioContext|null;enable(value:boolean):void;stop?():void}):()=>void;
+  launch():void;
+  sample(t:number,p:{x:number;y:number;z:number}):void;
+  contact(t:number,piece:string,speed:number):void;
+  change(fn:(mix:SceneMix,layers:Layers)=>void):void;
+  toggle():void;
+  audition():Promise<void>;
+  stopPreview():void;
+  subscribe(fn:()=>void):()=>void;
+  snapshot():Snapshot;
+  server():Snapshot;
+};
+export function createSceneSound(world:SceneWorld,resonance?:boolean):SceneSound;

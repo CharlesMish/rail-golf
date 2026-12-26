@@ -1,6 +1,9 @@
 export type PlaygroundAudio = {
   /** Mute stops active sources; enabling permits only future events. */
   setEnabled(enabled: boolean): void;
+  routeSound?(output:import('./scene-audio').SceneOutput):void;
+  context?():AudioContext|null;
+  stop?():void;
   /** Call synchronously from a player gesture; false means audio is unavailable. */
   unlock(): boolean;
   chargeStart(mode?: 'hold' | 'set'): void;

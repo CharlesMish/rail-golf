@@ -16,7 +16,7 @@
 .shell.shell[data-public-yard]>section>header {
   background:linear-gradient(180deg,#07171ec7,transparent);
   display:flex;gap:12px;align-items:center;flex-wrap:nowrap;
-  padding:var(--top) calc(var(--edge) + 50px) 40px max(18px,env(safe-area-inset-left));
+  padding:var(--top) calc(var(--edge) + 145px) 40px max(18px,env(safe-area-inset-left));
   z-index:4;
 }
 .shell.shell[data-public-yard]>section>header h1 {font-weight:700;font-size:clamp(17px,2vw,24px);color:#fffaee;letter-spacing:-.035em;line-height:1.12;}
@@ -126,7 +126,7 @@
   .shell[data-phase=result] .side{max-height:calc(100dvh - 86px - 40dvh);}
 }
 @media(max-width:670px),(max-height:550px){
-  .shell.shell[data-public-yard]>section>header {padding-inline:9px calc(var(--edge) + 44px);gap:7px;padding-bottom:22px;}
+  .shell.shell[data-public-yard]>section>header {padding-inline:9px calc(var(--edge) + 83px);gap:7px;padding-bottom:22px;}
   .shell.shell[data-public-yard]>section>header h1{font-size:15px;}
   .shell.shell[data-public-yard]>section>header>a{padding-inline:7px;min-height:36px;font-size:12px;}
   .overlay .audio{height:36px;width:36px;min-height:36px;}
@@ -222,7 +222,7 @@
   .scale {gap:2px;}
 }
 @media(max-width:365px){
-  .shell.shell[data-public-yard]>section>header:has([aria-label="Line display"]){gap:4px;padding-left:5px;padding-right:48px}
+  .shell.shell[data-public-yard]>section>header:has([aria-label="Line display"]){gap:4px;padding-left:5px;padding-right:90px}
   .shell.shell[data-public-yard]>section>header h1:has(+[aria-label="Line display"]){font-size:12px;max-width:62px}
   .shell.shell[data-public-yard]>section>header>a{font-size:11px;padding-inline:5px}
   .shell.shell[data-public-yard]>section>header [aria-label="Line display"] button{padding-inline:5px;font-size:11px;}
@@ -245,3 +245,7 @@
 .invite a{min-height:40px;color:#f2e5ff;background:#211832f5;border-color:#9e8cbd;}
 .invite a:hover,.invite a:focus-visible{background:#423151;color:white}
 .commit select[aria-label="Power control"]{color:var(--ice);border-color:#528486;background:#0b2329}
+
+@media(max-width:364px){
+  .shell.shell[data-public-yard]>section>header:has([aria-label="Line display"]) h1 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
