@@ -1,0 +1,35 @@
+import type {SceneWorld} from './scene-audio';
+export type Part = {
+  world: SceneWorld;
+  voice: 'original' | 'wood' | 'glass';
+  train: 'off' | 'freight' | 'local';
+  whistle: boolean;
+  clock: boolean;
+  trainLevel: number;
+  start: number;
+  level: number;
+  pan: number;
+  muted: boolean;
+  scene: number;
+};
+export type Arrangement = {format: 'rail-golf-three-sextets-v1'; title: string; parts: Part[]};
+export type Cue = {
+  url: string;
+  layer: string;
+  at: number;
+  offset: number;
+  duration: number;
+  rate: number;
+  pan: number;
+  gain: number;
+};
+export const YARDS: Record<SceneWorld, string>;
+export const TRAINS: Record<Part['train'], string>;
+export const VOICES: Record<Part['voice'], string>;
+export const catalog: Record<SceneWorld, {name: string; duration: number}>;
+export function changeYard(p: Part, world: SceneWorld, others: Part[]): Part;
+export function preset(id: 'air' | 'night'): Arrangement;
+export function parseArrangement(raw: string): Arrangement;
+export function totalTime(parts: Part[]): number;
+export function trainCollision(parts: Part[]): boolean;
+export function partCues(p: Part): Cue[];
