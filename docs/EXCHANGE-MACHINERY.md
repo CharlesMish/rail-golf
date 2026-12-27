@@ -8,7 +8,13 @@ Machinery is opt-in and independent of the gear impacts, train, whistle, and clo
 
 ## Making a film
 
-[Six Lines](/counterline/six-lines) accepts one to six individual Exchange Journey exports or a single saved Six Lines file. Load [Six and Three Quarters](/counterline/six-lines?piece=machinery) for a full example. It solves six short launch descriptions in the browser, including Charlie’s original platform shot. No player library is read or written.
+[Six Lines](/counterline/six-lines) opens on a 32-second film. Play starts on a user gesture. Copy film link shares this page without an editor query or local take ID. The film is the original Director export with its stereo WAV, encoded as H.264/AAC with a fast-start header. The poster and social card come from the three-way cut.
+
+Choose [New arrangement](/counterline/six-lines?new=1) for an empty editor. Choose collected shots reads individual Exchange journeys on this device. Open files accepts one to six individual Exchange Journey exports or a single saved Six Lines file. The editor checks both sources through the same recording verifier.
+
+To make a first shot, [open Exchange Resonance](/counterline/resonance?line=platform), press Fire, and choose Collect journey when the ball settles. Arrange in Six Lines passes a local ID in the URL fragment. If local storage is unavailable, use Download journey and then Open files.
+
+Load [Six and Three Quarters](/counterline/six-lines?piece=machinery) for a full example. It solves six short launch descriptions in the browser, including Charlie’s original platform shot. No player library is read or written.
 
 1. Choose the voices, starts in seconds, levels, pans and mutes. Solo auditions a single shot dry from launch. Return to the mix to export.
 2. Choose one train, set its entrance and adjust Yard for clock and gear sounds. Turn Machinery on and set its level independently. The editor stores these choices in the arrangement. It does not read live game preferences.

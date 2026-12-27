@@ -51,6 +51,7 @@ function CollectJourney({take,voice,original,world}:{take:YardRecording;voice:st
   return <div className={css.collect}>
     {id?<a href={'/counterline/journeys?'+query}>Collected · Arrange &amp; watch →</a>:
       <button disabled={busy} onClick={collect}>{busy?'Saving…':'Collect journey'}</button>}
+    {id&&world==='exchange'&&<a href={'/counterline/six-lines?new=1#take='+encodeURIComponent(id)}>Arrange in Six Lines →</a>}
     {duplicate&&<p>This line is already in Journeys. Its earlier voice information stays intact. Download this take to keep the new choice.</p>}
     {warning&&<p role="alert">{warning} {!id&&<>Download this journey and open the file in <a href="/counterline/journeys">Journeys</a>.</>}</p>}
     <button onClick={saveFile}>Download journey</button>
@@ -155,11 +156,13 @@ export function Instrument({study,world}:{study:YardStudy;world:YardWorld}){
   </section>;
 }
 
-export function Resonance({world}:{world:'exchange'|'autumn'}){
+export function Resonance({world,platform=false}:{world:'exchange'|'autumn';platform?:boolean}){
   const [study]=useState(()=>createYardStudy(world));
   const autumn=world==='autumn';
+  const [config]=useState(()=>platform&&!autumn?{...study.config, defaultPowerMode:'set' as const,
+    defaultSetup:{railIndex:0,yaw:11,elevation:72.5,charge:1,carriageMode:'forecourt'}}:study.config);
   return <div className={autumn?court.study:undefined}>
-    <SpatialLab config={study.config} playPresentation="yard" publicYard frameLanding={autumn}
+    <SpatialLab config={config} playPresentation="yard" publicYard frameLanding={autumn}
       yardInvitation={autumn?'Try the opening from the ridge.':undefined}
       yardInstrument={<Instrument study={study} world={world}/>}
       yardVersion={<p>Listen for notes of the C major pentatonic scale. The ground ends the line. Play take uses measured contact times with full tails. Optional replies from <a href="/counterline/studio">Bow and answer</a> play once, an octave lower in muted bronze. <a href="/counterline/journeys">Journeys</a> collects all three places.</p>}

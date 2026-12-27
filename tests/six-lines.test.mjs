@@ -124,3 +124,10 @@ test('the sextet keeps all attacks and one shared set of replies, even with over
   assert.deepEqual(only([a, a, a, a, a, a]), only([a]));
   assert.deepEqual(only([{...a, muted: true}, b]), only([b]));
 });
+
+test('adding one collected shot at a time uses the same entrances and pans as a batch', async () => {
+  const batch = await importLines([file, file, file], havok);
+  const append = await importLines([file, file], havok, 1);
+  assert.deepEqual(append.lines, batch.lines.slice(1));
+  await assert.rejects(importLines([file, file], havok, 5));
+});

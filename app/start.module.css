@@ -169,3 +169,12 @@
 .routes a{display:inline-flex;align-items:center;min-height:40px;color:var(--accent);font-weight:750;font-size:clamp(12px,1.25vw,15px);text-underline-offset:4px;text-decoration-color:#467476;}
 .routes a:hover{color:var(--paper);}
 @media(max-width:365px){.visits .resonance{gap:10px;}.resonance img{width:22%;}.routes{gap:10px;}}
+
+.film{display:flex;align-items:center;gap:14px;padding:13px 20px;border:1px solid var(--edge);border-radius:10px;background:#13292d;text-decoration:none}
+.film>span:first-child,.film strong{color:#ffd077;font-size:14px}
+.film b{font:22px Georgia,serif}
+.film span:nth-child(3){font-size:14px;color:var(--muted)}
+.film strong{margin-left:auto}
+.film:hover{border-color:#ffd077}
+@media(max-width:900px){.film span:nth-child(3){display:none}}
+@media(max-width:540px){.film{gap:9px;padding:13px 12px}.film b{font-size:18px}.film strong{font-size:12px;flex-shrink:0}.film>span:first-child{display:none}}

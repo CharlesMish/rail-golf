@@ -109,3 +109,29 @@ test("serves the Rail Golf experience and metadata", async () => {
   assert.doesNotMatch(html,/LINE TOTAL|NON-CANONICAL|Copy current Set Power/);
 
 });
+
+test('Six Lines opens on a silent film with distinct paths to a remix and a fresh session', async () => {
+  const {default: worker} = await import('../dist/server/index.js');
+  async function visit(query = '') {
+    const response = await worker.fetch(
+      new Request('https://rail-golf.cmish.dev/counterline/six-lines' + query, {headers: {accept: 'text/html'}}),
+      {ASSETS: {fetch: async () => new Response('Not found', {status:404})}},
+      {waitUntil() {}, passThroughOnException() {}},
+    );
+    assert.equal(response.status, 200);
+    return response.text();
+  }
+  const first = await visit('?utm_source=share');
+  assert.match(first, /<video[^>]*preload="none"/);
+  assert.doesNotMatch(first, /<video[^>]*autoplay|<canvas/i);
+  assert.match(first, /six-and-three-quarters\.mp4/);
+  assert.match(first, /href="\/counterline\/six-lines\?new=1"/);
+  assert.match(first, /href="\/counterline\/six-lines\?piece=machinery"/);
+  assert.match(first, /twitter:card/);
+  assert.match(first, /og:image/);
+  for (const query of ['?new=1', '?piece=machinery']) {
+    const editor = await visit(query);
+    assert.match(editor, /<canvas/);
+    assert.doesNotMatch(editor, /<video/);
+  }
+});
