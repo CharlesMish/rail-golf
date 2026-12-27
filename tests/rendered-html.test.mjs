@@ -21,7 +21,7 @@ test("serves the Rail Golf experience and metadata", async () => {
   for (const href of ['/courtyard','/exchange-yard','/counterline','/autumn-court','/counterline/resonance','/counterline/resonance/timber','/counterline/resonance/autumn']) {
     assert.ok(entrance.includes('href="' + href + '"'), href);
   }
-  for (const path of ['/autumn-court','/counterline/resonance','/counterline/resonance/timber','/counterline/resonance/autumn','/autumn-court/original','/counterline/resonance/listen','/counterline/journeys','/courtyard/free-play','/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
+  for (const path of ['/autumn-court','/counterline/resonance','/counterline/resonance/timber','/counterline/resonance/autumn','/autumn-court/original','/counterline/resonance/listen','/counterline/journeys','/counterline/sextets','/courtyard/free-play','/exchange-yard','/exchange-yard?layout=forms','/counterline','/counterline/explore','/counterline/variants','/counterline/studies','/counterline/studio','/counterline/audition']) {
     const page = await worker.fetch(new Request('http://localhost'+path,{headers:{accept:'text/html'}}),
       {ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},
       {waitUntil(){},passThroughOnException(){}});
@@ -39,7 +39,10 @@ test("serves the Rail Golf experience and metadata", async () => {
     else if(path==='/counterline/resonance/autumn')assert.match(view,/Autumn Court · Resonance/);
     else if(path==='/counterline/resonance/timber')assert.match(view,/Free Play stations/);
     else if(path==='/counterline/resonance/listen')assert.match(view,/One line, four voices/);
-    else if(path==='/counterline/journeys')assert.match(view,/Journeys/);
+    else if(path==='/counterline/journeys')assert.match(view,/href="\/counterline\/sextets"/);
+    else if(path==='/counterline/sextets'){
+      for(const feature of ['Three sextets','A Change of Air','Night Service','Export Film','Export WAV'])assert.ok(view.includes(feature));
+    }
     else assert.match(view,path.startsWith('/counterline')?/Counterline/:/Exchange Yard/,path);
   }
   const lab = await worker.fetch(

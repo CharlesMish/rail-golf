@@ -75,6 +75,7 @@ function Mixer({sound,close}:{sound:SceneSound;close:()=>void}){
     <p role="status">{warning||(temporary?'Storage unavailable. This mix lasts for this visit.':
       mix.muted?'Muted in every world.':mix.volume===0?'Master volume is at zero.':
       'Master and mute follow you across worlds. Each place remembers its own mix. Game effects and launcher are live only.')}</p>
+    <a className={css.arrange} href="/counterline/sextets">Arrange three sextets →</a>
     <button type="button" className={css.done} onClick={close}>Done</button>
   </dialog>;
 }
