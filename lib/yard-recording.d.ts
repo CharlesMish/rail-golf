@@ -51,6 +51,7 @@ export type YardShelf={
   importFile(text:string):Promise<YardRecording>;
 };
 export function isVerifiedYardRecording(recording:unknown):recording is YardRecording;
+export function solveExchangeJourney(setup:SpatialSetup,havok?:unknown):Promise<ExchangeRecording>;
 export function solveAutumnJourney(setup:SpatialSetup,preset:AutumnWind|'still',havok?:unknown,profile?:WindProfile):Promise<PlaceRecording>;
 export function verifyYardRecording(recording:unknown,havok?:unknown):Promise<YardRecording>;
 export function exampleYardRecording(world?:'exchange',havok?:unknown):Promise<ExchangeRecording>;

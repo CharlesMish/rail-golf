@@ -23,7 +23,7 @@ function Mixer({sound,close}:{sound:SceneSound;close:()=>void}){
     sound.change((settings,layers)=>{
       const defaults=scenePreferences().worlds[world];
       for(const [key,row] of Object.entries(layers)){
-        row.on=mode==='full'||(mode==='game'?['launcher','impacts'].includes(key):key==='pitched');
+        row.on=mode==='full'?defaults[key].on:(mode==='game'?['launcher','impacts'].includes(key):key==='pitched');
         if(mode==='full'||row.level===0)row.level=defaults[key].level;
       }
       if(world==='exchange'&&mode==='full')settings.train='freight';
@@ -63,6 +63,7 @@ function Mixer({sound,close}:{sound:SceneSound;close:()=>void}){
         <option value="freight">Passing Freight</option><option value="local">Roof Reply</option>
       </select>
     </label>}
+    {world==='exchange'&&<p>Machinery answers rebounds with small knocks. Listen for them between platform bounces.</p>}
     {Object.entries(SCENE_CHANNELS[world]).map(([id,name])=>{
       const channel=channels[id];
       return <div key={id} className={css.row} data-off={!channel.on||undefined}>
@@ -75,6 +76,7 @@ function Mixer({sound,close}:{sound:SceneSound;close:()=>void}){
     <p role="status">{warning||(temporary?'Storage unavailable. This mix lasts for this visit.':
       mix.muted?'Muted in every world.':mix.volume===0?'Master volume is at zero.':
       'Master and mute follow you across worlds. Each place remembers its own mix. Game effects and launcher are live only.')}</p>
+    {world==='exchange'&&<a className={css.arrange} href="/counterline/six-lines">Mix &amp; export Six Lines →</a>}
     <a className={css.arrange} href="/counterline/sextets">Arrange three sextets →</a>
     <button type="button" className={css.done} onClick={close}>Done</button>
   </dialog>;

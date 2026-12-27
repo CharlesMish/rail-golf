@@ -83,7 +83,7 @@ export default function AcousticStudio({integrated=false,collectionMode=false,pu
      <a href="#phrase-library">Phrases{ready?` · ${library.phrases.length}`:''}</a>
      <a href={auditionPath}>Compare voices</a>
      <a href="#performance">Watch film</a>
-     <a href="/counterline/journeys">Import &amp; arrange journeys</a>
+     <a href="/counterline/journeys">Import &amp; arrange journeys</a><a href="/counterline/six-lines">Six Lines · Exchange Yard</a>
    </nav>
    <h1>Counterline <span>Studio</span></h1>
    <p>{draft.clips.length?'Press Play to hear your arrangement. Pick a block to move or repeat it, or change the sound of a whole part.':chosen?`Start with ${chosen.name} or choose another phrase from your library, then press Play.`:'Fire a shot and collect a phrase, or open a sample piece and press Play.'}</p>

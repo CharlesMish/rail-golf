@@ -52,4 +52,4 @@
   .row{min-height:40px}
   .presets button{padding:6px 2px;font-size:11px}
 }
-.arrange{display:inline-flex;color:#a3e4d9;font-size:14px;padding:10px 0 14px;text-decoration:underline;text-underline-offset:4px}
+.arrange{display:flex;color:#a3e4d9;font-size:14px;padding:10px 0 14px;text-decoration:underline;text-underline-offset:4px}
