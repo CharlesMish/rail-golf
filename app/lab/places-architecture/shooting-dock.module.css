@@ -249,3 +249,14 @@
 @media(max-width:364px){
   .shell.shell[data-public-yard]>section>header:has([aria-label="Line display"]) h1 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+
+.shell.shell[data-wind-court]>section>header{padding-right:calc(var(--edge) + 258px)}
+@media(max-width:780px),(max-height:550px){
+  .shell.shell[data-wind-court]>section>header{padding-right:calc(var(--edge) + 152px)}
+}
+@media(max-width:435px){
+  .shell.shell[data-wind-court]>section>header h1{font-size:13px;line-height:1.1}
+}
+@media(max-width:354px){
+  .shell.shell[data-wind-court]>section>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

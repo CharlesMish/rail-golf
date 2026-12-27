@@ -1,5 +1,6 @@
 'use client';
 
+import {WIND_STRENGTHS} from '@/lib/autumn-wind';
 import Link from 'next/link';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {exampleYardRecording,recordingWorld,type YardRecording} from '@/lib/yard-recording';
@@ -23,7 +24,7 @@ const examples=[
   {id:'example-autumn',world:'autumn',label:'Roof and stone'},
 ] as const;
 const place=(take:YardRecording)=>places[recordingWorld(take)];
-const station=(take:YardRecording)=>take.launch.station.label.split(' · ')[0];
+const station=(take:YardRecording)=>take.launch.station.label.split(' · ')[0]+(take.version===3?' · '+WIND_STRENGTHS[take.weather.profile]+' wind toward '+take.weather.preset:'');
 const description=(take:YardRecording)=>[
   place(take),station(take),take.strikes.length+' notes',take.elapsed.toFixed(2)+' s'
 ].join(' · ');
