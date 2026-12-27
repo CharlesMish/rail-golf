@@ -470,7 +470,7 @@ export default function Journeys(){
         <Link href="/" prefetch={false} onNavigate={event=>{
           if(warnOnLeave&&!window.confirm('Leave Journeys? Temporary items and unsaved changes will be lost.'))event.preventDefault();
         }}>← Rail Golf</Link>
-        <a href="/counterline">Discover</a><a href="/counterline/sextets">Three sextets</a><a href="/counterline/studio#phrase-library">Import phrases</a><a href="/counterline/studio">Studio</a>
+        <a href="/counterline">Discover</a><a href="/counterline/sextets">Three sextets</a><a href="/counterline/six-lines">Six Lines · Exchange Yard</a><a href="/counterline/studio#phrase-library">Import phrases</a><a href="/counterline/studio">Studio</a>
       </nav>
       <header>
         <div><p>Counterline · Performance Film</p><h1>Journeys</h1></div>

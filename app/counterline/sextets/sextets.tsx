@@ -356,6 +356,7 @@ export default function Sextets({opening}: {opening: 'air' | 'night'}) {
           </Link>
           <a href="/counterline">Counterline</a>
           <a href="/counterline/journeys">Journeys</a>
+          <a href="/counterline/six-lines">Six Lines</a>
         </nav>
         <header>
           <div>
@@ -484,7 +485,7 @@ export default function Sextets({opening}: {opening: 'air' | 'night'}) {
                       replace(parseArrangement(await f.text()));
                       message('Arrangement opened.');
                     } catch {
-                      message('Choose a saved three-sextet JSON file. Your current mix is unchanged.');
+                      message('Choose a saved three-sextet JSON file. For Exchange Yard Journey files, open Six Lines. Your current mix is unchanged.');
                     }
                   }}
                 />
