@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {useEffect, useRef, useState} from 'react';
 import Havok from '@babylonjs/havok';
 import {chamberBufferToWav} from '../../../lib/chamber-audio.js';
@@ -15,6 +16,7 @@ import {
   planMachinery,
 } from '../../../lib/six-lines.js';
 import {sixAndThreeQuarters} from '../../../lib/six-and-three-quarters.js';
+import {exchangeShots} from './collection';
 import {makeCamera} from './camera.js';
 import {film} from './film.js';
 import {mix} from './mix.js';
@@ -70,6 +72,8 @@ function Pick({name, choices, value, onChange}) {
 }
 export default function SixLines({opening = false} = {}) {
   const [session, setSession] = useState(null),
+    [shots, setShots] = useState([]),
+    [chosen, setChosen] = useState([]),
     [ready, setReady] = useState(false),
     [progress, setProgress] = useState('Opening Six Lines…'),
     [notice, setNotice] = useState(''),
@@ -79,7 +83,8 @@ export default function SixLines({opening = false} = {}) {
     [pin, setPin] = useState(-1),
     [camera, setCamera] = useState(false),
     [solo, setSolo] = useState(-1);
-  const video = useRef(null),
+  const picker = useRef(null),
+    video = useRef(null),
     audio = useRef(null),
     open = useRef(null),
     add = useRef(null),
@@ -106,6 +111,7 @@ export default function SixLines({opening = false} = {}) {
   }
   function update(s, newSolo = solo) {
     stop();
+    runtime.current.edited = true;
     setSession(s);
     setReady(false);
     setSolo(newSolo);
@@ -210,11 +216,40 @@ export default function SixLines({opening = false} = {}) {
     }
     await render(next, -1, -1);
     setSession(next);
+    r.edited = append;
+  }
+  function leave(e) {
+    if (runtime.current?.edited && !window.confirm('Leave this arrangement? Unsaved edits will be lost. Choose Cancel to stay and save your session.')) {
+      e.preventDefault();
+    }
+  }
+  function chooseShots() {
+    void work(async (r) => {
+      setProgress('Finding Exchange shots on this device…');
+      const options = await exchangeShots();
+      r.abort.signal.throwIfAborted();
+      setShots(options);
+      setChosen([]);
+      picker.current.showModal();
+    });
+  }
+  function useChosen() {
+    picker.current.close();
+    void work(r => read(r, chosen.map(row => row.file()), Boolean(session)));
+  }
+  async function fromYard(r, id) {
+    setProgress('Opening your Exchange shot…');
+    const shot = (await exchangeShots()).find(row => row.id === id);
+    r.abort.signal.throwIfAborted();
+    if (!shot) throw Error('This shot is unavailable on this device. Open a downloaded Journey or record a new shot.');
+    await read(r, [shot.file()]);
   }
   useEffect(() => {
     const r = {abort: new AbortController()};
     runtime.current = r;
+    const id = new URLSearchParams(window.location.hash.slice(1)).get('take');
     if (opening) void work((a) => read(a, null));
+    else if (id) void work(a => fromYard(a,id));
     else {
       // Do not offer file selection or the example until the editor can handle clicks.
       const id = requestAnimationFrame(() => setProgress(''));
@@ -247,6 +282,7 @@ export default function SixLines({opening = false} = {}) {
     const files = [...e.target.files];
     e.target.value = '';
     if (!files.length) return;
+    if (!append && runtime.current.edited && !window.confirm('Replace your unsaved edits with the selected files?')) return;
     await work(async (r) => {
       if (files.length + (append ? lines.length : 0) > 6)
         throw Error('Six lines fit here. Choose fewer files or open a new session.');
@@ -288,6 +324,7 @@ export default function SixLines({opening = false} = {}) {
     try {
       parseCuts(session.cuts, lines.length);
       save(new Blob([JSON.stringify(session)], {type: 'application/json'}), name + '.json');
+      runtime.current.edited = false;
     } catch (e) {
       error(e);
     }
@@ -321,11 +358,9 @@ export default function SixLines({opening = false} = {}) {
           </h1>
         </div>
         <nav>
-          <a href="/counterline/journeys">Journeys</a>
-          <a href="/exchange-yard?line=platform">Play the yard</a>
-          <button disabled={busy} onClick={() => open.current.click()}>
-            Open files
-          </button>
+          <a href="/counterline/six-lines" onClick={leave}>Watch the film</a>
+          {session && <a href="/counterline/six-lines?new=1" onClick={leave} className={css.new}>＋ New arrangement</a>}
+          {session && <button disabled={busy} onClick={() => open.current.click()}>Open files</button>}
           <input hidden ref={open} type="file" multiple accept=".json" onChange={(e) => filesChanged(e)} />
           <input
             hidden
@@ -335,12 +370,31 @@ export default function SixLines({opening = false} = {}) {
             accept=".json"
             onChange={(e) => filesChanged(e, true)}
           />
-          <button disabled={busy || !session} onClick={saveSession}>
-            Save session
-          </button>
+          {session && <button disabled={busy} onClick={saveSession}>Save session</button>}
         </nav>
       </header>
-      <div className={css.grid}>
+      <dialog ref={picker} className={css.picker} aria-labelledby="choose">
+        <h2 id="choose">Your Exchange shots</h2>
+        {!shots.length ? <p>No collected shots here yet. In Exchange Yard, fire a shot and choose Collect journey when it lands.</p> :
+          <p>Choose up to {6 - lines.length} in the order you want them to enter.</p>}
+        <div className={css.options}>
+          {shots.map(row => {
+            const selected = chosen.includes(row);
+            return <button key={row.id} aria-pressed={selected}
+              disabled={!selected && chosen.length >= 6 - lines.length}
+              onClick={() => setChosen(selected ? chosen.filter(item => item !== row) : [...chosen, row])}>
+                <span>{selected ? letter(lines.length + chosen.indexOf(row)) : '＋'}　{row.name}</span>
+                <span>{row.notes} notes · {row.seconds.toFixed(1)} s</span>
+              </button>;
+          })}
+        </div>
+        <nav>
+          <button onClick={() => picker.current.close()}>Cancel</button>
+          {shots.length ? <button className={css.primary} disabled={!chosen.length} onClick={useChosen}>Add to mix</button> :
+            <a href="/counterline/resonance?line=platform" onClick={leave}>Record a shot</a>}
+        </nav>
+      </dialog>
+      <div className={session ? css.grid : css.start}>
         <section className={css.stage}>
           <canvas
             width="1440"
@@ -351,25 +405,23 @@ export default function SixLines({opening = false} = {}) {
           />
           {!session && (
             <article>
-              <small>01　 /　 YOUR RECORDINGS</small>
-              <h2>Build a sextet from your shots</h2>
-              <p>
-                Choose up to six Exchange Yard Journey JSON files together, or open a saved Six Lines session.
-                Your files stay in this tab.
-              </p>
-              <button disabled={busy} onClick={() => open.current.click()}>
-                Choose Journeys
-              </button>
-              <hr className={css.rule} />
-              <small>02　 /　 PLAY AN EXAMPLE</small>
-              <h2>Six and Three Quarters</h2>
-              <p>
-                Follow six flights through Exchange Yard. Listen for Machinery answering the marimba between
-                platform bounces.
-              </p>
-              <button disabled={busy} onClick={() => work((r) => read(r, null))}>
-                Load the sextet
-              </button>
+              {busy ? <h2>{opening ? 'Six and Three Quarters' : 'Opening Six Lines'}</h2> : <>
+                <small>EXCHANGE YARD</small>
+                <h2>New arrangement</h2>
+                <p>Start with one shot. Add up to five more, choose their instruments and timing, then export a film.</p>
+                <nav>
+                  <button className={css.primary} onClick={chooseShots}>Choose collected shots</button>
+                  <button onClick={() => open.current.click()}>Open files</button>
+                </nav>
+                <p>Open a saved Six Lines session or up to six Exchange Journey files. Your files stay on this device.</p>
+                <hr className={css.rule}/>
+                <h2>Need a first shot?</h2>
+                <p>Try the marimba line from the film. Press Fire, then choose Collect journey and Arrange in Six Lines.</p>
+                <nav>
+                  <a href="/counterline/resonance?line=platform">Record a shot →</a>
+                  <button onClick={() => work((r) => read(r, null))}>Load the sextet</button>
+                </nav>
+              </>}
             </article>
           )}
           <audio
@@ -502,9 +554,8 @@ export default function SixLines({opening = false} = {}) {
               <h2>
                 {lines.length} {lines.length === 1 ? 'shot' : 'shots'} · {n} {n === 1 ? 'note' : 'notes'}
               </h2>
-              <button disabled={busy || lines.length === 6 || solo >= 0} onClick={() => add.current.click()}>
-                Add shots
-              </button>
+              {lines.length < 6 && <button disabled={busy || solo >= 0} onClick={chooseShots}>Collected shots</button>}
+              {lines.length < 6 && <button disabled={busy || solo >= 0} onClick={() => add.current.click()}>Add files</button>}
             </div>
             <fieldset disabled={busy}>
               {lines.map((l, i) => (
@@ -647,7 +698,7 @@ export default function SixLines({opening = false} = {}) {
         )}
       </div>
       <footer>
-        Open files replaces this session. Save your edits before leaving. Files stay on this device.
+        {session && 'Save session keeps your editable shots and mix. '}<a href="/counterline/journeys" onClick={leave}>Journey Studio</a> · <Link href="/" prefetch={false} onClick={leave}>Rail Golf</Link>
       </footer>
     </main>
   );

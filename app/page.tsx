@@ -63,6 +63,11 @@ export default function Home() {
         </div>
         <span className={styles.open}>Open<span className={styles.longLabel}>Counterline</span> <span aria-hidden="true">→</span></span>
       </a>
+      <a className={styles.film} href="/counterline/six-lines">
+        <span aria-hidden="true">▶</span><b>Six and Three Quarters</b>
+        <span>Six shots become a song in Exchange Yard.</span>
+        <strong>Watch film · 0:32</strong>
+      </a>
       <nav className={styles.visits} aria-label="New places to try">
         <a href="/autumn-court">
           {/* eslint-disable-next-line @next/next/no-img-element -- local in-game capture */}

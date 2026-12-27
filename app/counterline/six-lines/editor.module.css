@@ -1,6 +1,7 @@
 .shell {
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  overflow: auto;
+  height: 100dvh;
   padding: 22px 3.4vw 28px;
   color: #fff0d2;
   background: radial-gradient(ellipse at 70% -40%, #294747, transparent 60%), #091d23;
@@ -111,7 +112,7 @@
 }
 .shell button[aria-pressed='true'],
 .shell .primary,
-.shell article button {
+.shell a.new {
   color: #102729;
   background: var(--gold);
   border-color: var(--gold);
@@ -353,4 +354,36 @@
 }
 .machinery input:disabled {
   opacity: 0.4;
+}
+.start {
+  max-width: 740px;
+  margin: clamp(20px,5vh,60px) auto 0;
+}
+.start nav {padding:0;border:0}
+.start article h2 {font-size:clamp(25px,3vw,36px)}
+.start article {padding:clamp(20px,4vh,38px) 6%}
+.start article p {max-width:60ch}
+.start article nav+p {font-size:13px}
+.start nav :is(a,button),.picker nav :is(a,button) {min-height:44px}
+.start article a {color:var(--gold)}
+.shell footer {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.picker {
+  margin:auto;
+  border:1px solid #4b7475;
+  background:#0c262b;
+  padding:24px;
+  width:min(94%,540px);
+  max-height:85dvh;
+  border-radius:12px;
+}
+.picker::backdrop {background:#030c11cd}
+.options {display:grid;gap:6px;margin:16px 0;max-height:47dvh;overflow:auto}
+.options button {display:flex;flex-wrap:wrap;justify-content:space-between;text-align:left;gap:6px;overflow-wrap:anywhere;min-height:45px;align-items:center}
+.options button span+span {font-size:12px}
+.picker nav {justify-content:flex-end}
+@media(max-width:540px){
+  .heading {flex-wrap:wrap}
+  .shell .panel h2 {width:100%}
+  .shell header nav :is(button,a) {min-height:42px}
+  .shell .line button {min-height:36px}
 }
