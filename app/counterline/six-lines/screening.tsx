@@ -5,7 +5,7 @@ import {useRef, useState} from 'react';
 import css from './screening.module.css';
 
 const moments = [
-  [0, '0:00', 'The opening', 'Six shots, each with its own instrument. Every pitched note comes from a collision.'],
+  [0, '0:00', 'The opening', 'Follow the colored dots. Each one marks a note played when a ball strikes the yard.'],
   [5.55, '0:06', 'Three at once', 'Watch the three panels. At 6.75 seconds, the deck, wall and roof sound one chord.'],
   [21.85, '0:22', 'The yard answers', 'Listen between the marimba notes. Wooden knocks follow the ball as its bounces get shorter.'],
 ] as const;
@@ -76,7 +76,7 @@ export default function Screening() {
           {error && <p role="alert">Having trouble playing? <a href={film}>Open the MP4</a> or try the remix.</p>}
         </div>
         <div className={css.actions}>
-          <button onClick={() => play()}><span aria-hidden="true">{playing?'Ⅱ':'▶'}</span>{playing?'Pause':ended?'Replay':'Play film'}<time>0:32</time></button>
+          <button onClick={() => play()}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={playing ? 'M2 1h4v14H2zM10 1h4v14h-4z' : 'M2 1v14l13-7z'}/></svg>{playing?'Pause':ended?'Replay':'Play film'}<time>0:32</time></button>
           <a href="/counterline/six-lines?piece=machinery">Remix these shots <span aria-hidden="true">→</span></a>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Screening() {
       </section>
       <footer>
         <div><strong>Try the marimba shot</strong><p>The launcher is already aimed. Press Fire, then collect the journey to start your own piece.</p></div>
-        <a href="/counterline/resonance?line=platform">Play Exchange Yard <span aria-hidden="true">↗</span></a>
+        <a href="/counterline/resonance?line=platform">Play Exchange Yard <span aria-hidden="true">→</span></a>
       </footer>
     </div>
   </main>;

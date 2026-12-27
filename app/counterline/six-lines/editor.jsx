@@ -44,6 +44,8 @@ function save(blob, name) {
 const letter = (i) => 'ABCDEF'[i];
 const display = (t) => t.toFixed(2) + ' s';
 function NumberBox({name, value, onChange, min = 0, max = 60, step = 0.001}) {
+  // Keep exact 120 Hz starts in the mix. Round only the resting display.
+  const [editing, setEditing] = useState(false);
   return (
     <input
       aria-label={name}
@@ -51,9 +53,11 @@ function NumberBox({name, value, onChange, min = 0, max = 60, step = 0.001}) {
       step={step}
       min={min}
       max={max}
-      value={value}
+      value={editing || value === '' ? value : Number(value.toFixed(3))}
+      onFocus={() => setEditing(true)}
       onChange={(e) => onChange(e.target.value === '' ? '' : Math.min(max, Math.max(min, +e.target.value)))}
       onBlur={() => {
+        setEditing(false);
         if (value === '') onChange(0);
       }}
     />
@@ -188,7 +192,7 @@ export default function SixLines({opening = false} = {}) {
     const signal = r.abort.signal;
     r.havok ??= await load();
     signal.throwIfAborted();
-    const data = files ? await importLines(files, r.havok) : await sixAndThreeQuarters(r.havok, signal);
+    const data = files ? await importLines(files, r.havok, append ? lines.length : 0) : await sixAndThreeQuarters(r.havok, signal);
     signal.throwIfAborted();
     if (append && files[0].data.format === format)
       throw Error('Use Open files to replace the whole session.');
@@ -359,7 +363,7 @@ export default function SixLines({opening = false} = {}) {
         </div>
         <nav>
           <a href="/counterline/six-lines" onClick={leave}>Watch the film</a>
-          {session && <a href="/counterline/six-lines?new=1" onClick={leave} className={css.new}>＋ New arrangement</a>}
+          {session && <a href="/counterline/six-lines?new=1" onClick={leave} className={css.new}><span aria-hidden="true">＋</span> New arrangement</a>}
           {session && <button disabled={busy} onClick={() => open.current.click()}>Open files</button>}
           <input hidden ref={open} type="file" multiple accept=".json" onChange={(e) => filesChanged(e)} />
           <input
