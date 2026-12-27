@@ -71,7 +71,7 @@ function Pick({name, choices, value, onChange}) {
 export default function SixLines({opening = false} = {}) {
   const [session, setSession] = useState(null),
     [ready, setReady] = useState(false),
-    [progress, setProgress] = useState(''),
+    [progress, setProgress] = useState('Opening Six Lines…'),
     [notice, setNotice] = useState(''),
     [playing, setPlaying] = useState(false),
     [time, setTime] = useState(0),
@@ -215,6 +215,11 @@ export default function SixLines({opening = false} = {}) {
     const r = {abort: new AbortController()};
     runtime.current = r;
     if (opening) void work((a) => read(a, null));
+    else {
+      // Do not offer file selection or the example until the editor can handle clicks.
+      const id = requestAnimationFrame(() => setProgress(''));
+      r.abort.signal.addEventListener('abort', () => cancelAnimationFrame(id), {once: true});
+    }
     return () => {
       r.abort.abort();
       r.camera?.dispose();
