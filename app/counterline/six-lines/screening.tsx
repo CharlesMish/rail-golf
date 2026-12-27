@@ -1,18 +1,33 @@
 'use client';
 import Link from 'next/link';
 
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import css from './screening.module.css';
 
 const moments = [
   [0, '0:00', 'The opening', 'Follow the colored dots. Each one marks a note played when a ball strikes the yard.'],
-  [5.55, '0:06', 'Three at once', 'Watch the three panels. At 6.75 seconds, the deck, wall and roof sound one chord.'],
-  [21.85, '0:22', 'The yard answers', 'Listen between the marimba notes. Wooden knocks follow the ball as its bounces get shorter.'],
+  [6, '0:06', 'Three at once', 'Watch the three panels. At 6.75 seconds, the deck, wall and roof sound one chord.'],
+  [22, '0:22', 'The yard answers', 'Listen between the marimba notes. Wooden knocks follow the ball as its bounces get shorter.'],
 ] as const;
 const film = '/six-lines/six-and-three-quarters.mp4';
 
+function canJump(video: HTMLVideoElement, time: number) {
+  const ranges = video.seekable;
+  for (let i = 0; i < ranges.length; i++) {
+    if (ranges.start(i) <= time && time <= ranges.end(i)) return true;
+  }
+  return false;
+}
+
 export default function Screening() {
   const player = useRef<HTMLVideoElement>(null);
+  const localFilm = useRef('');
+  const pending = useRef<{at: number; controller: AbortController} | null>(null);
+  const [notice, setNotice] = useState('');
+  useEffect(() => () => {
+    pending.current?.controller.abort();
+    if (localFilm.current) URL.revokeObjectURL(localFilm.current);
+  }, []);
   const [playing, setPlaying] = useState(false);
   const [ended, setEnded] = useState(false);
   const [error, setError] = useState(false);
@@ -28,6 +43,25 @@ export default function Screening() {
       setFallback(link);
     }
   }
+  async function start(v: HTMLVideoElement, at?: number) {
+    setNotice('');
+    try {
+      if (at !== undefined) v.currentTime = at;
+      await v.play();
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'NotAllowedError') {
+        setNotice('Tap Play to continue from here.');
+      } else if (!(e instanceof DOMException && e.name === 'AbortError')) setError(true);
+    }
+  }
+
+  function jumpWhenReady(v: HTMLVideoElement) {
+    const request = pending.current;
+    if (!request || v.currentSrc !== localFilm.current || !v.currentSrc) return;
+    pending.current = null;
+    void start(v, request.at);
+  }
+
   async function play(at?: number) {
     const v = player.current;
     if (!v) return;
@@ -35,14 +69,42 @@ export default function Screening() {
       v.pause();
       return;
     }
-    if (at !== undefined) v.currentTime = at;
     if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > window.innerHeight)
       v.scrollIntoView({block:'center'});
-    try {
-      await v.play();
-    } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError')) setError(true);
+    if (pending.current) {
+      if (at !== undefined) pending.current.at = at;
+      return;
     }
+    if (!at || canJump(v, at)) return start(v, at);
+
+    // Some hosts return the whole MP4 even for byte-range requests. A fully
+    // buffered video can still have an empty seekable range and seek to zero.
+    // Give those jumps a seekable local source, only on a cue press.
+    v.pause();
+    const controller = new AbortController();
+    pending.current = {at, controller};
+    setNotice('Loading the selected moment…');
+    try {
+      if (!localFilm.current) {
+        const response = await fetch(film, {signal: controller.signal});
+        if (!response.ok) throw Error('Film unavailable');
+        const blob = await response.blob();
+        if (controller.signal.aborted) return;
+        localFilm.current = URL.createObjectURL(blob);
+      }
+      v.src = localFilm.current;
+      v.preload = 'auto';
+      v.load();
+    } catch {
+      if (!controller.signal.aborted) fail();
+    }
+  }
+
+  function fail() {
+    pending.current?.controller.abort();
+    pending.current = null;
+    setNotice('');
+    setError(true);
   }
   return <main className={css.page}>
     <div className={css.wrap}>
@@ -67,12 +129,14 @@ export default function Screening() {
         <div className={css.screen}>
           <video ref={player} preload="none" playsInline controls width="1440" height="900"
             poster="/six-lines/three-lines.jpg" aria-label="Six and Three Quarters, a 32-second instrumental film"
-            onPlaying={() => {setPlaying(true);setEnded(false);setError(false)}}
-            onPause={() => setPlaying(false)} onEnded={() => {setPlaying(false);setEnded(true)}} onError={() => setError(true)}>
+            onCanPlay={event => jumpWhenReady(event.currentTarget)}
+            onPlaying={() => {setPlaying(true);setEnded(false);setError(false);setNotice('')}}
+            onPause={() => setPlaying(false)} onEnded={() => {setPlaying(false);setEnded(true)}} onError={fail}>
             <source src={film} type="video/mp4"/>
             <track kind="captions" label="English" srcLang="en" src="/six-lines/listen.vtt"/>
             <a href={film}>Open the film</a>
           </video>
+          {notice && <p role="status">{notice}</p>}
           {error && <p role="alert">Having trouble playing? <a href={film}>Open the MP4</a> or try the remix.</p>}
         </div>
         <div className={css.actions}>
