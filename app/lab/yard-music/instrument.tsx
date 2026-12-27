@@ -1,4 +1,5 @@
 'use client';
+import {WIND_STRENGTHS} from '@/lib/autumn-wind';
 import {useEffect,useState,useSyncExternalStore} from 'react';
 import SpatialLab from '../spatial-lab';
 import {createYardStudy,type YardStudy} from '@/lib/yard-music';
@@ -101,7 +102,7 @@ export function Instrument({study,world}:{study:YardStudy;world:YardWorld}){
       <strong>{live?'Recording':playing?'Playing':capture?'Last take':'Live voice'}</strong>
       <span>{strikes.length} {strikes.length===1?'note':'notes'}{capture&&' · '+capture.elapsed.toFixed(2)+' s'}</span>
     </div>
-    {!live&&world==='autumn'&&recording&&<p>Recorded in {recording.version===3?'wind toward '+recording.weather.preset:'still air'}.</p>}
+    {!live&&world==='autumn'&&recording&&<p>Recorded in {recording.version===3?WIND_STRENGTHS[recording.weather.profile].toLowerCase()+' wind toward '+recording.weather.preset:'still air'}.</p>}
     {strikes.length>0&&<>
       <div className={css.roll} role="img" aria-label={strikes.map(s=>s.note).join(' ')}>
         {strikes.map((strike,i)=><i key={i} style={{left:100*strike.time/width+'%',bottom:4+88*(strike.midi-48)/33+'%'}}/>)}

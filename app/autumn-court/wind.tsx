@@ -3,18 +3,21 @@
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArrowUp, Dices, Wind, X} from 'lucide-react';
-import {APRON_DIRECTIONS, GATE_LINE, WIND_LABELS, newDiagonal, windAtAim, type WindPreset} from '@/lib/autumn-wind';
+import {APRON_DIRECTIONS, APRON_PROFILE, GATE_LINE, WIND_LABELS, WIND_STRENGTHS, windAtAim, windVector, type WindPreset} from '@/lib/autumn-wind';
+import {drawWind, fixedWind, type Forecast} from '@/lib/autumn-forecast';
+import type {WindProfile} from '@/lib/yard-recording';
 import type {SpatialSetup} from '@/lib/spatial-lab-session';
 import css from './wind.module.css';
 
 type Props={
-  preset:WindPreset;
+  forecast:Forecast;
   heading:number;
   station?:string;
   ready:boolean;
-  onChange:(preset:WindPreset,setup?:SpatialSetup)=>void;
+  onChange:(choice:Forecast,setup?:SpatialSetup)=>void;
 };
 
+const strengths=Object.keys(WIND_STRENGTHS) as WindProfile[];
 const compass=['northwest','N','northeast','west','still','east','southwest','S','southeast'] as const;
 function arrow(right:number,forward:number){
   return <ArrowUp aria-hidden style={{transform:'rotate('+Math.atan2(right,forward)+'rad)'}}/>;
@@ -22,22 +25,28 @@ function arrow(right:number,forward:number){
 function component(value:number,a:string,b:string){
   return Math.abs(value)<.005?'':Math.abs(value).toFixed(2)+' '+(value>0?a:b);
 }
-export function windName(preset?:string){
-  return !preset||preset==='still'?'Still air':'Wind toward '+WIND_LABELS[preset as WindPreset];
+export function windName(preset?:string,profile:string=APRON_PROFILE){
+  return !preset||preset==='still'?'Still air':WIND_STRENGTHS[profile as WindProfile]+' wind toward '+WIND_LABELS[preset as WindPreset];
 }
 
-export function windReadout(preset:WindPreset,heading:number,station?:string){
-  if(preset==='still')return;
+export function windReadout({wind,profile,auto}:Forecast,heading:number,station?:string){
+  if(wind==='still')return;
   if(station!=='approach'&&station!=='grove')return 'Sheltered start. Wind only reaches the approach outside the gate.';
-  const {right,forward}=windAtAim(preset,heading);
-  return 'Gate approach · peak push in m/s² · '+[component(right,'right','left'),component(forward,'ahead','back')].filter(Boolean).join(' · ');
+  const {right,forward}=windAtAim(wind,heading,profile);
+  return (auto?'Each shot':'Fixed')+' · '+WIND_STRENGTHS[profile]+' · '+
+    [component(right,'right','left'),component(forward,'ahead','back')].filter(Boolean).join(' · ')+' m/s²';
 }
-function WindDialog({preset,heading,station,onChange,close}:Props&{close:()=>void}){
+function WindDialog({forecast,heading,station,onChange,close}:Props&{close:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
-  const [choice,select]=useState(preset);
-  const dir=choice==='still'?null:APRON_DIRECTIONS[choice];
-  const {right,forward}=windAtAim(choice,heading);
+  const [choice,select]=useState(forecast);
+  const {wind,profile,auto}=choice;
+  const dir=wind==='still'?null:windVector(wind,profile);
+  const {right,forward}=windAtAim(wind,heading,profile);
   const outside=station==='approach'||station==='grove';
+  function mode(next:'auto'|'fixed'|'off'){
+    if(next==='off')return select(fixedWind({}));
+    select({...(!dir?drawWind():choice),auto:next==='auto'});
+  }
   useEffect(()=>{
     const node=dialog.current!;
     node.showModal();
@@ -57,26 +66,38 @@ function WindDialog({preset,heading,station,onChange,close}:Props&{close:()=>voi
       <div><small>Autumn Court</small><h2 id="wind-title">Ball wind</h2></div>
       <button aria-label="Close wind menu" onClick={close}><X/></button>
     </header>
-    <p>The wind pushes the ball outside the gate and fades at the entrance. North points into the court.</p>
+    <p>Wind pushes the ball outside the gate. North points into the court.</p>
+    <div className={css.row} role="group" aria-label="When wind changes">
+      <button aria-pressed={auto} onClick={()=>mode('auto')}>Each shot</button>
+      <button aria-pressed={!auto&&!!dir} onClick={()=>mode('fixed')}>Fixed</button>
+      <button aria-label="Off · still air" aria-pressed={!dir} onClick={()=>mode('off')}>Off</button>
+    </div>
+    <p>{auto?'A new direction and strength after each shot. Pick either below to lock both.':
+      dir?'Keep this wind until you change it.':'Still air for the ball. Wind sounds and chimes have separate controls.'}</p>
     <div className={css.compass} role="group" aria-label="Direction of push">
       {compass.map(id=>{
         if(id==='N'||id==='S')return <span key={id} aria-hidden>{id==='N'?'N · Gate':'S · Path'}</span>;
-        const d=id==='still'?null:APRON_DIRECTIONS[id];
-        return <button key={id} type="button" aria-label={d?'Toward '+id:'Off · still air'}
-          aria-pressed={choice===id} onClick={()=>select(id)}>
-          {d&&arrow(d.x,d.z)}{id==='still'?'Off':WIND_LABELS[id]}
+        if(id==='still')return <span key={id} className={css.needle} aria-hidden>{dir?arrow(dir.x,dir.z):<Wind/>}</span>;
+        const d=APRON_DIRECTIONS[id];
+        return <button key={id} type="button" aria-label={'Toward '+id}
+          aria-pressed={wind===id} onClick={()=>select({wind:id,profile,auto:false})}>
+          {arrow(d.x,d.z)}{WIND_LABELS[id]}
         </button>;
       })}
     </div>
+    <div className={css.row} role="group" aria-label="Wind strength">
+      {strengths.map(id=><button key={id} disabled={!dir} aria-pressed={!!dir&&profile===id}
+        onClick={()=>select({wind,profile:id,auto:false})}>{WIND_STRENGTHS[id]}</button>)}
+    </div>
     <div className={css.reading} aria-live="polite">
       <div>{dir?arrow(right,forward):<Wind/>}</div>
-      <div><strong>{dir?'Toward '+choice+' · '+Math.hypot(dir.x,dir.z).toFixed(2)+' m/s²':'Still air'}</strong>
-        <p>{dir?'At your aim · '+[component(right,'right','left'),component(forward,'ahead','back')].filter(Boolean).join(' · '):'Wind sounds and chimes remain independent.'}</p>
+      <div><strong>{dir?'Toward '+wind+' · '+Math.hypot(dir.x,dir.z).toFixed(2)+' m/s²':'Still air'}</strong>
+        <p>{dir?'At your aim · '+[component(right,'right','left'),component(forward,'ahead','back')].filter(Boolean).join(' · '):'No push on the ball.'}</p>
       </div>
     </div>
-    <p>{outside?'The push stays fixed for this shot and its replays.':'This station starts sheltered. Try the gate shot to feel the wind.'}</p>
+    <p>{outside?'Saved shots keep their exact wind.':'This station starts sheltered. Try the gate shot to feel the wind.'}</p>
     <div className={css.actions}>
-      <button onClick={()=>select(newDiagonal(choice))}><Dices/>New wind</button>
+      <button onClick={()=>select(drawWind(choice))}><Dices/>New wind</button>
       <button className={css.apply} onClick={()=>apply()}>Apply wind</button>
     </div>
     <footer><span>Stone path · 59% power<br/>Compare the same aim</span>
@@ -88,14 +109,17 @@ function WindDialog({preset,heading,station,onChange,close}:Props&{close:()=>voi
 export function WindMenu(props:Props){
   const [open,setOpen]=useState(false);
   const trigger=useRef<HTMLButtonElement>(null);
-  const {preset,heading,ready}=props;
-  const {right,forward}=windAtAim(preset,heading);
-  const calm=preset==='still';
+  const {forecast:{wind,profile,auto},heading,ready}=props;
+  const {right,forward}=windAtAim(wind,heading,profile);
+  const calm=wind==='still';
+  const description=windName(wind,profile)+(calm?'':auto?' · Each shot':' · Fixed');
   return <>
     <button ref={trigger} className={css.trigger} data-calm={calm} aria-haspopup="dialog"
-      aria-label={'Ball wind · '+windName(preset)} aria-expanded={open}
-      title={ready?'Set ball wind':'Wind locked · retry to change'} disabled={!ready} onClick={()=>setOpen(true)}>
-      {calm?<Wind/>:arrow(right,forward)}<span>Wind</span><b>{calm?'Off':WIND_LABELS[preset]}</b>
+      aria-label={'Ball wind · '+description} aria-expanded={open}
+      title={ready?description:'Wind locked · retry to change'} disabled={!ready} onClick={()=>setOpen(true)}>
+      {calm?<Wind/>:arrow(right,forward)}<span>{calm?'Wind':auto?'Wind · Auto':'Wind · Fixed'}</span>
+      <b>{calm?'Off':WIND_LABELS[wind]}</b>
+      {!calm&&<i className={css.meter} aria-hidden>{strengths.map((id,i)=><i key={id} data-lit={i<=strengths.indexOf(profile)}/>)}</i>}
     </button>
     {ready&&open&&createPortal(<WindDialog {...props} close={()=>{setOpen(false);requestAnimationFrame(()=>trigger.current?.blur())}}/>,document.body)}
   </>;
